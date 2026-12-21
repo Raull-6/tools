@@ -1,4 +1,4 @@
-:root{--bg:#0f1115;--card:#1a1d24;--line:#2a2f3a;--text:#eef1f6;--sub:#9aa3b2;--accent:#ff4d5a;--green:#2fbf71;--gold:#ffc542;--blue:#7fb2ff}
+:root{--bg:#0f1115;--card:#1a1d24;--line:#2a2f3a;--text:#eef1f6;--sub:#9aa3b2;--accent:#ff4d5a;--green:#2fbf71;--gold:#ffc542;--blue:#7fb2ff;--in:var(--in);--btn:#2a2f3a;--text2:var(--text2);--hl:var(--hl);--mute:var(--mute);--ontext:#fff;--r:14px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;line-height:1.6}
 main{max-width:560px;margin:0 auto;padding:10px 14px 40px}
@@ -8,42 +8,42 @@ h1{font-size:19px;margin:4px 0 12px;text-align:center}
 h1 small{display:block;font-size:12px;color:var(--sub);font-weight:400}
 h2{font-size:16px;margin:26px 0 8px;border-left:4px solid var(--accent);padding-left:8px}
 h3{font-size:13px;color:var(--sub);font-weight:500;margin:12px 0 6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
 label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
-input[type=number],input[type=text],select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#11141a;color:var(--text);font-size:17px;font-family:inherit}
+input[type=number],input[type=text],select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--text);font-size:17px;font-family:inherit}
 .row{display:flex;gap:8px}
 .row>*{flex:1;min-width:0}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
-.pills button{flex:1 1 auto;padding:9px 10px;border-radius:999px;background:#11141a;border:1px solid var(--line);font-size:14px}
-.pills button.on{background:var(--accent);border-color:var(--accent)}
-button{border:0;border-radius:12px;padding:12px 0;font-size:15px;font-weight:700;color:var(--text);background:#2a2f3a;cursor:pointer;font-family:inherit}
+.pills button{flex:1 1 auto;padding:9px 10px;border-radius:999px;background:var(--in);border:1px solid var(--line);font-size:14px}
+.pills button.on{background:var(--accent);border-color:var(--accent);color:var(--ontext)}
+button{border:0;border-radius:12px;padding:12px 0;font-size:15px;font-weight:700;color:var(--text);background:var(--btn);cursor:pointer;font-family:inherit}
 button:active{transform:scale(.97)}
-button.primary{background:var(--accent)}
+button.primary{background:var(--accent);color:var(--ontext)}
 .btns{display:flex;gap:8px;margin-top:10px}
 .btns button{flex:1}
-.result{background:#11141a;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;margin-top:12px}
+.result{background:var(--in);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;margin-top:12px}
 .result .lbl{font-size:12px;color:var(--sub)}
 .result .big{font-size:44px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
 .result .big small{font-size:18px;font-weight:700}
-.result .sub{font-size:14px;color:#cfd5df}
+.result .sub{font-size:14px;color:var(--text2)}
 .good{color:var(--green)}.bad{color:var(--accent)}.gold{color:var(--gold)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
-.stat{background:#11141a;border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;color:var(--sub)}
+.stat{background:var(--in);border-radius:10px;padding:8px 4px;text-align:center;font-size:12px;color:var(--sub)}
 .stat b{display:block;font-size:20px;color:var(--text);font-variant-numeric:tabular-nums}
 table.t{width:100%;border-collapse:collapse;font-size:13px}
 table.t td,table.t th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:center}
 table.t th{color:var(--sub);font-weight:500}
-table.t tr.hl td{background:#2a1a1e}
+table.t tr.hl td{background:var(--hl)}
 .note{font-size:12px;color:var(--sub);margin-top:8px}
-.doc p,.doc li,.doc dd{font-size:14px;color:#cfd5df}
+.doc p,.doc li,.doc dd{font-size:14px;color:var(--text2)}
 .doc dt{font-weight:700;margin-top:8px}
 .doc dd{margin:0 0 4px}
 a{color:var(--blue)}
 .related a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px;text-decoration:none;color:var(--text);font-size:14px}
 .related a span{display:block;font-size:12px;color:var(--sub)}
-footer{text-align:center;color:#5d6573;font-size:12px;margin-top:30px}
-footer a{color:#5d6573}
+footer{text-align:center;color:var(--mute);font-size:12px;margin-top:30px}
+footer a{color:var(--mute)}
 .hide{display:none!important}
 .cnt{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}
 .cnt span{flex:1;font-size:15px}
@@ -59,3 +59,25 @@ footer a{color:#5d6573}
 .chk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .chk input{width:22px;height:22px;flex:none}
 .chk.done span{text-decoration:line-through;color:var(--sub)}
+
+/* ===== ジャンル別テーマ（body に class を付ける） ===== */
+/* やる気系：クリーム×オレンジ、言葉は明朝 */
+.t-warm{--bg:#fbf6ee;--card:#fff;--line:#eadfce;--text:#3b2f25;--sub:#8a7a69;--accent:#ff7a2f;--green:#2e9b5e;--gold:#d98c00;--blue:#2f6fd6;--in:#fdf9f3;--btn:#f1e7d8;--text2:#5a4a3c;--hl:#ffe9d6;--mute:#b3a594;--r:20px}
+.t-warm .word,.t-pink .word{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif;font-size:clamp(18px,5.4vw,25px);font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.t-warm .card,.t-pink .card,.t-ny .card,.t-uni .card{box-shadow:0 4px 18px rgba(80,50,20,.07)}
+/* 褒め：ピンクのパステル */
+.t-pink{--bg:#fff3f6;--card:#fff;--line:#f6d5de;--text:#4a2b35;--sub:#a07784;--accent:#ff5d8f;--green:#2e9b5e;--gold:#e08a00;--blue:#d14d82;--in:#fff8fa;--btn:#fde3ea;--text2:#6b4552;--hl:#ffe0ea;--mute:#c9a3af;--r:24px}
+.t-pink .word{color:#d6336c}
+.t-pink h1,.t-warm h1{font-size:22px}
+/* 年末年始：紅白×金 */
+.t-ny{--bg:#fff8f0;--card:#fff;--line:#f0d9c4;--text:#3a1f1a;--sub:#8c6b5f;--accent:#c8102e;--green:#2e9b5e;--gold:#b8860b;--blue:#a6192e;--in:#fffbf6;--btn:#f6e6d6;--text2:#5b3a31;--hl:#fde2d2;--mute:#bfa293;--r:10px}
+.t-ny h1{border-top:3px double var(--gold);border-bottom:3px double var(--gold);padding:8px 0}
+.t-ny h2{border-left-color:var(--gold)}
+/* 食べる・飲む：炭火のこげ茶×オレンジ */
+.t-food{--bg:#17110d;--card:#241a14;--line:#3a2c22;--text:#f6ece3;--sub:#b09a88;--accent:#ff8a1f;--gold:#ffc542;--blue:#ffb067;--in:#1c1410;--btn:#3a2c22;--text2:#e3d3c4;--hl:#3b2414;--mute:#7c6858;--ontext:#1d120a}
+/* 筋トレ：黒×ライム */
+.t-gym{--bg:#0b0d0c;--card:#151917;--line:#26302b;--text:#eef5f0;--sub:#93a39a;--accent:#b6f23c;--green:#b6f23c;--gold:#ffd23f;--blue:#8fe3b0;--in:#0f1311;--btn:#26302b;--text2:#cfe0d5;--hl:#1f2c14;--mute:#56645c;--ontext:#0b0d0c;--r:8px}
+.t-gym h1{letter-spacing:.04em}
+.t-gym .result .big{color:var(--accent)}
+/* 大学：白×紺 */
+.t-uni{--bg:#f4f7fb;--card:#fff;--line:#dbe3ee;--text:#1d2a3a;--sub:#6a7a8e;--accent:#2b5bb5;--green:#1f8a52;--gold:#b7791f;--blue:#2b5bb5;--in:#f8fafd;--btn:#e4ebf5;--text2:#3c4b5e;--hl:#e3ecfb;--mute:#a3b0c0;--ontext:#fff;--r:8px}

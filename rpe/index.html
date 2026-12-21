@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../assets/common.css">
 <style>.tw{overflow-x:auto}table.t td,table.t th{padding:5px 3px;font-size:12px}</style>
 </head>
-<body>
+<body class="t-gym">
 <main>
   <div class="crumb"><a href="../">← 便利ツール箱</a></div>
   <h1>RPE 計算機<small>RPEと回数から1RMと今日の重量を計算</small></h1>
@@ -107,7 +107,7 @@ function calc2(){
   drawTable(m);
 }
 function drawTable(m){
-  $('tbl').innerHTML='<tr><th>RPE＼回数</th>'+REPS.map(r=>`<th>${r}</th>`).join('')+'</tr>'+RPES.map(p=>'<tr><th>'+p+'</th>'+REPS.map(r=>{const q=pct(r,p);const hl=(r===st.r2&&p===st.p2)?' style="background:#2a1a1e;font-weight:700"':'';return `<td${hl}>${q}%${m?`<br><small style="color:var(--sub)">${round(m*q/100,st.step)}</small>`:''}</td>`;}).join('')+'</tr>').join('');
+  $('tbl').innerHTML='<tr><th>RPE＼回数</th>'+REPS.map(r=>`<th>${r}</th>`).join('')+'</tr>'+RPES.map(p=>'<tr><th>'+p+'</th>'+REPS.map(r=>{const q=pct(r,p);const hl=(r===st.r2&&p===st.p2)?' style="background:var(--hl);font-weight:700"':'';return `<td${hl}>${q}%${m?`<br><small style="color:var(--sub)">${round(m*q/100,st.step)}</small>`:''}</td>`;}).join('')+'</tr>').join('');
 }
 ['w','r','p'].forEach(k=>{$(k).oninput=calc1;$(k).onchange=calc1;});
 $('m').oninput=()=>{manual=true;calc2();};['r2','p2'].forEach(k=>$(k).onchange=calc2);
