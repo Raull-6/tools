@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>立て替え精算 計算機｜旅行・飲み会で誰が誰にいくら払う？最少回数で精算</title>
+<meta name="description" content="旅行や飲み会で、誰がいくら立て替えたかを入れるだけで、誰が誰にいくら払えば精算が終わるかを最少の回数で計算。一部の人だけで割る支払いにも対応。結果はLINEに貼れる形でコピーできる。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/tatekae/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.mem{display:flex;flex-wrap:wrap;gap:6px}.mem span{background:var(--btn);border-radius:999px;padding:6px 10px;font-size:14px}.mem span button{background:none;padding:0 0 0 6px;color:var(--sub);font-size:13px}.pay{background:var(--in);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}.pay .row{margin-top:4px}.pay input,.pay select{padding:8px;font-size:15px}.who{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.who button{padding:5px 9px;font-size:12px;border-radius:999px;background:var(--btn)}.who button.on{background:var(--accent);color:var(--ontext)}.pay .x{background:none;color:var(--sub);padding:2px 6px;float:right}.tr{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.tr b{margin-left:auto;font-size:20px}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>立て替え精算 計算機<small>誰が誰にいくら払う？を最少回数で</small></h1>
+
+  <div class="card">
+    <h3>メンバー</h3>
+    <div class="mem" id="mem"></div>
+    <div class="row" style="margin-top:8px"><div><input type="text" id="nm" placeholder="名前を追加" maxlength="10"></div><div style="flex:0 0 90px"><button id="addM" style="width:100%">追加</button></div></div>
+  </div>
+
+  <div class="card">
+    <h3>立て替えた支払い</h3>
+    <div id="pays"></div>
+    <div class="btns"><button id="addP">＋ 支払いを追加</button></div>
+  </div>
+
+  <div class="card">
+    <h3>精算のしかた</h3>
+    <div id="res"></div>
+    <div class="note" id="sum"></div>
+    <div class="btns"><button class="primary" id="copy">結果をコピー（LINEに貼れる）</button></div>
+  </div>
+
+  <section class="doc">
+    <h2>使い方</h2>
+    <ol>
+      <li>メンバーの名前を追加（ニックネームでOK）</li>
+      <li>「誰が」「何に」「いくら」立て替えたかを入れる。お酒を飲んだ人だけ、など一部の人で割るときは「誰の分？」をタップして選ぶ</li>
+      <li>下に「AさんがBさんに○円」と、精算の回数がいちばん少なくなる払い方が出ます</li>
+    </ol>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>端数はどうなる？</dt><dd>1円単位で計算して、四捨五入で出るずれは数円以内です。気になるときは端数を幹事がもつのが定番です。</dd>
+      <dt>データは保存される？</dt><dd>この端末のブラウザの中だけに保存されます。外には送られません。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../warikan-keisha/">傾斜 割り勘 計算機<span>上司多め・学生少なめ</span></a>
+    <a href="../gas-warikan/">ガソリン代 割り勘 計算機<span>ドライブの交通費</span></a>
+    <a href="../nomihodai/">飲み放題 元取れる？計算機<span>何杯飲めばお得か</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='tatekae.v1';
+let st=Object.assign({mem:['Aさん','Bさん','Cさん','Dさん'],pays:[{by:0,what:'ホテル',amt:32000,for:[0,1,2,3]},{by:1,what:'レンタカー',amt:12000,for:[0,1,2,3]},{by:2,what:'お酒',amt:6000,for:[1,2]}]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+const esc=s=>String(s).replace(/[<&"]/g,c=>({'<':'&lt;','&':'&amp;','"':'&quot;'}[c]));
+let txt='';
+function calc(){
+  const n=st.mem.length,bal=Array(n).fill(0);let total=0;
+  st.pays.forEach(p=>{const f=p.for.filter(i=>i<n);if(!f.length||p.by>=n)return;total+=p.amt;bal[p.by]+=p.amt;f.forEach(i=>bal[i]-=p.amt/f.length);});
+  const cr=[],db=[];bal.forEach((b,i)=>{if(b>0.5)cr.push([i,b]);else if(b<-0.5)db.push([i,-b]);});
+  cr.sort((a,b)=>b[1]-a[1]);db.sort((a,b)=>b[1]-a[1]);
+  const tr=[];let i=0,j=0;
+  while(i<db.length&&j<cr.length){const m=Math.min(db[i][1],cr[j][1]);tr.push([db[i][0],cr[j][0],m]);db[i][1]-=m;cr[j][1]-=m;if(db[i][1]<0.5)i++;if(cr[j][1]<0.5)j++;}
+  $('res').innerHTML=tr.length?tr.map(t=>`<div class="tr">${esc(st.mem[t[0]])} → ${esc(st.mem[t[1]])}<b>${yen(t[2])}円</b></div>`).join(''):'<div class="note">精算はいりません</div>';
+  $('sum').textContent=`支払いの合計 ${yen(total)}円 ・ 精算 ${tr.length}回`;
+  txt='【精算】\n'+tr.map(t=>`${st.mem[t[0]]} → ${st.mem[t[1]]}：${yen(t[2])}円`).join('\n')+`\n（合計 ${yen(total)}円）`;
+  save();
+}
+function renderMem(){
+  $('mem').innerHTML=st.mem.map((m,i)=>`<span>${esc(m)}<button data-i="${i}">✕</button></span>`).join('');
+  $('mem').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.i;st.mem.splice(k,1);st.pays=st.pays.filter(p=>p.by!==k).map(p=>({...p,by:p.by>k?p.by-1:p.by,for:p.for.filter(x=>x!==k).map(x=>x>k?x-1:x)}));renderAll();});
+}
+function renderPays(){
+  $('pays').innerHTML=st.pays.map((p,i)=>`<div class="pay"><button class="x" data-x="${i}">✕</button><div class="row"><div><select data-i="${i}" data-k="by">${st.mem.map((m,k)=>`<option value="${k}"${k===p.by?' selected':''}>${esc(m)}が払った</option>`).join('')}</select></div></div><div class="row"><div><input type="text" value="${esc(p.what)}" data-i="${i}" data-k="what" placeholder="何に"></div><div><input type="number" value="${p.amt}" data-i="${i}" data-k="amt" inputmode="numeric" placeholder="円"></div></div><div class="who">誰の分？${st.mem.map((m,k)=>`<button data-i="${i}" data-m="${k}" class="${p.for.includes(k)?'on':''}">${esc(m)}</button>`).join('')}</div></div>`).join('');
+  $('pays').querySelectorAll('[data-k]').forEach(el=>{const f=()=>{const p=st.pays[el.dataset.i],k=el.dataset.k;p[k]=k==='what'?el.value:(+el.value||0);calc();};el.oninput=f;el.onchange=f;});
+  $('pays').querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>{const p=st.pays[b.dataset.i],k=+b.dataset.m;p.for=p.for.includes(k)?p.for.filter(x=>x!==k):p.for.concat(k);renderPays();calc();});
+  $('pays').querySelectorAll('button[data-x]').forEach(b=>b.onclick=()=>{st.pays.splice(+b.dataset.x,1);renderAll();});
+}
+function renderAll(){renderMem();renderPays();calc();}
+$('addM').onclick=()=>{const v=$('nm').value.trim();if(!v)return;st.mem.push(v);st.pays.forEach(p=>p.for.push(st.mem.length-1));$('nm').value='';renderAll();};
+$('addP').onclick=()=>{if(!st.mem.length)return;st.pays.push({by:0,what:'',amt:0,for:st.mem.map((_,i)=>i)});renderAll();};
+$('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{this.textContent='コピーした！';setTimeout(()=>this.textContent='結果をコピー（LINEに貼れる）',1200);});};
+renderAll();
+</script>
+</body>
+</html>

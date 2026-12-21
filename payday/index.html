@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>給料日まで 1日いくら使える？計算機｜残高と支払い予定から毎日の予算</title>
+<meta name="description" content="今の残高・給料日・それまでに払うもの（家賃・スマホ代・カードの引き落とし）を入れるだけで、給料日まで1日いくら使えるかを計算。今日使った分を記録すると、明日からの予算も自動で更新。金欠の月末に。">
+<link rel="canonical" href="https://raull-6.github.io/tools/payday/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.py{display:grid;grid-template-columns:1fr 100px 26px;gap:6px;align-items:center;margin-top:6px}.py input{padding:8px;font-size:15px}.py>button{background:none;color:var(--sub);padding:4px}</style>
+</head>
+<body class="t-rice">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>💴 給料日まで 1日いくら使える？<small>残高と支払い予定から、毎日の予算</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">今の残高（円）</label><input type="number" id="bal" inputmode="numeric"></div>
+      <div><label class="f">給料日（毎月）</label><select id="pd"></select></div>
+    </div>
+    <h3>給料日までに払うもの</h3>
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ 支払いを追加</button></div>
+    <label class="f">もしものために残しておく額（円）</label><input type="number" id="keep" inputmode="numeric">
+    <div class="result">
+      <div class="lbl">給料日まで 1日に使えるのは</div>
+      <div class="big" id="day">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+
+  <h2>今日使った額を記録</h2>
+  <div class="card">
+    <div class="row"><div><input type="number" id="spent" inputmode="numeric" placeholder="例：800"></div><div style="flex:0 0 110px"><button class="primary" id="rec" style="width:100%">残高から引く</button></div></div>
+    <div class="note">記録すると残高が減って、明日からの1日の予算が自動で計算し直されます。</div>
+  </div>
+
+  <section class="doc">
+    <h2>計算のしかた</h2>
+    <p>1日に使える額 ＝（今の残高 − 給料日までに払うもの − 残しておく額）÷ 給料日までの日数。例えば残高5万円、家賃・スマホ代で3万円、予備5千円、あと10日なら、（50,000 − 30,000 − 5,000）÷ 10 ＝ <b>1日1,500円</b>です。</p>
+    <p>給料日が土日・祝日のときは、前の平日に振り込まれる会社が多いです。その場合は日数が少し短くなります。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>今日の分は含まれる？</dt><dd>含まれます。今日から給料日の前日までの日数で割っています。</dd>
+      <dt>データは保存される？</dt><dd>この端末のブラウザの中だけに保存されます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../subsc/">サブスク 合計 年間いくら？<span>解約候補を見つける</span></a>
+    <a href="../fuyou/">扶養内 あと何時間働ける？<span>学生バイトの年収の壁</span></a>
+    <a href="../teiki/">定期券 どっちが得？<span>定期と毎回払いを比べる</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='payday.v1';
+let st=Object.assign({bal:50000,pd:25,keep:5000,pays:[['スマホ代',3000],['サブスク',1000]]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+const W='日月火水木金土';
+for(let d=1;d<=31;d++)$('pd').innerHTML+=`<option value="${d}">${d}日</option>`;$('pd').innerHTML+='<option value="99">月末</option>';
+function nextPay(){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());for(let k=0;k<3;k++){const y=t.getFullYear(),m=t.getMonth()+k,last=new Date(y,m+1,0).getDate();const d=new Date(y,m,Math.min(st.pd===99?last:st.pd,last));if(d>t)return[d,Math.round((d-t)/864e5)];}}
+function calc(){
+  st.bal=+$('bal').value||0;st.pd=+$('pd').value;st.keep=+$('keep').value||0;
+  const [d,days]=nextPay(), pay=st.pays.reduce((a,p)=>a+p[1],0), free=st.bal-pay-st.keep;
+  $('day').innerHTML=free>0?`${yen(Math.floor(free/days))}<small> 円/日</small>`:`<span class="bad">0<small> 円</small></span>`;
+  $('sub').innerHTML=`給料日 ${d.getMonth()+1}/${d.getDate()}（${W[d.getDay()]}）まで あと<b>${days}日</b><br>自由に使えるお金 ${yen(Math.max(0,free))}円`+(days>=7&&free>0?` ・ 1週間なら ${yen(Math.floor(free/days)*7)}円`:"")+(free<0?`<br><b class="bad">${yen(-free)}円 足りません</b>`:'');
+  save();
+}
+function render(){
+  $('list').innerHTML=st.pays.map((p,i)=>`<div class="py"><input type="text" value="${p[0]}" data-i="${i}" data-k="0"><input type="number" value="${p[1]}" data-i="${i}" data-k="1" inputmode="numeric"><button data-x="${i}">✕</button></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{const k=+el.dataset.k;st.pays[el.dataset.i][k]=k?(+el.value||0):el.value;calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.pays.splice(+b.dataset.x,1);render();});
+  calc();
+}
+$('bal').value=st.bal;$('pd').value=st.pd;$('keep').value=st.keep;
+['bal','keep'].forEach(k=>$(k).oninput=calc);$('pd').onchange=calc;
+$('add').onclick=()=>{st.pays.push(['支払い',0]);render();};
+$('rec').onclick=()=>{const v=+$('spent').value||0;if(!v)return;st.bal-=v;$('bal').value=st.bal;$('spent').value='';calc();};
+render();
+</script>
+</body>
+</html>

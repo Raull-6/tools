@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扶養内 あと何時間働ける？計算機｜学生バイトの年収の壁（150万・130万など）</title>
+<meta name="description" content="バイトの時給と、今年ここまでに稼いだ額を入れるだけで、年収の壁（19〜22歳の健康保険の扶養150万円、130万円など）を超えないために、あと何時間・月何時間・週何時間働けるかを計算。壁の金額は自分で変えられる。">
+<link rel="canonical" href="https://raull-6.github.io/tools/fuyou/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-uni">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>扶養内 あと何時間働ける？<small>バイトの年収の壁を超えないために</small></h1>
+
+  <div class="card">
+    <label class="f">気をつけたい壁（年収）</label><div class="pills" id="wallP"></div>
+    <div class="row" style="margin-top:6px"><div><label class="f">壁の金額（円・変えられる）</label><input type="number" id="wall" inputmode="numeric"></div></div>
+    <div class="row">
+      <div><label class="f">時給（円）</label><input type="number" id="wage" inputmode="numeric"></div>
+      <div><label class="f">今年ここまでの給料（円）</label><input type="number" id="earned" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label class="f">今月の給料はもう入れた？</label><select id="incl"><option value="0">まだ（今月から計算）</option><option value="1">入れた（来月から計算）</option></select></div>
+      <div><label class="f">安全のため残す額（円）</label><input type="number" id="buf" inputmode="numeric"></div>
+    </div>
+    <div class="result">
+      <div class="lbl">今年あと働けるのは</div>
+      <div class="big" id="hrs">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="grid2"><div class="stat">月あたり<b id="pm">-</b></div><div class="stat">週あたり<b id="pw">-</b></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>学生バイトの「年収の壁」</h2>
+    <p>年収の壁は、超えると親の税金や健康保険の扶養、自分の税金に影響が出る金額のこと。2025年からルールが大きく変わり、<b>19〜22歳の学生は、親の健康保険の扶養に入れる年収の目安が150万円未満</b>になりました（それ以外の年齢は130万円未満）。所得税や住民税、親の控除の壁はそれとは別にあり、金額は年や住んでいる市区町村で変わることがあります。</p>
+    <p>このツールでは、気をつけたい壁の金額を選ぶか自分で入れて、「あと何時間働けるか」を計算します。正確な金額は、国税庁や、親の勤め先の健康保険（協会けんぽ・健康保険組合）の案内で確認してください。</p>
+    <h2>注意したいポイント</h2>
+    <ul>
+      <li>税金の壁は1月〜12月に<b>支払われた</b>給料の合計で見ます（12月分の給料が1月払いなら来年の分）。</li>
+      <li>健康保険の扶養は「これから1年の見込み」で判断されるので、<b>月の収入</b>も大事（150万円なら月12.5万円、130万円なら月約10.8万円が目安）。</li>
+      <li>交通費は、税金では基本ふくまれませんが、健康保険の扶養ではふくまれます。</li>
+      <li>バイトを掛け持ちしているなら、全部の合計で考えます。</li>
+    </ul>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../payday/">給料日まで 1日いくら使える？<span>毎日の予算がわかる</span></a>
+    <a href="../kesseki/">欠席 あと何回休める？<span>授業ごとに欠席を管理</span></a>
+    <a href="../teiki/">定期券 どっちが得？<span>通学・バイトの交通費</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='fuyou.v1';
+const WALLS=[[1500000,'150万（19〜22歳 健保の扶養）'],[1300000,'130万（健保の扶養）'],[1100000,'110万（住民税の目安）']];
+let st=Object.assign({wall:1500000,wage:1100,earned:900000,incl:0,buf:20000},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+function calc(){
+  ['wall','wage','earned','incl','buf'].forEach(k=>st[k]=+$(k).value||0);localStorage.setItem(KEY,JSON.stringify(st));
+  const now=new Date(), months=12-now.getMonth()-st.incl;
+  const room=st.wall-st.earned-st.buf;
+  if(!st.wage){$('hrs').textContent='-';return;}
+  if(room<=0){$('hrs').innerHTML='<span class="bad">0<small> 時間</small></span>';$('sub').innerHTML=`<b class="bad">壁まで残り ${yen(Math.max(0,st.wall-st.earned))}円</b>（安全のため残す額を引くと余裕なし）`;$('pm').textContent='0時間';$('pw').textContent='0時間';return;}
+  const h=room/st.wage;
+  $('hrs').innerHTML=`${Math.floor(h)}<small> 時間</small>`;
+  $('sub').innerHTML=`あと ${yen(room)}円 まで ・ 残り${Math.max(months,0)}か月`;
+  $('pm').textContent=months>0?Math.floor(h/months)+'時間':'-';
+  $('pw').textContent=months>0?(h/months/4.3).toFixed(1)+'時間':'-';
+  if(months>0&&st.wall>=1300000&&room/months>st.wall/12)$('sub').innerHTML+=`<br><b class="gold">注意：月${yen(room/months)}円ペースだと、健保の扶養の目安（月${yen(st.wall/12)}円）を超えます</b>`;
+}
+function pills(){$('wallP').innerHTML='';WALLS.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st.wall===v?'on':'';b.onclick=()=>{st.wall=v;$('wall').value=v;pills();calc();};$('wallP').appendChild(b);});}
+['wall','wage','earned','incl','buf'].forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{calc();pills();};$(k).onchange=calc;});
+pills();calc();
+</script>
+</body>
+</html>

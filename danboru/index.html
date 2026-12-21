@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引越し 段ボール 何箱？計算機｜間取り・人数・荷物の多さから大小の箱数</title>
+<meta name="description" content="引越しに必要な段ボールの数を、間取り（1K〜3LDK）・人数・本や服の多さから計算。大きい箱と小さい箱の数、ガムテープの本数、荷造りにかかる時間の目安と、荷造りチェックリストつき。一人暮らし・家族の引越しに。">
+<link rel="canonical" href="https://raull-6.github.io/tools/danboru/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-kraft">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>📦 引越し 段ボール 何箱？<small>間取りと荷物の多さから、大小の箱数</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">間取り</label><select id="room"><option value="0">ワンルーム・1K</option><option value="1">1DK・1LDK</option><option value="2">2DK・2LDK</option><option value="3">3DK・3LDK</option><option value="4">4LDK以上・一戸建て</option></select></div>
+      <div><label class="f">人数</label><select id="ppl"><option value="1">1人</option><option value="2">2人</option><option value="3">3人</option><option value="4">4人</option><option value="5">5人以上</option></select></div>
+    </div>
+    <label class="f">荷物の多さ</label><div class="pills" id="volP"></div>
+    <label class="f">多いもの（当てはまるだけタップ）</label><div class="pills" id="exP"></div>
+  </div>
+
+  <div class="card">
+    <div class="result"><div class="lbl">段ボールの目安</div><div class="big" id="tot">-</div><div class="sub" id="sub"></div></div>
+    <div class="grid3"><div class="stat">大きい箱<b id="L">-</b></div><div class="stat">小さい箱<b id="S">-</b></div><div class="stat">ガムテープ<b id="tape">-</b></div></div>
+    <div class="note" id="time"></div>
+  </div>
+
+  <h2>荷造りチェックリスト</h2>
+  <div class="card" id="todo"></div>
+
+  <section class="doc">
+    <h2>段ボールの数の目安</h2>
+    <table class="t">
+      <tr><th>間取り</th><th>目安</th></tr>
+      <tr><td>ワンルーム・1K（1人）</td><td>10〜20箱</td></tr>
+      <tr><td>1LDK（1〜2人）</td><td>20〜30箱</td></tr>
+      <tr><td>2LDK（2〜3人）</td><td>30〜50箱</td></tr>
+      <tr><td>3LDK（3〜4人）</td><td>50〜70箱</td></tr>
+    </table>
+    <p>本・食器など重いものは<b>小さい箱</b>、服・タオル・ぬいぐるみなど軽いものは<b>大きい箱</b>に入れるのが基本。重い物を大きい箱に入れると底が抜けたり、持てなくなったりします。引越し業者の無料段ボールは数に上限があることが多いので、足りない分は早めに用意を。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../payday/">給料日まで 1日いくら使える？<span>引越しで出費が多い月に</span></a>
+    <a href="../danbou-denkidai/">暖房 電気代 比較計算<span>新居の電気代の目安に</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='danboru.v1';
+const BASE=[15,25,40,60,75];
+const EX=[['books','本・マンガ',6,'S'],['clothes','服',6,'L'],['kitchen','食器・調理器具',4,'S'],['hobby','趣味の道具・グッズ',4,'L'],['kids','子どものもの',5,'L']];
+const TODO=['2週間前：使わない部屋・季節外の服から詰めはじめる','1週間前：本・食器など重いものを小さい箱に','箱の側面に「部屋の名前」と「中身」を書く','割れ物は新聞紙やタオルで包んで「ワレモノ」と書く','前日：冷蔵庫の電源を切って水抜き、洗濯機の水抜き','当日すぐ使うもの（充電器・トイレットペーパー・カーテン）は別の箱に'];
+let st=Object.assign({room:0,ppl:1,vol:1,ex:[],done:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function calc(){
+  st.room=+$('room').value;st.ppl=+$('ppl').value;
+  let n=BASE[st.room]+Math.max(0,st.ppl-1-st.room)*5;
+  n*= [0.7,1,1.3][st.vol];
+  let s=Math.round(n*0.4),l=Math.round(n*0.6);
+  EX.forEach(e=>{if(st.ex.includes(e[0])){const k=Math.round(e[2]*(st.room+1)*0.6+e[2]*0.4);e[3]==='S'?s+=k:l+=k;}});
+  const t=s+l;
+  $('tot').innerHTML=`${t}<small> 箱</small>`;
+  $('sub').textContent=`予備も入れて ${Math.ceil(t*1.1)}箱 用意すると安心`;
+  $('L').textContent=l+'箱';$('S').textContent=s+'箱';$('tape').textContent=Math.max(1,Math.ceil(t/12))+'本';
+  const hrs=Math.round(t*0.25*10)/10;$('time').textContent=`荷造りの時間：1箱15分として 約${hrs}時間（1日2時間なら${Math.ceil(hrs/2)}日）`;
+  save();
+}
+function pills(){
+  $('volP').innerHTML='';[[0,'少なめ'],[1,'ふつう'],[2,'多め']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st.vol===v?'on':'';b.onclick=()=>{st.vol=v;pills();calc();};$('volP').appendChild(b);});
+  $('exP').innerHTML='';EX.forEach(e=>{const b=document.createElement('button');b.textContent=e[1];b.className=st.ex.includes(e[0])?'on':'';b.onclick=()=>{st.ex=st.ex.includes(e[0])?st.ex.filter(x=>x!==e[0]):st.ex.concat(e[0]);pills();calc();};$('exP').appendChild(b);});
+}
+function todo(){$('todo').innerHTML=TODO.map((t,i)=>`<label class="chk${st.done[i]?' done':''}"><input type="checkbox" data-i="${i}"${st.done[i]?' checked':''}><span>${t}</span></label>`).join('');$('todo').querySelectorAll('input').forEach(el=>el.onchange=()=>{st.done[el.dataset.i]=el.checked;save();todo();});}
+$('room').value=st.room;$('ppl').value=st.ppl;$('room').onchange=calc;$('ppl').onchange=calc;
+pills();todo();calc();
+</script>
+</body>
+</html>

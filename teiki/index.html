@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>定期券 どっちが得？計算機｜定期と毎回払い、何往復で元が取れる？</title>
+<meta name="description" content="片道の運賃と定期代（1か月・3か月・6か月）を入れるだけで、定期券と毎回きっぷ・ICで払うのとどっちが得か、何往復で元が取れるかを計算。週何日通うかで1か月の差額もわかる。通学・通勤・バイトの交通費に。">
+<link rel="canonical" href="https://raull-6.github.io/tools/teiki/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-winter">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🚃 定期券 どっちが得？<small>定期と毎回払い、何往復で元が取れる？</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">片道の運賃（円）</label><input type="number" id="fare" inputmode="numeric"></div>
+      <div><label class="f">週に何日通う？</label><select id="wd"><option value="1">週1日</option><option value="2">週2日</option><option value="3">週3日</option><option value="4">週4日</option><option value="5">週5日</option><option value="6">週6日</option></select></div>
+    </div>
+    <h3>定期代（わかる分だけでOK）</h3>
+    <div class="row">
+      <div><label class="f">1か月</label><input type="number" id="p1" inputmode="numeric"></div>
+      <div><label class="f">3か月</label><input type="number" id="p3" inputmode="numeric"></div>
+      <div><label class="f">6か月</label><input type="number" id="p6" inputmode="numeric"></div>
+    </div>
+    <div class="note">定期代は鉄道会社・バス会社のサイトの「定期運賃検索」で調べられます。</div>
+  </div>
+
+  <div class="card">
+    <table class="t" id="tbl"></table>
+    <div class="result"><div class="lbl">いちばん得なのは</div><div class="big" id="best" style="font-size:30px">-</div><div class="sub" id="bsub"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>計算のしかた</h2>
+    <p>毎回払いの1か月の交通費 ＝ 片道運賃 × 2（往復）× 週の日数 × 約4.3週。定期の元が取れる往復回数 ＝ 定期代 ÷（片道運賃 × 2）。これより多く乗るなら定期の方が得です。</p>
+    <p>通学定期は通勤定期よりかなり安いので、学生は特に定期がお得になりやすいです。定期なら区間内で途中下車も自由なので、バイト先が区間内にあればさらにお得。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>夏休み・春休みがあるときは？</dt><dd>休みの月は通う日数が減るので、1か月定期を休み以外の月だけ買うほうが得なこともあります。週の日数を変えて比べてみてください。</dd>
+      <dt>ICカードのポイントは？</dt><dd>ポイント還元がある場合は、その分だけ毎回払いが少し安くなります。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../gas-warikan/">ガソリン代 割り勘 計算機<span>ドライブ・旅行の交通費</span></a>
+    <a href="../payday/">給料日まで 1日いくら使える？<span>毎日の予算がわかる</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='teiki.v1', WK=52/12;
+let st=Object.assign({fare:300,wd:5,p1:9000,p3:25000,p6:46000},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+function calc(){
+  ['fare','wd','p1','p3','p6'].forEach(k=>st[k]=+$(k).value||0);localStorage.setItem(KEY,JSON.stringify(st));
+  if(!st.fare){$('tbl').innerHTML='';$('best').textContent='-';return;}
+  const rt=st.fare*2, perM=rt*st.wd*WK, tripsM=st.wd*WK;
+  const opts=[['毎回払い',perM,null]];
+  [[1,'p1'],[3,'p3'],[6,'p6']].forEach(([m,k])=>{if(st[k])opts.push([`${m}か月定期`,st[k]/m,Math.ceil(st[k]/m/rt)]);});
+  $('tbl').innerHTML='<tr><th></th><th>1か月あたり</th><th>元が取れる往復</th></tr>'+opts.map(o=>`<tr><td>${o[0]}</td><td>${yen(o[1])}円</td><td>${o[2]?`月${o[2]}往復（週${(o[2]/WK).toFixed(1)}日）`:'-'}</td></tr>`).join('');
+  const b=opts.slice().sort((a,c)=>a[1]-c[1])[0];
+  $('best').textContent=b[0];
+  $('bsub').innerHTML=`週${st.wd}日（月 約${tripsM.toFixed(0)}往復）なら`+(b[0]==='毎回払い'?`、定期を買わない方が得`:`、毎回払いより <b class="good">月${yen(perM-b[1])}円・年${yen((perM-b[1])*12)}円</b> 安い`);
+}
+['fare','wd','p1','p3','p6'].forEach(k=>{$(k).value=st[k];$(k).oninput=calc;$(k).onchange=calc;});
+calc();
+</script>
+</body>
+</html>

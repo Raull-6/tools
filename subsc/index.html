@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サブスク 合計 計算機｜月額・年額で年間いくら？解約したらいくら浮く？</title>
+<meta name="description" content="動画・音楽・アプリ・ジムなどのサブスクを入れるだけで、月の合計・年間の合計・10年でいくらかを計算。あまり使っていないものに「解約候補」の印をつけると、解約でいくら浮くかもわかる。月額と年額プランの混在もOK。">
+<link rel="canonical" href="https://raull-6.github.io/tools/subsc/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.sb{display:grid;grid-template-columns:1fr 78px 64px 30px 24px;gap:5px;align-items:center;margin-top:6px}.sb input[type=text],.sb input[type=number],.sb select{padding:8px 5px;font-size:15px}.sb input[type=checkbox]{width:20px;height:20px}.sb>button{background:none;color:var(--sub);padding:2px}.sb.h{font-size:11px;color:var(--sub)}</style>
+</head>
+<body class="t-cinema">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>サブスク 合計 計算機<small>年間いくら？解約したらいくら浮く？</small></h1>
+
+  <div class="card">
+    <div class="sb h"><span>サービス</span><span>料金（円）</span><span>プラン</span><span>解約?</span><span></span></div>
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ サブスクを追加</button></div>
+    <div class="note">サービス名は自由に書きかえてください。料金は今のプランの金額に。</div>
+  </div>
+
+  <div class="card">
+    <div class="grid3"><div class="stat">1か月<b id="m">-</b></div><div class="stat">1年<b id="y">-</b></div><div class="stat">10年<b id="y10">-</b></div></div>
+    <div class="result"><div class="lbl">「解約?」にチェックしたものをやめると</div><div class="big" id="save">-</div><div class="sub" id="ssub"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>サブスクを見直すコツ</h2>
+    <p>サブスクは1つ1つは数百円でも、積み重なると年間数万円になります。見直しは「最後に使ったのはいつ？」で判断するのがおすすめ。1か月使っていないものは解約候補です。動画配信は見たい作品があるときだけ1か月入る「つまみ食い」もアリ。</p>
+    <p>年額プランは月額より安いことが多いので、ずっと使うものは年額に切り替えるのも手です。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>自分が何に入っているかわからない</dt><dd>スマホの「サブスクリプション」設定（iPhoneは設定→自分の名前→サブスクリプション、Androidは Google Play →定期購入）と、クレジットカードの明細を見ると見つかります。</dd>
+      <dt>データは保存される？</dt><dd>この端末のブラウザの中だけに保存されます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../payday/">給料日まで 1日いくら使える？<span>毎日の予算がわかる</span></a>
+    <a href="../oshikatsu/">推し活 費用 計算機<span>1年でいくら使ってる？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='subsc.v1';
+let st=Object.assign({items:[['動画配信',1490,'m',false],['音楽配信',1080,'m',false],['クラウド容量',130,'m',false],['動画配信（2つ目）',990,'m',true],['アプリ',4800,'y',false]]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+const pm=i=>i[2]==='y'?i[1]/12:i[1];
+function calc(){
+  const m=st.items.reduce((a,i)=>a+pm(i),0), c=st.items.filter(i=>i[3]), cm=c.reduce((a,i)=>a+pm(i),0);
+  $('m').textContent=yen(m)+'円';$('y').textContent=yen(m*12)+'円';$('y10').textContent=yen(m*120)+'円';
+  $('save').innerHTML=c.length?`年 ${yen(cm*12)}<small> 円 浮く</small>`:'-';
+  $('ssub').innerHTML=c.length?`${c.map(i=>i[0]).join('・')}<br>月${yen(cm)}円 ・ 10年で${yen(cm*120)}円`:'あまり使ってないものに「解約?」のチェックを';
+  save();
+}
+function render(){
+  $('list').innerHTML=st.items.map((it,i)=>`<div class="sb"><input type="text" value="${it[0]}" data-i="${i}" data-k="0"><input type="number" value="${it[1]}" data-i="${i}" data-k="1" inputmode="numeric"><select data-i="${i}"><option value="m"${it[2]==='m'?' selected':''}>月額</option><option value="y"${it[2]==='y'?' selected':''}>年額</option></select><input type="checkbox" data-i="${i}"${it[3]?' checked':''}><button data-x="${i}">✕</button></div>`).join('');
+  $('list').querySelectorAll('input[data-k]').forEach(el=>el.oninput=()=>{const k=+el.dataset.k;st.items[el.dataset.i][k]=k?(+el.value||0):el.value;calc();});
+  $('list').querySelectorAll('select').forEach(el=>el.onchange=()=>{st.items[el.dataset.i][2]=el.value;calc();});
+  $('list').querySelectorAll('input[type=checkbox]').forEach(el=>el.onchange=()=>{st.items[el.dataset.i][3]=el.checked;calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.items.splice(+b.dataset.x,1);render();});
+  calc();
+}
+$('add').onclick=()=>{st.items.push(['サブスク',500,'m',false]);render();};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テスト勉強 逆算計画｜試験日から1日何ページ・何問やればいいか計算</title>
+<meta name="description" content="試験日と、教科書・問題集・過去問の残りページ数を入れるだけで、1日何ページやれば間に合うかを逆算。復習日・休みの日も考えて、日ごとの勉強計画表を自動で作る。定期テスト・大学の期末試験・資格試験に。">
+<link rel="canonical" href="https://raull-6.github.io/tools/study-plan/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.mt{display:grid;grid-template-columns:1fr 62px 62px 26px;gap:5px;align-items:center;margin-top:6px}.mt input{padding:8px 6px;font-size:15px}.mt>button{background:none;color:var(--sub);padding:4px}.mt.h{font-size:11px;color:var(--sub)}input[type=date]{width:100%;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--in);color:var(--text);font-size:16px;font-family:inherit}.dw{display:flex;gap:4px}.dw button{flex:1;padding:8px 0;font-size:13px;background:var(--btn)}.dw button.on{background:var(--accent);color:var(--ontext)}</style>
+</head>
+<body class="t-note">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>テスト勉強 逆算計画<small>1日何ページやればいい？</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">試験日</label><input type="date" id="exam"></div>
+      <div><label class="f">直前の復習日</label><select id="rev"><option value="0">なし</option><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option><option value="5">5日</option><option value="7">1週間</option></select></div>
+    </div>
+    <label class="f">勉強する曜日</label><div class="dw" id="dw"></div>
+    <h3>やるもの</h3>
+    <div class="mt h"><span>教材</span><span>全部</span><span>済み</span><span></span></div>
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ 教材を追加</button></div>
+  </div>
+
+  <div class="card">
+    <div class="result"><div class="lbl">1日にやる量</div><div class="sub" id="per" style="font-size:16px;line-height:1.9">-</div><div class="note" id="info"></div></div>
+    <h3>日ごとの計画</h3>
+    <table class="t" id="plan"></table>
+  </div>
+
+  <section class="doc">
+    <h2>逆算で計画を立てるコツ</h2>
+    <p>勉強計画は「試験日から逆算」が基本。まず残りの量（ページ数・問題数）を出して、使える日数で割ります。直前の数日は<b>復習日</b>として空けておくと、終わらなかった分の調整や、間違えた問題の解き直しに使えて安心です。</p>
+    <p>単位は「ページ」でも「問題数」でも「章」でもOK。数字で区切れるものなら何でも計画にできます。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>予定より遅れたら？</dt><dd>「済み」の数を更新すると、残りの日数で1日の量が自動で計算し直されます。</dd>
+      <dt>データは保存される？</dt><dd>この端末のブラウザの中だけに保存されます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../yaruki/">勉強のやる気が出る言葉<span>押すたびに1つ届く</span></a>
+    <a href="../kesseki/">欠席 あと何回休める？<span>授業ごとに欠席を管理</span></a>
+    <a href="../caffeine/">カフェイン 今日あと何杯？<span>コーヒー・エナドリの飲みすぎチェック</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='study-plan.v1';
+const t0=new Date();t0.setHours(0,0,0,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const def=new Date(t0);def.setDate(def.getDate()+14);
+let st=Object.assign({exam:iso(def),rev:2,dw:[1,1,1,1,1,1,1],items:[['教科書',120,0],['問題集',80,0],['過去問',3,0]]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const W='日月火水木金土';
+function calc(){
+  st.exam=$('exam').value;st.rev=+$('rev').value;
+  const ex=new Date(st.exam+'T00:00:00');
+  if(isNaN(ex)||ex<=t0){$('per').textContent='試験日を今日より後にしてください';$('plan').innerHTML='';save();return;}
+  const last=new Date(ex);last.setDate(last.getDate()-1-st.rev);
+  const days=[];for(let d=new Date(t0);d<=last;d.setDate(d.getDate()+1))if(st.dw[d.getDay()])days.push(new Date(d));
+  const left=Math.round((ex-t0)/864e5);
+  $('info').textContent=`試験まであと${left}日 ・ 勉強する日 ${days.length}日 ＋ 復習日 ${st.rev}日`;
+  if(!days.length){$('per').textContent='勉強できる日がありません（復習日を減らすか曜日を増やして）';$('plan').innerHTML='';save();return;}
+  const its=st.items.filter(i=>i[1]>i[2]);
+  $('per').innerHTML=its.map(i=>`${i[0]}：<b>${Math.ceil((i[1]-i[2])/days.length*10)/10}</b>／日（残り${i[1]-i[2]}）`).join('<br>')||'<b class="good">全部終わってる！あとは復習</b>';
+  let h='<tr><th>日付</th>'+its.map(i=>`<th>${i[0]}</th>`).join('')+'</tr>';
+  days.slice(0,60).forEach((d,k)=>{h+=`<tr${k===0?' class="hl"':''}><td>${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})</td>`+its.map(i=>{const r=i[1]-i[2],a=i[2]+Math.round(r*k/days.length)+1,b=i[2]+Math.round(r*(k+1)/days.length);return `<td>${b>=a?(a===b?a:a+'〜'+b):'-'}</td>`;}).join('')+'</tr>';});
+  for(let k=st.rev;k>=1;k--){const d=new Date(ex);d.setDate(d.getDate()-k);if(d>=t0)h+=`<tr><td>${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})</td><td colspan="${its.length||1}">復習日</td></tr>`;}
+  $('plan').innerHTML=h;save();
+}
+function render(){
+  $('list').innerHTML=st.items.map((it,i)=>`<div class="mt"><input type="text" value="${it[0]}" data-i="${i}" data-k="0"><input type="number" value="${it[1]}" data-i="${i}" data-k="1" inputmode="numeric"><input type="number" value="${it[2]}" data-i="${i}" data-k="2" inputmode="numeric"><button data-x="${i}">✕</button></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{const k=+el.dataset.k;st.items[el.dataset.i][k]=k?(+el.value||0):el.value;calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.items.splice(+b.dataset.x,1);render();});
+  calc();
+}
+function dw(){$('dw').innerHTML='';[...W].forEach((w,i)=>{const b=document.createElement('button');b.textContent=w;b.className=st.dw[i]?'on':'';b.onclick=()=>{st.dw[i]=st.dw[i]?0:1;dw();calc();};$('dw').appendChild(b);});}
+$('exam').value=st.exam;$('rev').value=st.rev;$('exam').onchange=calc;$('rev').onchange=calc;
+$('add').onclick=()=>{st.items.push(['教材',50,0]);render();};
+dw();render();
+</script>
+</body>
+</html>

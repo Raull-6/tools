@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガソリン代 割り勘 計算機｜距離・燃費・高速代から1人いくら？運転手の分も</title>
+<meta name="description" content="ドライブや旅行のガソリン代を、距離・燃費・ガソリン価格から計算して割り勘。高速代・駐車場代も入れられて、運転手は払わない・運転手は半額、などの分け方にも対応。LINEに貼れる結果コピーつき。">
+<link rel="canonical" href="https://raull-6.github.io/tools/gas-warikan/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-sauna">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🚗 ガソリン代 割り勘 計算機<small>距離・燃費・高速代から、1人いくら？</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">走る距離（片道 km）</label><input type="number" id="km" inputmode="decimal"></div>
+      <div><label class="f">往復？</label><select id="rt"><option value="2">往復</option><option value="1">片道だけ</option></select></div>
+    </div>
+    <div class="row">
+      <div><label class="f">燃費（km/L）</label><input type="number" id="eff" inputmode="decimal"></div>
+      <div><label class="f">ガソリン（円/L）</label><input type="number" id="gp" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label class="f">高速代（合計 円）</label><input type="number" id="toll" inputmode="numeric"></div>
+      <div><label class="f">駐車場など（円）</label><input type="number" id="park" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label class="f">乗る人数（運転手も含む）</label><input type="number" id="ppl" inputmode="numeric"></div>
+      <div><label class="f">端数</label><select id="unit"><option value="1">1円単位</option><option value="10">10円単位</option><option value="100">100円単位</option></select></div>
+    </div>
+    <label class="f">分け方</label><div class="pills" id="modeP"></div>
+  </div>
+
+  <div class="card">
+    <div class="grid3"><div class="stat">ガソリン<b id="gl">-</b></div><div class="stat">ガソリン代<b id="gc">-</b></div><div class="stat">合計<b id="all">-</b></div></div>
+    <div class="result"><div class="lbl" id="lbl">1人あたり</div><div class="big" id="per">-</div><div class="sub" id="sub"></div></div>
+    <div class="btns"><button id="copy">結果をコピー（LINEに貼れる）</button></div>
+  </div>
+
+  <section class="doc">
+    <h2>ガソリン代の計算式</h2>
+    <p>ガソリン代 ＝ 走る距離 ÷ 燃費 × ガソリンの値段。例えば往復200kmを燃費15km/Lの車で、ガソリン170円/Lなら、200÷15×170＝<b>約2,267円</b>です。燃費はカタログの数字より実際は2〜3割悪いことが多いので、わからなければ普通車で12〜15km/L、軽自動車で15〜18km/Lくらいが目安。</p>
+    <h2>どう分けるのがいい？</h2>
+    <p>いちばん多いのは全員で均等に割る方法。でも、運転してくれる人や車を出してくれる人は、運転の疲れや車の傷み（タイヤ・オイル・保険）も負担しています。「運転手は払わない」「車の持ち主には多めに」にするとモメにくいです。出発前に決めておくのがおすすめ。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../warikan-keisha/">傾斜 割り勘 計算機<span>上司多め・学生少なめ</span></a>
+    <a href="../tatekae/">立て替え精算<span>旅行で誰が誰にいくら払う？</span></a>
+    <a href="../teiki/">定期券 どっちが得？<span>定期と毎回払いを比べる</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='gas-warikan.v1';
+const F=['km','rt','eff','gp','toll','park','ppl','unit'];
+let st=Object.assign({km:100,rt:2,eff:14,gp:170,toll:0,park:0,ppl:4,unit:10,mode:'eq'},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+let txt='';
+function calc(){
+  F.forEach(k=>st[k]=+$(k).value||0);localStorage.setItem(KEY,JSON.stringify(st));
+  const dist=st.km*st.rt, L=st.eff?dist/st.eff:0, gc=L*st.gp, all=gc+st.toll+st.park, n=Math.max(1,st.ppl), u=st.unit||1;
+  $('gl').textContent=L.toFixed(1)+'L';$('gc').textContent=yen(gc)+'円';$('all').textContent=yen(all)+'円';
+  const up=v=>Math.ceil(v/u-1e-9)*u;
+  let per,s,lbl='1人あたり';
+  if(st.mode==='eq'){per=up(all/n);s=`${n}人で均等に ・ 集めると${yen(per*n)}円`;txt=`ドライブ代（${dist}km）\n合計 ${yen(all)}円 → 1人 ${yen(per)}円（${n}人）`;}
+  else if(st.mode==='nodrv'){const m=Math.max(1,n-1);per=up(all/m);lbl='同乗者 1人あたり';s=`運転手は0円、同乗者${m}人で割る`;txt=`ドライブ代（${dist}km）\n合計 ${yen(all)}円 → 同乗者1人 ${yen(per)}円（運転手は0円）`;}
+  else{const w=n-1+0.5;const p=all/w;per=up(p);const d=up(p*0.5);lbl='同乗者 1人あたり';s=`運転手は半額の${yen(d)}円 ・ 同乗者${n-1}人は${yen(per)}円`;txt=`ドライブ代（${dist}km）\n合計 ${yen(all)}円 → 同乗者1人 ${yen(per)}円、運転手 ${yen(d)}円`;}
+  $('lbl').textContent=lbl;$('per').innerHTML=`${yen(per)}<small> 円</small>`;$('sub').innerHTML=`走る距離 ${dist}km ・ ${s}`;
+}
+function pills(){$('modeP').innerHTML='';[['eq','全員で均等'],['nodrv','運転手は払わない'],['half','運転手は半額']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st.mode===v?'on':'';b.onclick=()=>{st.mode=v;pills();calc();};$('modeP').appendChild(b);});}
+F.forEach(k=>{$(k).value=st[k];$(k).oninput=calc;$(k).onchange=calc;});
+$('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(txt).then(()=>{this.textContent='コピーした！';setTimeout(()=>this.textContent='結果をコピー（LINEに貼れる）',1200);});};
+pills();calc();
+</script>
+</body>
+</html>

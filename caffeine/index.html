@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>カフェイン 計算機｜今日あと何杯OK？コーヒー・エナジードリンク・お茶の合計</title>
+<meta name="description" content="今日飲んだコーヒー・エナジードリンク・紅茶・緑茶・コーラなどをタップするだけで、カフェインの合計（mg）を計算。1日の目安400mgまであと何杯飲めるか、寝る前に控えたい時間もわかる。テスト前・徹夜前の飲みすぎチェックに。">
+<link rel="canonical" href="https://raull-6.github.io/tools/caffeine/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.meter{height:14px;background:var(--btn);border-radius:7px;overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:var(--green);transition:width .3s}.meter i.w{background:var(--gold)}.meter i.o{background:#e5484d}</style>
+</head>
+<body class="t-food">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>☕ カフェイン 計算機<small>今日あと何杯OK？</small></h1>
+
+  <div class="card">
+    <label class="f">1日の目安</label><div class="pills" id="limP"></div>
+    <div class="result">
+      <div class="lbl">今日のカフェイン</div>
+      <div class="big" id="tot">0<small> mg</small></div>
+      <div class="meter"><i id="bar"></i></div>
+      <div class="sub" id="sub" style="margin-top:6px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>飲んだものを＋（1杯・1本の量はよくある量）</h3>
+    <div id="list"></div>
+    <div class="btns"><button id="reset">今日の記録をリセット</button></div>
+    <div class="note">エナジードリンクは商品で量がかなりちがいます。缶の成分表示（カフェイン○mg）で数字を変えられます。</div>
+  </div>
+
+  <section class="doc">
+    <h2>カフェインの1日の目安</h2>
+    <p>健康な大人なら<b>1日400mgまで</b>（コーヒーでマグカップ3杯くらい）が、海外の食品安全機関などがよく使う目安です。妊娠中・授乳中の人は200〜300mgまで、子どもはもっと少なくとされています。日本では公式な上限は決められていませんが、とりすぎるとめまい・動悸・不眠・吐き気などが起きることがあります。</p>
+    <h2>主な飲み物のカフェイン量（目安）</h2>
+    <table class="t">
+      <tr><th>飲み物</th><th>100mlあたり</th></tr>
+      <tr><td>ドリップコーヒー</td><td>約60mg</td></tr>
+      <tr><td>インスタントコーヒー</td><td>約57mg</td></tr>
+      <tr><td>紅茶</td><td>約30mg</td></tr>
+      <tr><td>煎茶</td><td>約20mg</td></tr>
+      <tr><td>玉露</td><td>約160mg</td></tr>
+      <tr><td>エナジードリンク</td><td>約32〜300mg（商品による）</td></tr>
+    </table>
+    <p>カフェインは体の中で半分になるまで4〜6時間くらいかかります。夜しっかり寝たいなら、寝る6時間前からは控えめに。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../study-plan/">テスト勉強 逆算計画<span>1日何ページやればいい？</span></a>
+    <a href="../yaruki/">勉強のやる気が出る言葉<span>押すたびに1つ届く</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='caffeine.v1';
+const DEF=[['ドリップコーヒー（マグ200ml）',120],['缶コーヒー（185ml）',100],['カフェのコーヒー（大きいサイズ）',230],['エスプレッソ（1ショット）',70],['エナジードリンク（250ml）',80],['エナジードリンク（355ml）',140],['紅茶（200ml）',60],['緑茶・煎茶（200ml）',40],['コーラ（500ml）',50],['眠気覚ましドリンク（1本）',120]];
+let st=Object.assign({lim:400,mg:DEF.map(d=>d[1]),cnt:DEF.map(()=>0),day:'',time:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const td=new Date().toDateString();if(st.day!==td){st.day=td;st.cnt=DEF.map(()=>0);st.time=[];}
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function calc(){
+  const t=DEF.reduce((a,d,i)=>a+st.mg[i]*st.cnt[i],0), p=t/st.lim*100;
+  $('tot').innerHTML=`${t}<small> mg</small>`;
+  const b=$('bar');b.style.width=Math.min(100,p)+'%';b.className=p>100?'o':p>75?'w':'';
+  const left=st.lim-t;
+  $('sub').innerHTML=left>=0?`目安${st.lim}mgまで あと <b>${left}mg</b><br>コーヒー（マグ）なら あと <b>${Math.floor(left/120)}杯</b> ・ エナドリ（250ml）なら <b>${Math.floor(left/80)}本</b>`:`<b class="bad">目安を${-left}mgオーバー</b><br>今日はもう水かカフェインなしの飲み物に`;
+  save();
+}
+function render(){
+  $('list').innerHTML=DEF.map((d,i)=>`<div class="cnt"><span>${d[0]}<br><small style="color:var(--sub)"><input type="number" value="${st.mg[i]}" data-i="${i}" style="width:64px;padding:2px 6px;font-size:13px" inputmode="numeric"> mg</small></span><button data-i="${i}" data-d="-1">−</button><b>${st.cnt[i]}</b><button data-i="${i}" data-d="1">＋</button></div>`).join('');
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.cnt[b.dataset.i]=Math.max(0,st.cnt[b.dataset.i]+(+b.dataset.d));render();});
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{st.mg[el.dataset.i]=+el.value||0;calc();});
+  calc();
+}
+function pills(){$('limP').innerHTML='';[[400,'大人 400mg'],[200,'妊娠中・授乳中 200mg'],[100,'ひかえめ 100mg']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st.lim===v?'on':'';b.onclick=()=>{st.lim=v;pills();calc();};$('limP').appendChild(b);});}
+$('reset').onclick=()=>{st.cnt=DEF.map(()=>0);render();};
+pills();render();
+</script>
+</body>
+</html>

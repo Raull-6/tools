@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大学 欠席 あと何回休める？計算機｜授業ごとに欠席回数を管理</title>
+<meta name="description" content="大学の授業ごとに、あと何回欠席できるかを計算・管理。全15回・出席3分の2以上などのルールを授業ごとに設定して、欠席・遅刻を＋で記録。危ない授業が一目でわかる。登録不要・無料、データは端末にだけ保存。">
+<link rel="canonical" href="https://raull-6.github.io/tools/kesseki/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.cs{background:var(--in);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}.cs .top{display:flex;align-items:center;gap:8px}.cs .top b{flex:1;font-size:16px}.cs .left{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.cs .left small{font-size:12px;font-weight:500;color:var(--sub)}.cs .ctl{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px;color:var(--sub)}.cs .ctl button{padding:6px 10px;font-size:13px}.cs .ctl span{flex:1}.cs.warn{border-color:#e0a100}.cs.out{border-color:#d33}.cs .x{background:none;color:var(--sub);padding:4px}</style>
+</head>
+<body class="t-uni">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>欠席 あと何回休める？<small>大学の授業ごとに、欠席回数を管理</small></h1>
+
+  <div class="card">
+    <label class="f">授業名</label><input type="text" id="nm" placeholder="例：線形代数" maxlength="20">
+    <div class="row">
+      <div><label class="f">授業の回数</label><input type="number" id="tot" value="15" inputmode="numeric"></div>
+      <div><label class="f">出席が必要な割合</label><select id="rule"><option value="0.6666667">3分の2以上</option><option value="0.8">8割以上</option><option value="0.75">4分の3以上</option><option value="0.7">7割以上</option><option value="0.6">6割以上</option></select></div>
+    </div>
+    <div class="row">
+      <div><label class="f">遅刻 何回で欠席1回？</label><select id="late"><option value="3">3回</option><option value="2">2回</option><option value="0">遅刻は数えない</option></select></div>
+    </div>
+    <div class="btns"><button class="primary" id="add">授業を追加</button></div>
+  </div>
+
+  <div id="list"></div>
+  <div class="note" style="text-align:center" id="empty">授業を追加すると、ここに「あと何回休めるか」が出ます。</div>
+
+  <section class="doc">
+    <h2>欠席できる回数の計算方法</h2>
+    <p>多くの大学では「授業回数の3分の2以上の出席」が単位をもらう条件です。全15回なら、出席が必要なのは10回、つまり<b>欠席できるのは5回まで</b>。6回休むと試験を受けられない授業もあります。</p>
+    <p>計算式：欠席できる回数 ＝ 授業回数 −（授業回数 × 必要な出席割合 を切り上げた数）</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>ルールは大学共通？</dt><dd>大学や授業によってちがいます。シラバスや最初の授業の説明を確認して、授業ごとに設定してください。</dd>
+      <dt>公欠（就活・病気など）は？</dt><dd>公欠扱いになる欠席は記録しなくてOKです。扱いは大学の規定を確認してください。</dd>
+      <dt>データは保存される？</dt><dd>この端末のブラウザの中だけに保存されます。ホーム画面に追加すると毎回すぐ開けます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../study-plan/">テスト勉強 逆算計画<span>1日何ページやればいい？</span></a>
+    <a href="../kyudai-gpa/">九大 GPA 計算機<span>S・A・B・C・FからGPA</span></a>
+    <a href="../fuyou/">扶養内 あと何時間働ける？<span>学生バイトの年収の壁</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='kesseki.v1';
+let st=Object.assign({list:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const esc=s=>s.replace(/[<&]/g,c=>c==='<'?'&lt;':'&amp;');
+function info(c){const need=Math.ceil(c.tot*c.rule-1e-6),max=c.tot-need,abs=c.abs+(c.late?Math.floor(c.lt/c.late):0);return{max,abs,left:max-abs};}
+function render(){
+  $('empty').style.display=st.list.length?'none':'';
+  $('list').innerHTML=st.list.map((c,i)=>{const f=info(c);const cls=f.left<0?' out':f.left<=1?' warn':'';
+    return `<div class="cs${cls}"><div class="top"><b>${esc(c.nm)}</b><div class="left ${f.left<0?'bad':f.left<=1?'gold':'good'}">${f.left<0?'アウト':f.left}<small>${f.left<0?'':' 回休める'}</small></div><button class="x" data-x="${i}">✕</button></div>
+    <div class="ctl"><span>欠席 ${c.abs}/${f.max}回${c.late?` ・ 遅刻 ${c.lt}回（${c.late}回で欠席1）`:''}</span><button data-i="${i}" data-k="abs" data-d="-1">欠席−</button><button data-i="${i}" data-k="abs" data-d="1">欠席＋</button>${c.late?`<button data-i="${i}" data-k="lt" data-d="1">遅刻＋</button>`:''}</div></div>`;}).join('');
+  $('list').querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{const c=st.list[b.dataset.i];c[b.dataset.k]=Math.max(0,c[b.dataset.k]+(+b.dataset.d));save();render();});
+  $('list').querySelectorAll('button[data-x]').forEach(b=>b.onclick=()=>{if(confirm('この授業を削除しますか？')){st.list.splice(+b.dataset.x,1);save();render();}});
+}
+$('add').onclick=()=>{st.list.push({nm:$('nm').value.trim()||`授業${st.list.length+1}`,tot:+$('tot').value||15,rule:+$('rule').value,late:+$('late').value,abs:0,lt:0});$('nm').value='';save();render();};
+render();
+</script>
+</body>
+</html>
