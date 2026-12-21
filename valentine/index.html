@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バレンタイン 予算計算 2027｜友チョコ・義理チョコ・本命、何個でいくら？手作りの材料も</title>
+<meta name="description" content="バレンタイン2027の予算を、本命・友チョコ・義理チョコ・家族・自分用の人数と1人あたりの金額から計算。手作りなら材料の量（板チョコ何枚）も。ホワイトデーのお返しの目安と、2月14日まであと何日かも表示。">
+<link rel="canonical" href="https://raull-6.github.io/tools/valentine/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.vr{display:grid;grid-template-columns:1fr 80px 112px;gap:6px;align-items:center;margin-top:6px;font-size:14px}.vr input{padding:8px;font-size:15px}.vr .cn{display:flex;align-items:center;gap:3px}.vr .cn button{width:32px;height:36px;padding:0;font-size:18px}.vr .cn b{width:24px;text-align:center}.vr.h{font-size:11px;color:var(--sub)}</style>
+</head>
+<body class="t-choco">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🍫 バレンタイン 予算計算 2027<small>何個でいくら？手作りの材料も</small></h1>
+
+  <div class="card">
+    <div class="note" style="text-align:center;font-size:14px" id="cd"></div>
+    <div class="vr h"><span>だれに</span><span>1人（円）</span><span>人数</span></div>
+    <div id="list"></div>
+    <div class="result"><div class="lbl">バレンタインの予算</div><div class="big" id="tot">-</div><div class="sub" id="sub"></div></div>
+  </div>
+
+  <h2>手作りする場合</h2>
+  <div class="card">
+    <label class="f">作るもの</label><div class="pills" id="mkP"></div>
+    <div class="result"><div class="sub" id="mk">-</div></div>
+    <div class="note">配る人数（本命以外の合計）から、だいたいの材料を出しています。ラッピング代は1人50〜100円くらいを足して考えてください。</div>
+  </div>
+
+  <section class="doc">
+    <h2>バレンタインの相場（目安）</h2>
+    <table class="t">
+      <tr><th>だれに</th><th>よくある金額</th></tr>
+      <tr><td>本命</td><td>2,000〜5,000円</td></tr>
+      <tr><td>友チョコ</td><td>100〜500円</td></tr>
+      <tr><td>義理チョコ（職場など）</td><td>300〜1,000円</td></tr>
+      <tr><td>家族</td><td>500〜2,000円</td></tr>
+      <tr><td>自分用（ごほうび）</td><td>1,000〜3,000円</td></tr>
+    </table>
+    <p>ホワイトデー（3月14日）のお返しは、もらった額と同じ〜2倍くらいが目安と言われます。職場の義理チョコは、みんなでまとめて1つ贈るのも最近は定番です。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../payday/">給料日まで 1日いくら使える？<span>2月の出費の計画に</span></a>
+    <a href="../oshi-birthday/">推しの誕生日カウントダウン<span>あと何日？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='valentine.v1';
+let st=Object.assign({rows:[['本命',3000,1],['友チョコ',200,8],['義理チョコ',500,0],['家族',1000,2],['自分用',2000,1]],mk:'brownie'},JSON.parse(localStorage.getItem(KEY)||'{}'));
+// 作るもの: [名前, 1人分の個数, 板チョコ(50g)枚/個, その他の材料/個, 1個あたり材料費]
+const MK=[['brownie','ブラウニー',2,0.25,'卵・バター・小麦粉',60],['truffle','生チョコ',3,0.3,'生クリーム・ココア',70],['cookie','チョコクッキー',3,0.1,'バター・小麦粉・砂糖',25],['cupcake','カップケーキ',1,0.5,'卵・バター・小麦粉',90]];
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+function cd(){const n=new Date(),y=(n.getMonth()>1||(n.getMonth()===1&&n.getDate()>14))?n.getFullYear()+1:n.getFullYear();const v=new Date(y,1,14),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const d=Math.round((v-t)/864e5);$('cd').innerHTML=d?`${y}年2月14日まで あと <b>${d}日</b>`:'<b>今日はバレンタイン！</b>';}
+function calc(){
+  const tot=st.rows.reduce((a,r)=>a+r[1]*r[2],0), cnt=st.rows.reduce((a,r)=>a+r[2],0);
+  $('tot').innerHTML=`${yen(tot)}<small> 円</small>`;
+  $('sub').innerHTML=`${cnt}人分 ・ ホワイトデーにもらえる目安 ${yen(tot)}〜${yen(tot*2)}円`;
+  const giv=st.rows.filter(r=>r[0]!=='本命'&&r[0]!=='自分用').reduce((a,r)=>a+r[2],0), m=MK.find(x=>x[0]===st.mk);
+  const pcs=giv*m[2];
+  $('mk').innerHTML=giv?`${m[1]}を ${giv}人×${m[2]}個 ＝ <b>${pcs}個</b><br>板チョコ（50g）<b>約${Math.ceil(pcs*m[3])}枚</b> ＋ ${m[4]}<br>材料費の目安 約${yen(pcs*m[5])}円（1人 約${yen(pcs*m[5]/giv)}円）`:'配る人数を入れてください';
+  localStorage.setItem(KEY,JSON.stringify(st));
+}
+function render(){
+  $('list').innerHTML=st.rows.map((r,i)=>`<div class="vr"><span>${r[0]}</span><input type="number" value="${r[1]}" data-i="${i}" inputmode="numeric"><div class="cn"><button data-i="${i}" data-d="-1">−</button><b>${r[2]}</b><button data-i="${i}" data-d="1">＋</button></div></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{st.rows[el.dataset.i][1]=+el.value||0;calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=st.rows[b.dataset.i];r[2]=Math.max(0,r[2]+(+b.dataset.d));render();});
+  calc();
+}
+function pills(){$('mkP').innerHTML='';MK.forEach(m=>{const b=document.createElement('button');b.textContent=m[1];b.className=st.mk===m[0]?'on':'';b.onclick=()=>{st.mk=m[0];pills();calc();};$('mkP').appendChild(b);});}
+cd();pills();render();
+</script>
+</body>
+</html>

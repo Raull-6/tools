@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電子レンジ ワット数 換算｜500W・600W・700W・1000Wで何分何秒？2個温めるときも</title>
+<meta name="description" content="お弁当や冷凍食品に書いてある「500Wで○分」を、家のレンジのワット数（500W・600W・700W・800W・1000W）で何分何秒にすればいいかを一発で換算。2個・3個まとめて温めるときの目安時間と早見表つき。">
+<link rel="canonical" href="https://raull-6.github.io/tools/microwave/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.mm{display:flex;gap:6px;align-items:center}.mm input{text-align:center}.mm span{flex:0 0 auto;color:var(--sub)}</style>
+</head>
+<body class="t-egg">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>電子レンジ ワット数 換算<small>袋に書いてある時間を、家のレンジ用に</small></h1>
+
+  <div class="card">
+    <label class="f">袋・レシピに書いてあるワット数</label><div class="pills" id="fromP"></div>
+    <label class="f">書いてある時間</label>
+    <div class="mm"><input type="number" id="min" inputmode="numeric"><span>分</span><input type="number" id="sec" inputmode="numeric" step="10"><span>秒</span></div>
+    <label class="f">家のレンジのワット数</label><div class="pills" id="toP"></div>
+    <label class="f">温める数</label><div class="pills" id="numP"></div>
+    <div class="result"><div class="lbl" id="lbl">-</div><div class="big" id="out">-</div><div class="sub" id="sub"></div></div>
+  </div>
+
+  <h2>早見表</h2>
+  <div class="card"><table class="t" id="tbl"></table></div>
+
+  <section class="doc">
+    <h2>計算のしかた</h2>
+    <p>温める時間はワット数に反比例します。<b>家のレンジの時間 ＝ 書いてある時間 × 書いてあるW ÷ 家のレンジのW</b>。例えば「500Wで3分」を600Wで温めるなら、3分×500÷600＝2分30秒です。</p>
+    <p>2個まとめて温めるときは約1.8倍、3個なら約2.5倍が目安（ちょうど2倍・3倍だと温めすぎになりやすい）。足りなければ10秒ずつ追加してください。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>家のレンジが何ワットかわからない</dt><dd>レンジの扉の内側や本体の横・後ろのシールに「定格高周波出力 ○W」と書いてあります。多くの家庭用レンジは500W・600Wに切り替えられます。</dd>
+      <dt>1000Wは同じように計算していい？</dt><dd>計算はできますが、高いワット数は短時間しか使えない機種も多く、ムラになりやすいです。お弁当などは600W以下がおすすめ。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../yudetamago/">ゆで卵 タイマー<span>半熟・固ゆでを自動計算</span></a>
+    <a href="../danbou-denkidai/">暖房 電気代 比較計算<span>1時間いくら？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='microwave.v1';
+const W=[500,600,700,800,1000];
+let st=Object.assign({from:500,to:600,min:3,sec:0,num:1},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const NUM=[[1,'1個',1],[2,'2個',1.8],[3,'3個',2.5]];
+const fmt=s=>{s=Math.round(s/10)*10;const m=Math.floor(s/60),r=s%60;return m?(r?`${m}分${r}秒`:`${m}分`):`${r}秒`;};
+function calc(){
+  st.min=+$('min').value||0;st.sec=+$('sec').value||0;localStorage.setItem(KEY,JSON.stringify(st));
+  const base=st.min*60+st.sec, k=NUM.find(n=>n[0]===st.num)[2], t=base*st.from/st.to*k;
+  $('lbl').textContent=`${st.from}Wで${fmt(base)} → ${st.to}W${st.num>1?`・${st.num}個`:''}なら`;
+  $('out').textContent=base?fmt(t):'-';
+  $('sub').textContent=base?'10秒単位で丸めています。様子を見て10秒ずつ追加を':'';
+  const list=[30,60,90,120,180,240,300,360,480,600];
+  $('tbl').innerHTML=`<tr><th>${st.from}W</th>`+W.filter(w=>w!==st.from).map(w=>`<th>${w}W</th>`).join('')+'</tr>'+list.map(s=>`<tr${s===base?' class="hl"':''}><td>${fmt(s)}</td>`+W.filter(w=>w!==st.from).map(w=>`<td>${fmt(s*st.from/w)}</td>`).join('')+'</tr>').join('');
+}
+function pills(id,list,k){$(id).innerHTML='';list.forEach(it=>{const v=Array.isArray(it)?it[0]:it,l=Array.isArray(it)?it[1]:it+'W';const b=document.createElement('button');b.textContent=l;b.className=st[k]===v?'on':'';b.onclick=()=>{st[k]=v;pills(id,list,k);calc();};$(id).appendChild(b);});}
+pills('fromP',W,'from');pills('toP',W,'to');pills('numP',NUM,'num');
+['min','sec'].forEach(k=>{$(k).value=st[k];$(k).oninput=calc;});
+calc();
+</script>
+</body>
+</html>

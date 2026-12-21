@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゆで卵 タイマー｜半熟・とろとろ・固ゆでを卵のサイズと温度で自動計算</title>
+<meta name="description" content="ゆで卵の茹で時間を、仕上がり（とろとろ・半熟・固ゆで）、卵のサイズ（S〜LL）、冷蔵庫から出したてか常温かで自動計算して、そのままタイマーで計れる。沸騰したお湯に入れる作り方。音とバイブでお知らせ。">
+<link rel="canonical" href="https://raull-6.github.io/tools/yudetamago/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.egg{width:120px;height:150px;margin:6px auto;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center}.egg i{display:block;width:66px;height:66px;border-radius:50%;transition:.3s}.tt{font-size:54px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}</style>
+</head>
+<body class="t-egg">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🥚 ゆで卵 タイマー<small>仕上がり・サイズ・温度で茹で時間を自動計算</small></h1>
+
+  <div class="card">
+    <label class="f">仕上がり</label><div class="pills" id="doneP"></div>
+    <label class="f">卵のサイズ</label><div class="pills" id="sizeP"></div>
+    <label class="f">卵の温度</label><div class="pills" id="tempP"></div>
+    <div class="egg"><i id="yolk"></i></div>
+    <div class="tt" id="tt">-</div>
+    <div class="note" style="text-align:center" id="desc"></div>
+    <div class="btns"><button class="primary" id="go">お湯に入れたらスタート</button><button id="rs">リセット</button></div>
+  </div>
+
+  <section class="doc">
+    <h2>失敗しないゆで卵の作り方</h2>
+    <ol>
+      <li>鍋にたっぷりお湯をわかす（卵がかぶるくらい）</li>
+      <li>沸騰したら弱めの中火にして、お玉で卵をそっと入れる</li>
+      <li>入れたらすぐスタート。最初の1分は菜箸でころがすと黄身が真ん中に</li>
+      <li>時間になったらすぐ冷水（氷水）に入れて3分以上冷やす。殻がむきやすくなる</li>
+    </ol>
+    <h2>茹で時間の目安（沸騰したお湯から・冷蔵庫のLサイズ）</h2>
+    <table class="t">
+      <tr><th>仕上がり</th><th>時間</th></tr>
+      <tr><td>とろとろ（温泉卵より固め）</td><td>6分半</td></tr>
+      <tr><td>半熟（ラーメンの味玉くらい）</td><td>7分半</td></tr>
+      <tr><td>しっかり半熟</td><td>9分</td></tr>
+      <tr><td>固ゆで</td><td>11分</td></tr>
+    </table>
+    <p>Mサイズは約30秒短く、LLは約30秒長く。常温の卵は約1分短くなります。コンロの火力や鍋の大きさ、一度に入れる個数でも変わるので、好みに合わせて調整してください。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../microwave/">電子レンジ ワット数 換算<span>500W→600Wは何分？</span></a>
+    <a href="../kome/">お米 1合・茶碗1杯 何円？<span>1か月のお米代も</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='yudetamago.v1';
+const DONE=[['toro','とろとろ',390,'#ffb300','黄身がとろっと流れる'],['han','半熟',450,'#ffa000','味玉くらい、まわりだけ固まる'],['shikkari','しっかり半熟',540,'#f59b00','真ん中だけしっとり'],['kata','固ゆで',660,'#f6c64a','黄身まで全部固まる']];
+const SIZE=[['S','S',-60],['M','M',-30],['L','L',0],['LL','LL',30]];
+const TEMP=[['cold','冷蔵庫から出したて',0],['room','常温',-60]];
+let st=Object.assign({done:'han',size:'L',temp:'cold'},JSON.parse(localStorage.getItem(KEY)||'{}'));
+let sec=0,end=0,tick=null,actx=null;
+const f=s=>`${Math.floor(s/60)}:${String(Math.max(0,Math.ceil(s)%60)).padStart(2,'0')}`;
+function total(){const d=DONE.find(x=>x[0]===st.done),s=SIZE.find(x=>x[0]===st.size),t=TEMP.find(x=>x[0]===st.temp);return [d[2]+s[2]+t[2],d];}
+function show(){const [t,d]=total();if(!tick){sec=t;$('tt').textContent=f(t);}$('yolk').style.background=d[3];$('desc').textContent=`${d[1]}：${d[4]}`;localStorage.setItem(KEY,JSON.stringify(st));}
+function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<4;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=988;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.4;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3);}}catch(e){}try{navigator.vibrate&&navigator.vibrate([400,200,400,200,400]);}catch(e){}}
+function stop(){clearInterval(tick);tick=null;$('go').textContent='お湯に入れたらスタート';}
+$('go').onclick=()=>{if(tick){stop();show();return;}try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();}catch(e){}end=Date.now()+sec*1000;$('go').textContent='ストップ';try{navigator.wakeLock&&navigator.wakeLock.request('screen');}catch(e){}
+  tick=setInterval(()=>{const l=(end-Date.now())/1000;$('tt').textContent=f(l);if(l<=0){stop();$('tt').textContent='できた！';$('desc').textContent='すぐ冷水へ！3分以上冷やすと殻がむきやすい';beep();}},200);};
+$('rs').onclick=()=>{stop();show();};
+function pills(id,list,k){$(id).innerHTML='';list.forEach(it=>{const b=document.createElement('button');b.textContent=it[1];b.className=st[k]===it[0]?'on':'';b.onclick=()=>{st[k]=it[0];pills(id,list,k);if(!tick)show();};$(id).appendChild(b);});}
+pills('doneP',DONE,'done');pills('sizeP',SIZE,'size');pills('tempP',TEMP,'temp');show();
+</script>
+</body>
+</html>

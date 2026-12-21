@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レポート・卒論 1日何文字？逆算計算機｜締め切りから毎日の執筆量と進み具合</title>
+<meta name="description" content="レポートや卒論の締め切り・目標文字数・今の文字数を入れるだけで、1日何文字書けば間に合うかを逆算。見直しの日も確保して、今日の目標と進み具合（予定より進んでる？遅れてる？）がわかる。原稿用紙何枚分かも表示。">
+<link rel="canonical" href="https://raull-6.github.io/tools/report-plan/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>input[type=date]{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--in);color:var(--text);font-size:16px;font-family:inherit}.prog{height:12px;background:var(--btn);border-radius:6px;overflow:hidden;margin-top:8px;position:relative}.prog i{display:block;height:100%;background:var(--accent)}.prog b{position:absolute;top:-3px;width:2px;height:18px;background:var(--gold)}</style>
+</head>
+<body class="t-uni">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>レポート・卒論 1日何文字？<small>締め切りから逆算して、毎日の執筆量</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">書き始めた日</label><input type="date" id="start"></div>
+      <div><label class="f">締め切り</label><input type="date" id="due"></div>
+    </div>
+    <div class="row">
+      <div><label class="f">目標の文字数</label><input type="number" id="goal" inputmode="numeric"></div>
+      <div><label class="f">今の文字数</label><input type="number" id="now" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label class="f">見直しに残す日数</label><select id="rev"><option value="0">0日</option><option value="1">1日</option><option value="2">2日</option><option value="3">3日</option><option value="7">1週間</option><option value="14">2週間</option></select></div>
+      <div><label class="f">書かない日（週）</label><select id="off"><option value="0">なし</option><option value="1">週1日</option><option value="2">週2日</option></select></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="result"><div class="lbl">今日から1日に書く文字数</div><div class="big" id="per">-</div><div class="sub" id="sub"></div>
+      <div class="prog"><i id="pi"></i><b id="pb"></b></div><div class="note" id="pn"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>計算のしかた</h2>
+    <p>1日の文字数 ＝（目標の文字数 − 今の文字数）÷ 締め切りまでに書ける日数。書ける日数は、締め切りまでの日数から「見直しに残す日」と「書かない日」を引いたものです。例えば卒論2万字で今5,000字、書ける日が50日なら、1日300字。</p>
+    <p>黄色い線は「予定どおりなら今ここ」という位置です。バーが線より右なら予定より進んでいます。</p>
+    <h2>文字数の目安</h2>
+    <table class="t">
+      <tr><th></th><th>文字数</th><th>原稿用紙</th></tr>
+      <tr><td>授業のレポート</td><td>2,000〜4,000字</td><td>5〜10枚</td></tr>
+      <tr><td>卒業論文（文系）</td><td>2万〜4万字</td><td>50〜100枚</td></tr>
+      <tr><td>卒業論文（理系）</td><td>1万〜3万字＋図表</td><td>-</td></tr>
+    </table>
+    <p>文字数や形式は大学・先生によってちがうので、必ず指示を確認してください。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../study-plan/">テスト勉強 逆算計画<span>1日何ページやればいい？</span></a>
+    <a href="../sotsugyo-tani/">卒業単位 あと何単位？<span>区分ごとに足りない単位</span></a>
+    <a href="../yaruki/">勉強のやる気が出る言葉<span>押すたびに1つ届く</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='report-plan.v1';
+const t0=new Date();t0.setHours(0,0,0,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const dd=n=>{const d=new Date(t0);d.setDate(d.getDate()+n);return iso(d);};
+let st=Object.assign({start:iso(t0),due:dd(30),goal:4000,now:0,rev:1,off:0},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const fmt=v=>Math.round(v).toLocaleString('ja-JP');
+const parse=s=>new Date(s+'T00:00:00');
+function workDays(a,b){let n=0;const d=new Date(a);while(d<=b){n++;d.setDate(d.getDate()+1);}return Math.max(0,Math.round(n*(7-st.off)/7));}
+function calc(){
+  ['start','due'].forEach(k=>st[k]=$(k).value);['goal','now','rev','off'].forEach(k=>st[k]=+$(k).value||0);localStorage.setItem(KEY,JSON.stringify(st));
+  const due=parse(st.due),start=parse(st.start);if(isNaN(due)||due<t0){$('per').textContent='-';$('sub').textContent='締め切りを今日以降にしてください';return;}
+  const last=new Date(due);last.setDate(last.getDate()-st.rev);
+  const days=last>=t0?workDays(t0,last):0, left=Math.max(0,st.goal-st.now);
+  $('per').innerHTML=left===0?'<span class="good">達成！</span>':days?`${fmt(Math.ceil(left/days))}<small> 字/日</small>`:'<span class="bad">日数が足りない</span>';
+  $('sub').innerHTML=`残り ${fmt(left)}字 ・ 書ける日 ${days}日 ・ 締め切りまで ${Math.round((due-t0)/864e5)}日<br>今 ${fmt(st.now)}字 ＝ 原稿用紙 約${(st.now/400).toFixed(1)}枚分`;
+  const p=Math.min(1,st.goal?st.now/st.goal:0);$('pi').style.width=p*100+'%';
+  const tot=workDays(start,last),done=start<=t0?workDays(start,new Date(t0.getTime()-864e5)):0,exp=tot?Math.min(1,done/tot):0;
+  $('pb').style.left=exp*100+'%';
+  const behind=Math.round(exp*st.goal-st.now);
+  $('pn').innerHTML=`進み具合 ${Math.round(p*100)}% ・ `+(behind>0?`<b class="bad">予定より ${fmt(behind)}字 遅れ</b>`:`<b class="good">${behind<0?`予定より ${fmt(-behind)}字 先行`:`予定どおり`}</b>`);
+}
+['start','due','goal','now','rev','off'].forEach(k=>{$(k).value=st[k];$(k).oninput=calc;$(k).onchange=calc;});
+calc();
+</script>
+</body>
+</html>

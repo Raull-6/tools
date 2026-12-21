@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面接の逆質問 ジェネレーター｜「何か質問はありますか？」に使える質問をランダムで</title>
+<meta name="description" content="就活・バイト・転職の面接で「最後に何か質問はありますか？」と聞かれたときに使える逆質問を、目的別にランダムで出すジェネレーター。仕事内容・成長・社風・意欲アピール・バイト面接向け。NG例と答え方のコツつき。">
+<link rel="canonical" href="https://raull-6.github.io/tools/gyakushitsumon/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.q{font-size:19px;font-weight:700;padding:18px 4px;min-height:120px;display:flex;align-items:center;justify-content:center;text-align:center}.why{font-size:13px;color:var(--sub);text-align:center}.saved li{font-size:14px;margin:4px 0}</style>
+</head>
+<body class="t-suit">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>面接の逆質問 ジェネレーター<small>「何か質問はありますか？」の準備に</small></h1>
+
+  <div class="card">
+    <div class="pills" id="catP"></div>
+    <div class="q" id="q"></div>
+    <div class="why" id="why"></div>
+    <div class="btns"><button class="primary" id="nextB">別の質問</button><button id="keep">メモに残す</button></div>
+  </div>
+
+  <h2>使う質問メモ</h2>
+  <div class="card"><ol class="saved" id="saved"></ol><div class="note" id="sv0">「メモに残す」で、使いたい質問をここにためておけます（この端末だけに保存）。</div><div class="btns"><button id="copy">メモをコピー</button><button id="clr">メモを消す</button></div></div>
+
+  <section class="doc">
+    <h2>逆質問のコツ</h2>
+    <ul>
+      <li>2〜3個用意しておく（面接の中で答えが出てしまうことがあるため）</li>
+      <li>「御社の○○について、△△と拝見しましたが」と、調べたことを入れると意欲が伝わる</li>
+      <li>最初の面接は現場の仕事、最終面接は会社の方向性など、相手の立場に合わせる</li>
+    </ul>
+    <h2>避けたいNG逆質問</h2>
+    <ul>
+      <li>ホームページを見ればわかること（「事業内容を教えてください」など）</li>
+      <li>最初から休み・給料・残業だけを聞く（聞くなら聞き方を工夫する）</li>
+      <li>「特にありません」（意欲がないと思われやすい）</li>
+    </ul>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../gengoka/">言語化トレーニング お題ジェネレーター<span>面接の答えを1分で話す練習</span></a>
+    <a href="../report-plan/">レポート・卒論 1日何文字？<span>締め切りから逆算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='gyakushitsumon.v1';
+const C={
+ work:['仕事内容','入社後の働き方がイメージできていると伝わる',['配属された新人は、最初の1年でどんな仕事を任されることが多いですか？','1日の仕事の流れを教えていただけますか？','このお仕事で、いちばんやりがいを感じるのはどんな瞬間ですか？','チームは何人くらいで、どのように仕事を分担していますか？','若手のうちから任せてもらえる仕事にはどんなものがありますか？','最近のお仕事で、いちばん大変だったことは何ですか？']],
+ grow:['成長・キャリア','長く働いて成長したい意欲が伝わる',['活躍している若手の方に共通していることは何ですか？','入社までに勉強しておくとよいことはありますか？','どのような研修や、学ぶ機会がありますか？','○年目くらいの方は、どんな役割をされていることが多いですか？','評価の際に、特に大事にされているポイントは何ですか？','新人のうちに身につけておくべきスキルは何だと思われますか？']],
+ culture:['社風・人','会社との相性を真剣に考えていると伝わる',['社員の皆さんに共通する雰囲気や価値観はありますか？','○○様がこの会社に入社を決めた理由を教えていただけますか？','部署をこえて交流する機会はありますか？','職場で大切にされている言葉や考え方はありますか？','この会社で働いていて、いちばん良かったと思うことは何ですか？','新人に期待することを一つ挙げるとしたら何ですか？']],
+ appeal:['意欲アピール','自分の強みと結びつけて印象に残す',['私は○○が強みなのですが、その強みを活かせる場面はありますか？','学生時代に○○に取り組んできました。御社でその経験が役立つ場面はありますか？','今日のお話を聞いて○○に興味を持ちました。その仕事にかかわるには、どんな経験が必要ですか？','御社の○○という取り組みに共感しました。今後どのように広げていく予定ですか？','入社までの期間で、特に力を入れておくとよいことは何でしょうか？','今日の面接で、私に足りないと感じた点があれば教えていただけますか？']],
+ baito:['バイト面接','やる気と、長く続けられるかが伝わる',['最初はどんな仕事から覚えることが多いですか？','研修や、仕事を教えてもらえる期間はありますか？','このお店で長く働いている方は、どんなところが楽しいと言っていますか？','忙しい時間帯や曜日はいつですか？','早く仕事を覚えるために、意識するといいことはありますか？','シフトはどのくらい前に決まりますか？']],
+};
+let st=Object.assign({cat:'all',saved:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+let cur='';
+function next(){const ks=st.cat==='all'?Object.keys(C):[st.cat];let k,q;do{k=ks[Math.floor(Math.random()*ks.length)];q=C[k][2][Math.floor(Math.random()*C[k][2].length)];}while(q===cur);cur=q;$('q').textContent=q;$('why').textContent=`【${C[k][0]}】${C[k][1]}`;}
+function sv(){$('saved').innerHTML=st.saved.map(s=>`<li>${s}</li>`).join('');$('sv0').style.display=st.saved.length?'none':'';save();}
+function pills(){$('catP').innerHTML='';[['all','ぜんぶ']].concat(Object.keys(C).map(k=>[k,C[k][0]])).forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st.cat===v?'on':'';b.onclick=()=>{st.cat=v;save();pills();next();};$('catP').appendChild(b);});}
+$('nextB').onclick=next;
+$('keep').onclick=()=>{if(!st.saved.includes(cur)){st.saved.push(cur);sv();}};
+$('clr').onclick=()=>{st.saved=[];sv();};
+$('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(st.saved.map((s,i)=>`${i+1}. ${s}`).join('\n')).then(()=>{this.textContent='コピーした！';setTimeout(()=>this.textContent='メモをコピー',1200);});};
+pills();sv();next();
+</script>
+</body>
+</html>

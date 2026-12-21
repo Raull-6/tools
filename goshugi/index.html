@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご祝儀・お祝い・香典 金額チェッカー｜相手との関係と年代でいくら包む？</title>
+<meta name="description" content="結婚式のご祝儀、出産祝い、入学・就職祝い、香典の金額の目安を、相手との関係（友人・同僚・上司・兄弟・親戚）と自分の年代から表示。お札の枚数や避けたい金額（4・9・偶数）、のし袋・ふくさのマナーも。">
+<link rel="canonical" href="https://raull-6.github.io/tools/goshugi/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-ny">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>ご祝儀・お祝い・香典 金額チェッカー<small>関係と年代で、いくら包む？</small></h1>
+
+  <div class="card">
+    <label class="f">場面</label><div class="pills" id="evP"></div>
+    <label class="f">相手との関係</label><div class="pills" id="relP"></div>
+    <label class="f">あなたの年代</label><div class="pills" id="ageP"></div>
+    <div class="result"><div class="lbl" id="lbl">-</div><div class="big" id="amt" style="font-size:34px">-</div><div class="sub" id="sub"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>金額のマナー</h2>
+    <ul>
+      <li><b>お祝い</b>は、割り切れない奇数（1・3・5万円）が基本。2万円は「ペア」として許されることも。「4（死）」「9（苦）」は避ける。</li>
+      <li><b>お祝い</b>は新札、<b>香典</b>は新札を避ける（新札しかなければ一度折り目をつける）。</li>
+      <li>結婚式に出られないときのご祝儀は、出席する場合の3分の1〜半分くらい（1万円前後）＋お祝いの品が目安。</li>
+      <li>夫婦・家族で出席するときは、2人で5万円などまとめて包むのが一般的。</li>
+    </ul>
+    <p>金額は地域や家のしきたり、相手との付き合いの深さで変わります。迷ったら、同じ立場の人（友人どうし・同僚どうし）で金額をそろえるのがいちばん安心です。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../otoshidama/">お年玉 計算機<span>年齢別の相場で合計と新札の枚数</span></a>
+    <a href="../payday/">給料日まで 1日いくら使える？<span>ご祝儀で出費が多い月に</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='goshugi.v1';
+// 金額の目安 [20代,30代,40代以上]
+const EV={
+ wedding:['結婚式のご祝儀',{friend:['友人',[30000,30000,30000]],colleague:['同僚・先輩',[30000,30000,30000]],boss:['上司',[30000,30000,50000]],sub:['部下・後輩',[30000,30000,50000]],sibling:['兄弟・姉妹',[50000,50000,100000]],cousin:['いとこ',[30000,30000,50000]],relative:['おい・めい',[30000,50000,50000]]},'のし袋は紅白の結び切り。ふくさに包んで受付で渡します。'],
+ birth:['出産祝い',{friend:['友人',[5000,10000,10000]],colleague:['同僚・先輩',[5000,5000,10000]],boss:['上司',[5000,10000,10000]],sub:['部下・後輩',[5000,10000,10000]],sibling:['兄弟・姉妹',[10000,10000,30000]],cousin:['いとこ',[10000,10000,10000]],relative:['おい・めい',[10000,10000,30000]]},'のし袋は紅白の蝶結び。生後7日〜1か月ごろに渡すのが目安。'],
+ school:['入学・就職祝い',{friend:['友人の子',[5000,5000,10000]],colleague:['同僚の子',[5000,5000,5000]],boss:['上司の子',[5000,5000,10000]],sub:['部下の子',[5000,5000,10000]],sibling:['兄弟・姉妹本人',[10000,10000,30000]],cousin:['いとこ本人',[5000,10000,10000]],relative:['おい・めい',[10000,10000,30000]]},'のし袋は紅白の蝶結び。入学・入社の1か月前くらいまでに。'],
+ funeral:['香典',{friend:['友人・知人',[5000,10000,10000]],colleague:['同僚',[5000,5000,10000]],boss:['上司',[5000,5000,10000]],sub:['部下',[5000,5000,10000]],sibling:['兄弟・姉妹',[30000,50000,50000]],cousin:['いとこ',[10000,10000,10000]],relative:['祖父母',[10000,10000,30000]]},'不祝儀袋（白黒・双銀の結び切り）に、薄墨で名前を書きます。'],
+};
+const AGE=[[0,'20代'],[1,'30代'],[2,'40代以上']];
+let st=Object.assign({ev:'wedding',rel:'friend',age:0},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const yen=v=>v.toLocaleString('ja-JP');
+function bills(a,funeral){const r=[];let x=a;[[10000,'1万円札'],[5000,'5千円札'],[1000,'千円札']].forEach(([d,l])=>{const n=Math.floor(x/d);if(n){r.push(`${l}${n}枚`);x-=n*d;}});return r.join('＋');}
+function calc(){
+  localStorage.setItem(KEY,JSON.stringify(st));
+  const ev=EV[st.ev],rel=ev[1][st.rel],a=rel[1][st.age];
+  $('lbl').textContent=`${ev[0]}：${rel[0]}（あなたが${AGE[st.age][1]}）`;
+  $('amt').innerHTML=`${yen(a)}<small> 円</small>`;
+  $('sub').innerHTML=`${bills(a)}${st.ev==='funeral'?'（新札は避ける）':'（新札で）'}<br>${ev[2]}`;
+}
+function pills(id,list,k){$(id).innerHTML='';list.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st[k]===v?'on':'';b.onclick=()=>{st[k]=v;render();};$(id).appendChild(b);});}
+function render(){pills('evP',Object.keys(EV).map(k=>[k,EV[k][0]]),'ev');pills('relP',Object.entries(EV[st.ev][1]).map(([k,v])=>[k,v[0]]),'rel');pills('ageP',AGE,'age');calc();}
+render();
+</script>
+</body>
+</html>

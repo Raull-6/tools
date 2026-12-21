@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卒業単位 あと何単位？計算機｜区分ごとの足りない単位と、1学期に取る単位数</title>
+<meta name="description" content="大学の卒業に必要な単位を、共通教育・専門必修・専門選択などの区分ごとに入れるだけで、あと何単位足りないか、残りの学期で1学期あたり何単位取ればいいかを計算。履修登録の計画に。どの大学でも使える汎用版。">
+<link rel="canonical" href="https://raull-6.github.io/tools/sotsugyo-tani/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.tn{display:grid;grid-template-columns:1fr 56px 56px 58px 24px;gap:5px;align-items:center;margin-top:6px}.tn input{padding:8px 5px;font-size:15px}.tn>button{background:none;color:var(--sub);padding:2px}.tn.h{font-size:11px;color:var(--sub)}.tn b{text-align:right;font-variant-numeric:tabular-nums}</style>
+</head>
+<body class="t-uni">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>卒業単位 あと何単位？<small>区分ごとの不足と、1学期に取る単位数</small></h1>
+
+  <div class="card">
+    <div class="tn h"><span>区分</span><span>必要</span><span>取った</span><b>あと</b><span></span></div>
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ 区分を追加</button></div>
+    <div class="row">
+      <div><label class="f">卒業に必要な合計単位</label><input type="number" id="need" inputmode="numeric"></div>
+      <div><label class="f">残りの学期数</label><select id="sem"></select></div>
+    </div>
+    <div class="note">区分と必要単位は、大学の「履修の手引き」「学生便覧」の卒業要件の表を見て入れてください。</div>
+  </div>
+
+  <div class="card">
+    <div class="result"><div class="lbl">卒業まで あと</div><div class="big" id="left">-</div><div class="sub" id="sub"></div></div>
+    <div id="warn"></div>
+  </div>
+
+  <section class="doc">
+    <h2>卒業単位の数え方</h2>
+    <p>多くの大学では、4年間で124単位以上が卒業の条件です。ただし「合計が足りていればOK」ではなく、<b>区分ごとの最低単位</b>（専門必修を○単位、外国語を○単位など）をすべて満たす必要があります。合計は足りていても、区分が1つ足りなくて卒業できないケースがあるので、区分ごとにチェックするのが大事です。</p>
+    <p>区分の最低単位より多く取った分は、「自由選択」などとして合計にだけ数えられることが多いです。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>1学期に何単位まで取れる？</dt><dd>多くの大学で、1学期（半期）に取れる単位に上限（CAP制、20〜25単位くらい）があります。必要な単位がそれを超えないか確認してください。</dd>
+      <dt>データは保存される？</dt><dd>この端末のブラウザの中だけに保存されます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../kyudai-gpa/">九大 GPA 計算機<span>S・A・B・C・FからGPA</span></a>
+    <a href="../kesseki/">欠席 あと何回休める？<span>授業ごとに欠席を管理</span></a>
+    <a href="../report-plan/">レポート・卒論 1日何文字？<span>締め切りから逆算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sotsugyo-tani.v1';
+let st=Object.assign({need:124,sem:4,rows:[['共通教育（教養）',30,24],['外国語',8,8],['専門必修',40,22],['専門選択',30,12],['卒業研究',8,0]]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+for(let i=1;i<=8;i++)$('sem').innerHTML+=`<option value="${i}">${i}学期（${i/2}年）</option>`;
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function calc(){
+  st.need=+$('need').value||0;st.sem=+$('sem').value;
+  const got=st.rows.reduce((a,r)=>a+r[2],0), catLeft=st.rows.reduce((a,r)=>a+Math.max(0,r[1]-r[2]),0);
+  const left=Math.max(st.need-got,catLeft);
+  document.querySelectorAll('.lf').forEach(el=>{const r=st.rows[el.dataset.i],l=Math.max(0,r[1]-r[2]);el.innerHTML=l?`<span class="bad">${l}</span>`:'<span class="good">OK</span>';});
+  $('left').innerHTML=left?`${left}<small> 単位</small>`:'<span class="good">卒業要件クリア！</span>';
+  $('sub').innerHTML=`取った単位 ${got} / ${st.need}`+(left?`<br>残り${st.sem}学期 → 1学期あたり <b>${Math.ceil(left/st.sem)}単位</b>（授業 約${Math.ceil(left/st.sem/2)}コマ）`:'');
+  const ng=st.rows.filter(r=>r[1]>r[2]);
+  $('warn').innerHTML=ng.length?`<div class="note">足りない区分：${ng.map(r=>`${r[0]} あと${r[1]-r[2]}`).join('、')}</div>`+(catLeft>st.need-got?`<div class="note gold">合計は足りそうでも、区分の条件のほうが厳しいです。</div>`:''):'';
+  save();
+}
+function render(){
+  $('list').innerHTML=st.rows.map((r,i)=>`<div class="tn"><input type="text" value="${r[0]}" data-i="${i}" data-k="0"><input type="number" value="${r[1]}" data-i="${i}" data-k="1" inputmode="numeric"><input type="number" value="${r[2]}" data-i="${i}" data-k="2" inputmode="numeric"><b class="lf" data-i="${i}"></b><button data-x="${i}">✕</button></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{const k=+el.dataset.k;st.rows[el.dataset.i][k]=k?(+el.value||0):el.value;calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.rows.splice(+b.dataset.x,1);render();});
+  calc();
+}
+$('need').value=st.need;$('sem').value=st.sem;$('need').oninput=calc;$('sem').onchange=calc;
+$('add').onclick=()=>{st.rows.push(['区分',10,0]);render();};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>それ、何時間働けば買える？｜欲しいものの値段をバイトの時間・日数に換算</title>
+<meta name="description" content="欲しいものの値段と時給を入れるだけで、何時間・何日・何回のシフトで買えるかを計算。手取りに近い計算もできる。iPhone・ゲーム機・ライブ遠征・旅行など、買う前に「本当に欲しい？」を考えるのに。結果はXでシェアできる。">
+<link rel="canonical" href="https://raull-6.github.io/tools/jikyu-kaeru/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-night">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>それ、何時間働けば買える？<small>欲しいものをバイトの時間に換算</small></h1>
+
+  <div class="card">
+    <label class="f">欲しいもの</label><input type="text" id="item" maxlength="20">
+    <div class="pills" id="exP" style="margin-top:6px"></div>
+    <div class="row">
+      <div><label class="f">値段（円）</label><input type="number" id="price" inputmode="numeric"></div>
+      <div><label class="f">時給（円）</label><input type="number" id="wage" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label class="f">1回のシフト（時間）</label><input type="number" id="shift" inputmode="decimal"></div>
+      <div><label class="f">手取りで計算</label><select id="tax"><option value="0">しない（時給そのまま）</option><option value="0.1">する（約1割引く）</option><option value="0.2">する（約2割引く）</option></select></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="result"><div class="lbl" id="lbl">-</div><div class="big" id="hrs">-</div><div class="sub" id="sub"></div></div>
+    <div class="btns"><button id="share">Xでシェア</button></div>
+  </div>
+
+  <section class="doc">
+    <h2>「何時間分の労働か」で考えると、買い物がうまくなる</h2>
+    <p>値段を時間に直すと、「これは5時間働いてでも欲しいか？」と考えられるので、衝動買いが減ります。逆に、本当に欲しいものなら「あと○回のシフトで買える」と目標になって、バイトのやる気にもつながります。</p>
+    <p>働いた分から税金や保険料が引かれる人は、「手取りで計算」をオンにすると実際に近い時間になります（学生バイトで年収が低いなら、ほとんど引かれないことも多いです）。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../fuyou/">扶養内 あと何時間働ける？<span>学生バイトの年収の壁</span></a>
+    <a href="../payday/">給料日まで 1日いくら使える？<span>毎日の予算</span></a>
+    <a href="../baito-yaruki/">バイト行きたくない時に読む言葉<span>出勤前の1分で切り替える</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='jikyu-kaeru.v1';
+const EX=[['スマホ（新型）',150000],['ゲーム機',50000],['ワイヤレスイヤホン',30000],['ライブ遠征',40000],['ブランド財布',80000],['旅行（2泊）',60000],['ノートPC',150000]];
+let st=Object.assign({item:'ゲーム機',price:50000,wage:1100,shift:5,tax:0},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+let msg='';
+function calc(){
+  st.item=$('item').value;['price','wage','shift','tax'].forEach(k=>st[k]=+$(k).value||0);localStorage.setItem(KEY,JSON.stringify(st));
+  const w=st.wage*(1-st.tax);if(!w||!st.price){$('hrs').textContent='-';return;}
+  const h=st.price/w, m=Math.round(h*60);
+  $('lbl').textContent=`${st.item||'それ'}（${yen(st.price)}円）を買うには`;
+  $('hrs').innerHTML=`${Math.floor(m/60)}<small> 時間 </small>${m%60}<small> 分</small>`;
+  const sh=st.shift?Math.ceil(h/st.shift):0;
+  $('sub').innerHTML=(sh?`シフト <b>${sh}回</b>（1回${st.shift}時間）<br>`:'')+`8時間労働なら ${(h/8).toFixed(1)}日分 ・ 週3回シフトなら 約${sh?Math.ceil(sh/3):'-'}週間`;
+  msg=`${st.item||'それ'}（${yen(st.price)}円）は、時給${yen(st.wage)}円で ${Math.floor(m/60)}時間${m%60}分 働けば買える${sh?`（シフト${sh}回分）`:''}`;
+}
+function ex(){$('exP').innerHTML='';EX.forEach(([n,p])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{$('item').value=n;$('price').value=p;calc();};$('exP').appendChild(b);});}
+['item','price','wage','shift','tax'].forEach(k=>{$(k).value=st[k];$(k).oninput=calc;$(k).onchange=calc;});
+$('share').onclick=()=>window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(msg)+'&url='+encodeURIComponent(location.href.split('#')[0]),'_blank');
+ex();calc();
+</script>
+</body>
+</html>

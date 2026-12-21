@@ -103,3 +103,14 @@ footer a{color:var(--mute)}
 /* 段ボール：クラフト紙 */
 .t-kraft{--bg:#f3e9d8;--card:#fbf5ea;--line:#dcc7a4;--text:#3d2c17;--sub:#8a6d47;--accent:#b5651d;--green:#4c7a2a;--gold:#a8741a;--blue:#8a4b12;--in:#fffaf1;--btn:#ead9bb;--text2:#5b4428;--hl:#f0dcbc;--mute:#b89f7c;--r:4px}
 .t-kraft .card{border:2px dashed var(--line)}
+/* 料理：たまご色 */
+.t-egg{--bg:#fffaeb;--card:#fff;--line:#f1e3b5;--text:#3a2f12;--sub:#8f7d4a;--accent:#f2a900;--green:#3f8f2f;--gold:#d18a00;--blue:#b36b00;--in:#fffdf5;--btn:#fbefc8;--text2:#5a4b22;--hl:#fff0bf;--mute:#c4b37f;--ontext:#3a2f12;--r:22px}
+.t-egg .card{box-shadow:0 3px 14px rgba(140,100,0,.08)}
+/* 就活：紺スーツ */
+.t-suit{--bg:#f2f4f8;--card:#fff;--line:#d8dde8;--text:#14213d;--sub:#66728c;--accent:#14213d;--green:#1f8a52;--gold:#b7791f;--blue:#2b5bb5;--in:#f8f9fc;--btn:#e3e8f1;--text2:#34415e;--hl:#e5ebf7;--mute:#a1abc0;--ontext:#fff;--r:4px}
+.t-suit h1{border-bottom:2px solid var(--text);padding-bottom:6px}
+/* 読書：セピア */
+.t-book{--bg:#f6f0e4;--card:#fffdf8;--line:#e2d6bf;--text:#3b3127;--sub:#8b7b66;--accent:#7a4e2d;--green:#4c7a2a;--gold:#a8741a;--blue:#7a4e2d;--in:#fffdf8;--btn:#ece2cf;--text2:#5b4c3c;--hl:#efe3cb;--mute:#b5a68e;--ontext:#fff;--r:6px}
+.t-book h1,.t-book .result .big{font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho",serif}
+/* バレンタイン：チョコ×ピンク */
+.t-choco{--bg:#2a1712;--card:#3a221b;--line:#553429;--text:#fbefe9;--sub:#c9a99c;--accent:#ff6f91;--green:#7fd39b;--gold:#ffc9a8;--blue:#ffa4b8;--in:#301b15;--btn:#553429;--text2:#efd8cf;--hl:#4b2620;--mute:#8a6a5e;--r:18px}

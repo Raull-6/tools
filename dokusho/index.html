@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>読書 何日で読み終わる？計算機｜ページ数と読む速さから読了日・1日何ページ</title>
+<meta name="description" content="本のページ数と1日に読める時間・読む速さから、何日で読み終わるか、いつ読み終わるかを計算。逆に「○日までに読み終えたい」なら1日何ページ読めばいいかもわかる。年間何冊読めるかも表示。読書目標・課題図書に。">
+<link rel="canonical" href="https://raull-6.github.io/tools/dokusho/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>input[type=date]{width:100%;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--in);color:var(--text);font-size:16px;font-family:inherit}</style>
+</head>
+<body class="t-book">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>📖 読書 何日で読み終わる？<small>ページ数と読む速さから、読了日</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">本のページ数</label><input type="number" id="pages" inputmode="numeric"></div>
+      <div><label class="f">今読んだページ</label><input type="number" id="read" inputmode="numeric"></div>
+    </div>
+    <label class="f">本の種類（1ページの文字量）</label><div class="pills" id="typeP"></div>
+    <div class="row">
+      <div><label class="f">1分で読めるページ</label><input type="number" id="speed" inputmode="decimal" step="0.1"></div>
+      <div><label class="f">1日に読む時間（分）</label><input type="number" id="mins" inputmode="numeric"></div>
+    </div>
+    <div class="result"><div class="lbl">読み終わるのは</div><div class="big" id="end" style="font-size:32px">-</div><div class="sub" id="sub"></div></div>
+  </div>
+
+  <h2>○日までに読み終えたいなら</h2>
+  <div class="card">
+    <label class="f">読み終えたい日</label><input type="date" id="target">
+    <div class="result"><div class="sub" id="tres">-</div></div>
+  </div>
+
+  <section class="doc">
+    <h2>読む速さの目安</h2>
+    <p>日本語の本を読む速さは、平均で1分あたり400〜600字くらいと言われます。文庫本1ページは約600字なので、だいたい<b>1分に1ページ</b>。単行本は文字が多めで少しゆっくり、マンガはずっと速くなります。自分の速さを知りたいときは、タイマーで10分読んで何ページ進んだかを数えてみてください。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>1年で何冊読める？</dt><dd>上の結果に、今の読み方を続けた場合の年間の冊数を出しています。1日20分でも、文庫本なら年に20冊以上読めます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../ikkimi/">一気見 時間計算機<span>アニメ・ドラマ全話で何時間？</span></a>
+    <a href="../study-plan/">テスト勉強 逆算計画<span>1日何ページやればいい？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='dokusho.v1';
+const T=[['bunko','文庫本',1],['tanko','単行本',0.8],['shinsho','新書・ビジネス書',1.2],['manga','マンガ',4],['kyokasho','教科書・専門書',0.5]];
+const t0=new Date();t0.setHours(0,0,0,0);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const d7=new Date(t0);d7.setDate(d7.getDate()+7);
+let st=Object.assign({pages:300,read:0,type:'bunko',speed:1,mins:30,target:iso(d7)},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const W='日月火水木金土';
+function calc(){
+  ['pages','read','speed','mins'].forEach(k=>st[k]=+$(k).value||0);st.target=$('target').value;localStorage.setItem(KEY,JSON.stringify(st));
+  const left=Math.max(0,st.pages-st.read), perDay=st.speed*st.mins;
+  if(!perDay||!st.pages){$('end').textContent='-';return;}
+  const days=Math.ceil(left/perDay), e=new Date(t0);e.setDate(e.getDate()+Math.max(0,days-1));
+  $('end').textContent=left?`${e.getMonth()+1}月${e.getDate()}日（${W[e.getDay()]}）`:'読了！';
+  const totalMin=left/st.speed;
+  $('sub').innerHTML=`あと${left}ページ ・ <b>${days}日</b>（1日${Math.round(perDay)}ページ）<br>残りの読書時間 約${Math.floor(totalMin/60)}時間${Math.round(totalMin%60)}分 ・ このペースなら年 約${Math.floor(365*perDay/st.pages)}冊`;
+  const tg=new Date(st.target+'T00:00:00');
+  if(!isNaN(tg)&&tg>=t0){const n=Math.round((tg-t0)/864e5)+1,pp=Math.ceil(left/n);$('tres').innerHTML=`${tg.getMonth()+1}/${tg.getDate()}まで ${n}日 → 1日 <b>${pp}ページ</b>（約${Math.ceil(pp/(st.speed||1))}分）`;}else $('tres').textContent='今日以降の日付を選んでください';
+}
+function pills(){$('typeP').innerHTML='';T.forEach(([v,l,s])=>{const b=document.createElement('button');b.textContent=l;b.className=st.type===v?'on':'';b.onclick=()=>{st.type=v;$('speed').value=s;pills();calc();};$('typeP').appendChild(b);});}
+['pages','read','speed','mins','target'].forEach(k=>{$(k).value=st[k];$(k).oninput=calc;$(k).onchange=calc;});
+pills();calc();
+</script>
+</body>
+</html>

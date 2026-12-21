@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ランダムグッズ 確率計算機｜推しが出るまで何個？全種コンプは何個・いくら？</title>
+<meta name="description" content="缶バッジ・アクスタ・ブラインド商品などのランダムグッズで、推しが出る確率、全種類コンプできる確率、平均で何個・いくら必要かを計算。○個買ったら推しが出る確率は？もすぐわかる。推し活の予算決めに。">
+<link rel="canonical" href="https://raull-6.github.io/tools/random-goods/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-oshi">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>ランダムグッズ 確率計算機<small>推しが出るまで何個？コンプは何個？</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">全部で何種類？</label><input type="number" id="n" inputmode="numeric"></div>
+      <div><label class="f">1個の値段（円）</label><input type="number" id="price" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label class="f">推しは何種類？</label><input type="number" id="o" inputmode="numeric"></div>
+      <div><label class="f">買う予定の個数</label><input type="number" id="k" inputmode="numeric"></div>
+    </div>
+    <div class="note">全種類が同じ確率で出る前提です（シークレットなど確率がちがうものは別）。</div>
+  </div>
+
+  <div class="card">
+    <div class="result"><div class="lbl" id="kl">○個買ったとき</div>
+      <div class="grid2" style="margin-top:4px"><div class="stat">推しが1つ以上出る<b id="p1">-</b></div><div class="stat">全種コンプできる<b id="pc">-</b></div></div>
+      <div class="sub" id="ksub" style="margin-top:6px"></div>
+    </div>
+  </div>
+
+  <h2>何個買えばいい？</h2>
+  <div class="card"><table class="t" id="tbl"></table></div>
+
+  <section class="doc">
+    <h2>計算の考え方</h2>
+    <p>全10種類から推し1種類が出る確率は、1個あたり10%。でも「10個買えば必ず出る」わけではなく、10個買っても推しが出る確率は約65%です。全種類をそろえるのはもっと大変で、10種類なら平均で<b>約29個</b>必要になります（数学では「クーポン収集問題」と呼ばれます）。</p>
+    <p>だから、確実にほしいなら、ランダムを回し続けるより、交換やフリマで1つを買うほうが安いことがよくあります。予算を決めてから回すのがおすすめ。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>BOXで買うと？</dt><dd>BOX（1箱に全種類が入っている）なら必ずそろいます。このツールは1個ずつランダムに出る場合の計算です。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../oshikatsu/">推し活 費用 計算機<span>1年でいくら使ってる？</span></a>
+    <a href="../oshi-birthday/">推しの誕生日カウントダウン<span>あと何日？</span></a>
+    <a href="../jikyu-kaeru/">それ、何時間働けば買える？<span>欲しいものをバイト時間に換算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='random-goods.v1';
+let st=Object.assign({n:10,price:700,o:1,k:10},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+const pct=p=>(p*100>=99.95&&p<1?'99.9':(p*100).toFixed(1))+'%';
+function C(n,k){let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
+function pComp(n,k){let s=0;for(let j=0;j<=n;j++)s+=(j%2?-1:1)*C(n,j)*Math.pow(1-j/n,k);return Math.max(0,Math.min(1,s));}
+function pOshi(n,o,k){return 1-Math.pow(1-o/n,k);}
+function find(f,t){for(let k=1;k<5000;k++)if(f(k)>=t)return k;return null;}
+function calc(){
+  ['n','price','o','k'].forEach(x=>st[x]=Math.max(0,+$(x).value||0));localStorage.setItem(KEY,JSON.stringify(st));
+  const {n,price,o,k}=st;if(!n||!o||o>n){$('p1').textContent='-';$('pc').textContent='-';$('tbl').innerHTML='';return;}
+  $('kl').textContent=`${k}個（${yen(k*price)}円）買ったとき`;
+  $('p1').textContent=pct(pOshi(n,o,k));$('pc').textContent=n>60?'-':pct(pComp(n,k));
+  let H=0;for(let i=1;i<=n;i++)H+=1/i;const ec=n*H;
+  $('ksub').innerHTML=`推しが出るまで 平均 <b>${(n/o).toFixed(1)}個</b>（${yen(n/o*price)}円）<br>全種コンプまで 平均 <b>${ec.toFixed(1)}個</b>（${yen(ec*price)}円）`;
+  const rows=[[0.5,'50%'],[0.8,'80%'],[0.9,'90%'],[0.99,'99%']];
+  $('tbl').innerHTML='<tr><th>確率</th><th>推しが出る</th><th>全種コンプ</th></tr>'+rows.map(([t,l])=>{const a=find(x=>pOshi(n,o,x),t),b=n>60?null:find(x=>pComp(n,x),t);return `<tr><td>${l}</td><td>${a}個<br><small>${yen(a*price)}円</small></td><td>${b?b+'個<br><small>'+yen(b*price)+'円</small>':'-'}</td></tr>`;}).join('');
+}
+['n','price','o','k'].forEach(x=>{$(x).value=st[x];$(x).oninput=calc;});
+calc();
+</script>
+</body>
+</html>
