@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お年玉 計算機 2027｜年齢別の相場で合計と新札の枚数がわかる</title>
+<meta name="description" content="お年玉をあげる子どもの年齢と人数を入れるだけで、相場にもとづく合計金額と、両替が必要な新札（1万円・5千円・千円）と500円玉の枚数、ポチ袋の数を計算。2027年のお正月の準備に。">
+<link rel="canonical" href="https://raull-6.github.io/tools/otoshidama/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.kr{display:grid;grid-template-columns:1fr 92px 118px;gap:6px;align-items:center;margin-top:6px;font-size:14px}.kr input{padding:8px;font-size:15px}.kr .cn{display:flex;align-items:center;gap:4px}.kr .cn button{width:34px;height:36px;padding:0;font-size:18px}.kr .cn b{width:24px;text-align:center}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>お年玉 計算機 2027<small>年齢別の相場で、合計と新札の枚数がわかる</small></h1>
+
+  <div class="card">
+    <div class="kr" style="font-size:12px;color:var(--sub)"><span>年齢</span><span>1人あたり（円）</span><span>人数</span></div>
+    <div id="kids"></div>
+    <div class="result">
+      <div class="lbl">お年玉の合計</div>
+      <div class="big" id="tot">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <h3>銀行で両替する新札・硬貨</h3>
+    <div class="grid2" id="bills"></div>
+    <div class="note">金額は相場の目安を入れてあります。家庭のルールに合わせて変えてください（この端末に保存されます）。</div>
+    <div class="btns"><button id="reset">相場に戻す</button></div>
+  </div>
+
+  <section class="doc">
+    <h2>お年玉の相場（年齢別）</h2>
+    <table class="t">
+      <tr><th>年齢</th><th>よくある金額</th></tr>
+      <tr><td>未就学児</td><td>500〜1,000円</td></tr>
+      <tr><td>小学1〜3年</td><td>1,000〜3,000円</td></tr>
+      <tr><td>小学4〜6年</td><td>3,000〜5,000円</td></tr>
+      <tr><td>中学生</td><td>5,000円</td></tr>
+      <tr><td>高校生</td><td>5,000〜10,000円</td></tr>
+      <tr><td>大学生</td><td>10,000円（あげない家庭も多い）</td></tr>
+    </table>
+    <p>よく言われる目安は「学年÷2×1,000円」（小学4年なら2,000円）。親戚どうしで金額をそろえておくとトラブルになりません。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>新札はどこで両替できる？</dt><dd>銀行の窓口や、両替機で新札が選べる支店で替えられます。年末は混むので早めがおすすめ。手数料がかかる銀行もあります。</dd>
+      <dt>お年玉は何歳まで？</dt><dd>「高校卒業まで」「大学卒業まで」とする家庭が多いです。</dd>
+      <dt>1,000円札を何枚も入れていい？</dt><dd>問題ありませんが、5,000円なら5千円札1枚のように、なるべく少ない枚数にする人が多いです。このツールもそう計算しています。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../houfu/">新年の抱負 ジェネレーター 2027<span>今年の目標をランダムで決める</span></a>
+    <a href="../warikan-keisha/">傾斜 割り勘 計算機<span>新年会・忘年会の幹事に</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='otoshidama.v1';
+const DEF=[['未就学児',1000,0],['小学1〜3年',3000,0],['小学4〜6年',3000,0],['中学生',5000,0],['高校生',10000,0],['大学生',10000,0]];
+let st=JSON.parse(localStorage.getItem(KEY)||'null')||{kids:JSON.parse(JSON.stringify(DEF))};
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+function breakdown(a){const r={10000:0,5000:0,1000:0,500:0,100:0};[10000,5000,1000,500,100].forEach(d=>{r[d]=Math.floor(a/d);a-=r[d]*d;});return r;}
+function calc(){
+  let tot=0,n=0;const B={10000:0,5000:0,1000:0,500:0,100:0};
+  st.kids.forEach(k=>{if(!k[2])return;tot+=k[1]*k[2];n+=k[2];const b=breakdown(k[1]);for(const d in b)B[d]+=b[d]*k[2];});
+  $('tot').innerHTML=`${yen(tot)}<small> 円</small>`;
+  $('sub').innerHTML=n?`${n}人分 ・ ポチ袋 <b>${n}枚</b>`:'あげる子の人数を＋で入れてください';
+  $('bills').innerHTML=[[10000,'1万円札'],[5000,'5千円札'],[1000,'千円札'],[500,'500円玉'],[100,'100円玉']].filter(([d])=>B[d]||d>=1000).map(([d,l])=>`<div class="stat">${l}<b>${B[d]}枚</b></div>`).join('');
+  save();
+}
+function render(){
+  $('kids').innerHTML=st.kids.map((k,i)=>`<div class="kr"><span>${k[0]}</span><input type="number" value="${k[1]}" data-i="${i}" inputmode="numeric" step="500"><div class="cn"><button data-i="${i}" data-d="-1">−</button><b>${k[2]}</b><button data-i="${i}" data-d="1">＋</button></div></div>`).join('');
+  $('kids').querySelectorAll('input').forEach(el=>el.oninput=()=>{st.kids[el.dataset.i][1]=+el.value||0;calc();});
+  $('kids').querySelectorAll('button').forEach(el=>el.onclick=()=>{const k=st.kids[el.dataset.i];k[2]=Math.max(0,k[2]+(+el.dataset.d));render();});
+  calc();
+}
+$('reset').onclick=()=>{st.kids=st.kids.map((k,i)=>[DEF[i][0],DEF[i][1],k[2]]);render();};
+render();
+</script>
+</body>
+</html>

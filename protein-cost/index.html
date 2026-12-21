@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プロテイン コスパ計算機｜タンパク質1gあたり・1食あたり何円か比較</title>
+<meta name="description" content="プロテインの値段・内容量・タンパク質含有率を入れるだけで、タンパク質1gあたりの単価（g単価）と1食あたりの値段を計算して、コスパ順に並べて比較。1か月のプロテイン代もわかる。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/protein-cost/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.pr{background:#11141a;border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}.pr .row{margin-top:6px}.pr input{padding:8px;font-size:15px}.pr label{font-size:11px;color:var(--sub)}.pr .top{display:flex;gap:6px}.pr .top input{flex:1}.pr .top button{width:40px;padding:0;background:none;color:var(--sub)}.pr .out{font-size:13px;margin-top:6px;color:#cfd5df}.rank{display:inline-block;min-width:22px;font-weight:800;color:var(--gold)}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>プロテイン コスパ計算機<small>タンパク質1gあたり何円？で比べる</small></h1>
+
+  <div class="card">
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ 商品を追加</button></div>
+    <div class="note">タンパク質含有率は、袋の栄養成分表示の「1食（○g）あたりたんぱく質○g」から ○÷○×100 で出せます。わからなければ、ホエイ（WPC）は70%前後、WPIは85〜90%が目安。</div>
+  </div>
+
+  <h2>コスパランキング</h2>
+  <div class="card">
+    <table class="t" id="rank"></table>
+    <div class="row" style="margin-top:10px">
+      <div><label class="f">1日にプロテインで取るタンパク質（g）</label><input type="number" id="daily" inputmode="numeric"></div>
+    </div>
+    <div class="result"><div class="lbl">いちばん安い商品で1か月（30日）続けると</div><div class="big" id="month">-</div><div class="sub" id="msub"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>プロテインのコスパは「タンパク質1gあたり」で比べる</h2>
+    <p>プロテインは値段や内容量だけで比べると損をします。同じ1kgでも、タンパク質が70%の商品と90%の商品では、取れるタンパク質の量がちがうからです。</p>
+    <p>計算式は <b>g単価 ＝ 値段 ÷（内容量g × タンパク質含有率）</b>。例えば 3kg・12,000円・含有率70%なら、12,000 ÷（3,000×0.7）＝ 約5.7円/g です。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>g単価はいくらなら安い？</dt><dd>ホエイ（WPC）なら3〜4円/g台だとかなり安い方、6円/gを超えると高めです。</dd>
+      <dt>送料やポイントは？</dt><dd>実際に払った金額（送料込み、ポイント分を引いた額）を値段に入れると、本当のコスパがわかります。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../training-volume/">筋トレ ボリューム計算機<span>重量×回数×セットで今日の総負荷量</span></a>
+    <a href="../rpe/">RPE 計算機<span>RPEと回数から今日の重量</span></a>
+    <a href="../kintore-yaruki/">筋トレのモチベが上がる言葉<span>ジムに行きたくない日に</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='protein-cost.v1';
+let st=Object.assign({items:[['商品A（3kg）',12000,3000,70,30],['商品B（1kg）',4500,1000,75,30]],daily:20},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const f=(v,d=0)=>v.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d});
+// it: [名前, 値段, 内容量g, 含有率%, 1食g]
+const gp=it=>it[1]/(it[2]*it[3]/100);
+function calc(){
+  document.querySelectorAll('.out').forEach(el=>{const it=st.items[el.dataset.i];if(!(it[1]&&it[2]&&it[3])){el.textContent='値段・内容量・含有率を入れてください';return;}
+    const per=it[4]?it[1]/it[2]*it[4]:0;
+    el.innerHTML=`タンパク質1gあたり <b>${f(gp(it),2)}円</b>`+(per?` ・ 1食 <b>${f(per)}円</b>（たんぱく質${f(it[4]*it[3]/100,1)}g）・ 約${Math.floor(it[2]/it[4])}食分`:'');});
+  const ok=st.items.map((it,i)=>[it,i]).filter(([it])=>it[1]&&it[2]&&it[3]).sort((a,b)=>gp(a[0])-gp(b[0]));
+  $('rank').innerHTML='<tr><th>順位</th><th>商品</th><th>円/g</th><th>1食</th></tr>'+ok.map(([it],r)=>`<tr${r===0?' class="hl"':''}><td><span class="rank">${r+1}</span></td><td>${it[0]}</td><td>${f(gp(it),2)}</td><td>${it[4]?f(it[1]/it[2]*it[4])+'円':'-'}</td></tr>`).join('');
+  st.daily=+$('daily').value||0;
+  if(ok.length&&st.daily){const best=ok[0][0],m=gp(best)*st.daily*30;$('month').innerHTML=`${f(m)}<small> 円</small>`;$('msub').innerHTML=`${best[0]} ・ 1日 ${f(gp(best)*st.daily)}円`+(ok.length>1?`<br>いちばん高い商品より 月 <b class="good">${f((gp(ok[ok.length-1][0])-gp(best))*st.daily*30)}円</b> 安い`:'');}
+  else{$('month').textContent='-';$('msub').textContent='';}
+  save();
+}
+function render(){
+  $('list').innerHTML=st.items.map((it,i)=>`<div class="pr"><div class="top"><input type="text" value="${it[0]}" data-i="${i}" data-k="0"><button data-i="${i}">✕</button></div>
+  <div class="row"><div><label>値段（円）</label><input type="number" value="${it[1]}" data-i="${i}" data-k="1" inputmode="numeric"></div><div><label>内容量（g）</label><input type="number" value="${it[2]}" data-i="${i}" data-k="2" inputmode="numeric"></div></div>
+  <div class="row"><div><label>タンパク質含有率（%）</label><input type="number" value="${it[3]}" data-i="${i}" data-k="3" inputmode="decimal"></div><div><label>1食の量（g）</label><input type="number" value="${it[4]}" data-i="${i}" data-k="4" inputmode="numeric"></div></div>
+  <div class="out" data-i="${i}"></div></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{const k=+el.dataset.k;st.items[el.dataset.i][k]=k?(+el.value||0):el.value;calc();});
+  $('list').querySelectorAll('button').forEach(el=>el.onclick=()=>{st.items.splice(+el.dataset.i,1);render();});
+  calc();
+}
+$('daily').value=st.daily;$('daily').oninput=calc;
+$('add').onclick=()=>{st.items.push([`商品${String.fromCharCode(65+st.items.length)}`,0,1000,70,30]);render();};
+render();
+</script>
+</body>
+</html>

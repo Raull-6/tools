@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ダーツ 練習メニュー ジェネレーター｜今日の練習をランダムで決める</title>
+<meta name="description" content="ダーツの練習メニューを、時間とレベルに合わせてランダムで作るジェネレーター。ブル・トリプル・ダブル・アレンジ・カウントアップを目標つきで組み合わせ。家ダーツやダーツバーでの1人練習に。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/darts-practice/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.chk small{display:block;color:var(--sub);font-size:12px}.chk em{font-style:normal;color:var(--gold);font-weight:700;white-space:nowrap;margin-left:auto}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>ダーツ 練習メニュー ジェネレーター<small>今日やることを、ランダムで決める</small></h1>
+
+  <div class="card">
+    <label class="f">練習時間</label><div class="pills" id="timeP"></div>
+    <label class="f">レベル</label><div class="pills" id="lvP"></div>
+    <label class="f">重点</label><div class="pills" id="focP"></div>
+    <div class="btns"><button class="primary" id="gen">メニューを作る</button></div>
+  </div>
+
+  <div class="card">
+    <h3 id="ttl">今日のメニュー</h3>
+    <div id="menu"></div>
+    <div class="result"><div class="lbl">できた数</div><div class="big" id="prog">-</div><div class="sub" id="psub"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>ダーツの1人練習のコツ</h2>
+    <p>なんとなく投げるより、「何を」「何本」「目標いくつ」を決めて投げると上達が早くなります。ブルは真ん中を狙う基本、トリプルは20と19、上がりはダブルやアレンジ（決まった上がり方）を覚えるのが定番。このメニューは毎回組み合わせが変わるので、飽きずに続けられます。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>レベルはどう選ぶ？</dt><dd>カウントアップの平均が400点未満なら初心者、400〜600なら中級、600以上なら上級が目安です。</dd>
+      <dt>目標の数字は？</dt><dd>レベルごとのだいたいの目安です。毎回クリアできるなら、1つ上のレベルにしてみてください。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../darts-simple/">ダーツ 3本合計 計算機<span>タップで合計、ずっと記録</span></a>
+    <a href="../darts/">家ダーツ スコア計算機<span>カウントアップ・01・クリケット</span></a>
+    <a href="../darts-arrange/">ダーツ アレンジ練習クイズ<span>01の上がり方を覚える</span></a>
+    <a href="../darts-rating/">ダーツ レーティング計算機<span>スタッツからRtの目安</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='darts-practice.v1';
+let st=Object.assign({time:30,lv:0,foc:'all',menu:[],done:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+// [分, 種類, 名前(), 説明, 目標[初,中,上]]
+const DR=[
+ [5,'bull',()=>'ブル狙い 30本','真ん中だけを狙う。入った本数を数える',['8本','12本','16本']],
+ [5,'bull',()=>'ブル連続チャレンジ','3本ともブルに入るまで（ハットトリック）。何ラウンドかかった？',['15R以内','8R以内','4R以内']],
+ [4,'count',()=>'カウントアップ 1ゲーム','8ラウンドの合計点',['350点','550点','750点']],
+ [8,'count',()=>'カウントアップ 2ゲーム','2ゲームの平均点',['350点','550点','750点']],
+ [5,'triple',()=>'20トリプル狙い 30本','20のトリプル（細い内側の輪）を狙う',['2本','5本','9本']],
+ [5,'triple',()=>'19トリプル狙い 30本','19のトリプルを狙う。20とのちがいを感じる',['2本','5本','9本']],
+ [5,'triple',()=>{const n=pick([15,16,17,18]);return `${n}トリプル狙い 30本`;},'クリケットでよく使う数字',['2本','4本','8本']],
+ [6,'double',()=>{const a=[...Array(20)].map((_,i)=>i+1).sort(()=>Math.random()-.5).slice(0,3);return `ダブル ${a.join('・')} を順番に`;},'外側の細い輪。3つ入るまで何本かかる？',['30本以内','18本以内','10本以内']],
+ [6,'double',()=>'ラウンド・ザ・クロック','1→20の順に当てていく（シングルOK）',['60本以内','40本以内','25本以内']],
+ [6,'arrange',()=>{const a=[1,2,3].map(()=>R(41,120));return `アレンジ ${a.join('・')} から上がる`;},'数字を残りとして、3本以内で上がりを狙う（アレンジ表を見てもOK）',['1つ','2つ','3つ']],
+ [6,'arrange',()=>{const a=[1,2,3].map(()=>R(2,40)&~1);return `ダブル上がり ${a.join('・')}`;},'ダブルで上がる練習（ハードの01ルール）',['1つ','2つ','3つ']],
+ [4,'form',()=>'フォーム確認 5本×4','毎回同じ姿勢・同じリリースか。スマホで横から撮ると最強',['撮影1回','撮影1回','撮影1回']],
+];
+function gen(){
+  const pool=DR.filter(d=>st.foc==='all'||d[1]===st.foc||d[1]==='count');
+  const menu=[];let left=st.time;
+  menu.push(['ウォームアップ','好きなところに10本。肩と手首をほぐす','-',3]);left-=3;
+  let guard=0;
+  while(left>=4&&guard++<50){const d=pick(pool);if(d[0]>left)continue;const nm=d[2]();if(menu.some(m=>m[0]===nm))continue;menu.push([nm,d[3],d[4][st.lv],d[0]]);left-=d[0];}
+  if(left>0)menu.push(['仕上げ：好きな数字に3本','最後は気持ちよく終わる','-',Math.min(left,3)]);
+  st.menu=menu;st.done=menu.map(()=>false);render();
+}
+function render(){
+  $('ttl').textContent=`今日のメニュー（${st.time}分・${['初心者','中級','上級'][st.lv]}）`;
+  $('menu').innerHTML=st.menu.map((m,i)=>`<label class="chk${st.done[i]?' done':''}"><input type="checkbox" data-i="${i}"${st.done[i]?' checked':''}><span>${m[0]}<small>${m[1]} ・ 約${m[3]}分</small></span><em>${m[2]==='-'?'':'目標 '+m[2]}</em></label>`).join('');
+  $('menu').querySelectorAll('input').forEach(el=>el.onchange=()=>{st.done[el.dataset.i]=el.checked;render();});
+  const n=st.done.filter(Boolean).length;
+  $('prog').innerHTML=st.menu.length?`${n}<small> / ${st.menu.length}</small>`:'-';
+  $('psub').innerHTML=st.menu.length&&n===st.menu.length?'<span class="good">今日の練習 完了！おつかれさま</span>':'終わったらチェック';
+  save();
+}
+function pills(id,list,k){$(id).innerHTML='';list.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st[k]===v?'on':'';b.onclick=()=>{st[k]=v;pills(id,list,k);gen();};$(id).appendChild(b);});}
+pills('timeP',[[15,'15分'],[30,'30分'],[60,'60分']],'time');
+pills('lvP',[[0,'初心者'],[1,'中級'],[2,'上級']],'lv');
+pills('focP',[['all','バランス'],['bull','ブル'],['triple','トリプル'],['double','ダブル'],['arrange','アレンジ']],'foc');
+$('gen').onclick=gen;
+if(st.menu.length)render();else gen();
+</script>
+</body>
+</html>

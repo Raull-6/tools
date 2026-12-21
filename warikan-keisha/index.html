@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>傾斜 割り勘 計算機｜忘年会・新年会の幹事向け（上司多め・学生少なめ）</title>
+<meta name="description" content="飲み会の合計金額と、上司・先輩・後輩・学生などのグループごとの人数と払う割合を入れるだけで、傾斜をつけた割り勘を計算。100円・500円・1000円単位の切り上げと、幹事の差額（お釣り・不足）もわかる。忘年会・新年会・サークルの飲み会に。">
+<link rel="canonical" href="https://raull-6.github.io/tools/warikan-keisha/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.gr{display:grid;grid-template-columns:1fr 64px 112px 28px;gap:5px;align-items:center;margin-top:6px}.gr input{padding:8px 6px;font-size:15px}.gr .cn{display:flex;align-items:center;gap:3px}.gr .cn button{width:32px;height:36px;padding:0;font-size:18px}.gr .cn b{width:24px;text-align:center}.gr>button{padding:6px 0;background:none;color:var(--sub);font-size:14px}.gr.h{font-size:11px;color:var(--sub)}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>傾斜 割り勘 計算機<small>上司は多め・学生は少なめ。幹事の味方</small></h1>
+
+  <div class="card">
+    <label class="f">お会計の合計（円）</label><input type="number" id="total" inputmode="numeric">
+    <h3>グループと払う割合</h3>
+    <div class="gr h"><span>グループ</span><span>割合</span><span>人数</span><span></span></div>
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ グループを追加</button></div>
+    <label class="f">1人あたりの金額の単位</label>
+    <div class="pills" id="unitP"></div>
+  </div>
+
+  <div class="card">
+    <table class="t" id="res"></table>
+    <div class="result">
+      <div class="lbl">集まる金額</div>
+      <div class="big" id="col">-</div>
+      <div class="sub" id="diff"></div>
+    </div>
+    <div class="btns"><button id="copy">結果をコピー（LINEに貼れる）</button></div>
+  </div>
+
+  <section class="doc">
+    <h2>傾斜割り勘のやり方</h2>
+    <p>「割合」は、ふつうの人を 1 として、多めに払う人を 1.5 や 2、少なめの人を 0.5 のように決めます。合計金額 ÷（割合 × 人数の合計）が「割合1の人」が払う金額になり、ほかの人はそれに自分の割合をかけた金額になります。</p>
+    <p>そのままだと端数が出るので、100円・500円・1,000円単位に切り上げると集金が楽です。切り上げで出たお釣り分は、2次会代や幹事の手間賃にするのが定番。</p>
+    <h2>よくある割合の目安</h2>
+    <table class="t">
+      <tr><th>立場</th><th>割合</th></tr>
+      <tr><td>上司・部長</td><td>1.5〜2</td></tr>
+      <tr><td>先輩・社員</td><td>1.2〜1.5</td></tr>
+      <tr><td>ふつう</td><td>1</td></tr>
+      <tr><td>新人・学生・飲まない人</td><td>0.5〜0.8</td></tr>
+    </table>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../nomihodai/">飲み放題 元取れる？計算機<span>何杯飲めばお得かが一発でわかる</span></a>
+    <a href="../yakiniku/">焼肉 何人前？何グラム？計算機<span>お店で頼む量、家焼肉で買う量</span></a>
+    <a href="../otoshidama/">お年玉 計算機<span>合計と新札の枚数</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='warikan-keisha.v1';
+let st=Object.assign({total:50000,unit:100,g:[['上司',2,1],['社員',1.2,4],['新人・学生',0.7,3]]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+let lastText='';
+function calc(){
+  st.total=+$('total').value||0;
+  const w=st.g.reduce((a,g)=>a+g[1]*g[2],0);
+  if(!st.total||!w){$('res').innerHTML='';$('col').textContent='-';$('diff').textContent='金額と人数を入れてください';save();return;}
+  const base=st.total/w;let col=0;const lines=[];
+  $('res').innerHTML='<tr><th>グループ</th><th>1人</th><th>人数</th><th>小計</th></tr>'+st.g.filter(g=>g[2]).map(g=>{const p=Math.ceil(base*g[1]/st.unit-1e-9)*st.unit;col+=p*g[2];lines.push(`${g[0]}：${yen(p)}円 ×${g[2]}人`);return `<tr><td>${g[0]}</td><td><b>${yen(p)}円</b></td><td>${g[2]}</td><td>${yen(p*g[2])}</td></tr>`;}).join('');
+  $('col').innerHTML=`${yen(col)}<small> 円</small>`;
+  const d=col-st.total;
+  $('diff').innerHTML=d>=0?`合計 ${yen(st.total)}円 に対して <b class="good">${yen(d)}円 余る</b>（幹事のお釣り）`:`<b class="bad">${yen(-d)}円 足りない</b>`;
+  lastText=`お会計 ${yen(st.total)}円\n`+lines.join('\n')+`\n（${st.unit}円単位で切り上げ）`;
+  save();
+}
+function renderUnit(){$('unitP').innerHTML='';[[1,'1円'],[10,'10円'],[100,'100円'],[500,'500円'],[1000,'1000円']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st.unit===v?'on':'';b.onclick=()=>{st.unit=v;renderUnit();calc();};$('unitP').appendChild(b);});}
+function render(){
+  $('list').innerHTML=st.g.map((g,i)=>`<div class="gr"><input type="text" value="${g[0]}" data-i="${i}" data-k="0"><input type="number" value="${g[1]}" data-i="${i}" data-k="1" inputmode="decimal" step="0.1"><div class="cn"><button data-i="${i}" data-d="-1">−</button><b>${g[2]}</b><button data-i="${i}" data-d="1">＋</button></div><button data-x="${i}">✕</button></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{const k=+el.dataset.k;st.g[el.dataset.i][k]=k?(+el.value||0):el.value;calc();});
+  $('list').querySelectorAll('button[data-d]').forEach(el=>el.onclick=()=>{const g=st.g[el.dataset.i];g[2]=Math.max(0,g[2]+(+el.dataset.d));render();});
+  $('list').querySelectorAll('button[data-x]').forEach(el=>el.onclick=()=>{st.g.splice(+el.dataset.x,1);render();});
+  calc();
+}
+$('total').value=st.total;$('total').oninput=calc;
+$('add').onclick=()=>{st.g.push(['ふつう',1,1]);render();};
+$('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(lastText).then(()=>{this.textContent='コピーした！';setTimeout(()=>this.textContent='結果をコピー（LINEに貼れる）',1200);});};
+renderUnit();render();
+</script>
+</body>
+</html>

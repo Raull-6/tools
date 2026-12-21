@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>筋トレ ボリューム計算機｜重量×回数×セットで総負荷量を出す</title>
+<meta name="description" content="筋トレのトレーニングボリューム（総負荷量＝重量×回数×セット数）を種目ごとに計算。前回との比較と、次回の目標ボリュームもわかる。ベンチプレス・スクワット・デッドリフトの記録に。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/training-volume/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.ex{display:grid;grid-template-columns:1fr 70px 52px 52px 30px;gap:5px;align-items:center;margin-top:6px}.ex input{padding:8px 6px;font-size:15px}.ex button{padding:6px 0;font-size:14px;background:none;color:var(--sub)}.ex.h{font-size:11px;color:var(--sub)}.vol{font-size:12px;color:var(--sub);text-align:right;margin-top:2px}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>筋トレ ボリューム計算機<small>重量×回数×セットで、今日の総負荷量</small></h1>
+
+  <div class="card">
+    <div class="ex h"><span>種目</span><span>重量kg</span><span>回数</span><span>セット</span><span></span></div>
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ 種目を追加</button></div>
+    <div class="result">
+      <div class="lbl">今日のトレーニングボリューム</div>
+      <div class="big" id="tot">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="btns"><button class="primary" id="saveBtn">今日の記録として保存</button></div>
+    <div class="note" id="saved"></div>
+  </div>
+
+  <h2>次回の目標（+2.5%）</h2>
+  <div class="card"><table class="t" id="goal"></table>
+    <div class="note">ボリュームを少しずつ増やすのが、筋肉を大きくする基本（漸進性過負荷）。回数を1回増やすか、重量を2.5kg上げるのが手軽です。</div>
+  </div>
+
+  <section class="doc">
+    <h2>トレーニングボリュームとは</h2>
+    <p>トレーニングボリューム（総負荷量）は「重量 × 回数 × セット数」で出す、その日にどれだけ仕事をしたかの数字です。例えばベンチプレス60kgを10回×3セットなら、60×10×3＝1,800kg。筋肥大には、このボリュームを週単位で少しずつ増やしていくことが大切とされています。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>ウォームアップのセットも入れる？</dt><dd>ふつうは入れません。本番のセットだけで計算すると、前回との比較がしやすくなります。</dd>
+      <dt>ダンベルは片手の重さ？両手？</dt><dd>どちらでもOKですが、毎回同じルールで入れてください。比べるのは自分の前回の数字です。</dd>
+      <dt>自重トレーニングは？</dt><dd>体重を重量に入れると目安になります（腕立て伏せは体重の約6割）。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../rpe/">RPE 計算機<span>RPEと回数から1RMと今日の重量</span></a>
+    <a href="../barbell-plate/">バーベル プレート計算機<span>○kgにするには片側に何を付ける？</span></a>
+    <a href="../protein-cost/">プロテイン コスパ計算機<span>タンパク質1gあたり何円？</span></a>
+    <a href="../kintore-yaruki/">筋トレのモチベが上がる言葉<span>ジムに行きたくない日に</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='training-volume.v1';
+let st=Object.assign({ex:[['ベンチプレス',60,10,3],['スクワット',80,8,3],['デッドリフト',100,5,3]],last:{},lastDate:''},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const f=v=>Math.round(v).toLocaleString('ja-JP');
+const vol=e=>e[1]*e[2]*e[3];
+function calc(){
+  const tot=st.ex.reduce((a,e)=>a+vol(e),0), sets=st.ex.reduce((a,e)=>a+e[3],0), reps=st.ex.reduce((a,e)=>a+e[2]*e[3],0);
+  $('tot').innerHTML=`${f(tot)}<small> kg</small>`;
+  const lt=Object.values(st.last).reduce((a,v)=>a+v,0);
+  let s=`${st.ex.length}種目 ・ ${sets}セット ・ 合計${reps}回`;
+  if(lt){const d=(tot-lt)/lt*100;s+=`<br>前回（${st.lastDate}）${f(lt)}kg → <b class="${d>=0?'good':'bad'}">${d>=0?'+':''}${d.toFixed(1)}%</b>`;}
+  $('sub').innerHTML=s;
+  document.querySelectorAll('.vol').forEach(el=>{const e=st.ex[el.dataset.i],l=st.last[e[0]];el.innerHTML=`${f(vol(e))}kg`+(l?`（前回 ${f(l)}kg）`:'');});
+  $('goal').innerHTML='<tr><th>種目</th><th>目標</th><th>例えば</th></tr>'+st.ex.map(e=>{const g=vol(e)*1.025;return `<tr><td>${e[0]}</td><td>${f(g)}kg</td><td>${e[1]}kg×${e[2]+1}回×${e[3]}<br>or ${e[1]+2.5}kg×${e[2]}回×${e[3]}</td></tr>`;}).join('');
+  save();
+}
+function render(){
+  $('list').innerHTML=st.ex.map((e,i)=>`<div class="ex"><input type="text" value="${e[0]}" data-i="${i}" data-k="0"><input type="number" value="${e[1]}" data-i="${i}" data-k="1" inputmode="decimal" step="2.5"><input type="number" value="${e[2]}" data-i="${i}" data-k="2" inputmode="numeric"><input type="number" value="${e[3]}" data-i="${i}" data-k="3" inputmode="numeric"><button data-i="${i}">✕</button></div><div class="vol" data-i="${i}"></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{const k=+el.dataset.k;st.ex[el.dataset.i][k]=k?(+el.value||0):el.value;calc();});
+  $('list').querySelectorAll('button').forEach(el=>el.onclick=()=>{st.ex.splice(+el.dataset.i,1);render();});
+  calc();
+}
+$('add').onclick=()=>{st.ex.push(['種目',20,10,3]);render();};
+$('saveBtn').onclick=()=>{st.last={};st.ex.forEach(e=>st.last[e[0]]=(st.last[e[0]]||0)+vol(e));const d=new Date();st.lastDate=`${d.getMonth()+1}/${d.getDate()}`;save();$('saved').textContent='保存しました。次回この数字と比べられます。';calc();};
+render();
+</script>
+</body>
+</html>
