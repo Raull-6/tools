@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ダンベル⇔バーベル 重量換算｜ベンチプレス○kgはダンベルだと何kg？</title>
+<meta name="description" content="バーベルでの重量を入れると、ダンベルだと片手何kgかの目安を計算。逆にダンベルの重さからバーベル換算も。ダンベルベンチプレス・ショルダープレスの重さ選びに。無料・登録不要。">
+<link rel="canonical" href="https://raull-6.github.io/tools/dumbbell-convert/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>input[type=range]{width:100%;accent-color:var(--accent)}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>ダンベル⇔バーベル 重量換算<small>バーベル○kgはダンベルだと片手何kg？</small></h1>
+
+  <div class="card">
+    <div class="pills" id="dirP"></div>
+    <label class="f" id="inLbl"></label>
+    <input type="number" id="v" inputmode="decimal" step="0.5">
+    <label class="f">換算の比率：ダンベル2個の合計 ＝ バーベルの <b id="ratioV"></b>%</label>
+    <input type="range" id="ratio" min="60" max="95" step="1">
+    <div class="note">ふつうは 75〜85% くらい。ダンベルに慣れていない人は低め、慣れている人は高めにしてください。</div>
+    <label class="f">ダンベルの刻み</label>
+    <div class="pills" id="stepP"></div>
+    <div class="result">
+      <div class="lbl" id="outLbl"></div>
+      <div class="big" id="big">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+
+  <section class="doc">
+    <h2>なぜダンベルだと軽くなる？</h2>
+    <p>ダンベルは左右バラバラに支えるので、ふらつきを抑える分の力が要ります。そのため、ダンベル2個の合計はバーベルより2〜3割軽くなるのが一般的です。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>ベンチプレス100kgならダンベルは何kg？</dt><dd>比率80%なら、ダンベル片手40kgが目安です。</dd>
+      <dt>ダンベルプレス片手30kgはバーベルだと？</dt><dd>比率80%なら、バーベル75kgくらいの力です。</dd>
+      <dt>この換算は正確？</dt><dd>個人差が大きいので、あくまで最初の重さ選びの目安です。軽めから始めて、フォームを見ながら調整してください。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../rpe/">RPE 計算機<span>RPEと回数から1RMと今日の重量</span></a>
+    <a href="../barbell-plate/">バーベル プレート計算機<span>片側に何kgのプレートを付けるか</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='dumbbellConvert.v1';
+let st=Object.assign({dir:'b2d',v:100,ratio:80,step:2},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function pills(el,items,cur,set){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=v===cur?'on':'';b.onclick=()=>{set(v);draw();};el.appendChild(b);});}
+function draw(){
+  pills($('dirP'),[['b2d','バーベル → ダンベル'],['d2b','ダンベル → バーベル']],st.dir,v=>st.dir=v);
+  pills($('stepP'),[[1,'1kg'],[2,'2kg'],[2.5,'2.5kg']],st.step,v=>st.step=v);
+  $('inLbl').textContent=st.dir==='b2d'?'バーベルの重量（kg・シャフト込み）':'ダンベルの重さ（片手・kg）';
+  $('outLbl').textContent=st.dir==='b2d'?'ダンベル（片手）の目安':'バーベル換算の目安';
+  calc();
+}
+function calc(){
+  st.v=+$('v').value||0;st.ratio=+$('ratio').value;$('ratioV').textContent=st.ratio;
+  localStorage.setItem(KEY,JSON.stringify(st));
+  if(!st.v){$('big').textContent='-';$('sub').textContent='';return;}
+  const r=st.ratio/100;
+  if(st.dir==='b2d'){
+    const raw=st.v*r/2,lo=Math.floor(raw/st.step)*st.step,hi=Math.ceil(raw/st.step)*st.step;
+    $('big').innerHTML=`${lo===hi?lo:lo+'〜'+hi}<small> kg</small>`;
+    $('sub').textContent=`計算上 片手 ${raw.toFixed(1)}kg（2個で ${(raw*2).toFixed(1)}kg）`;
+  }else{
+    const raw=st.v*2/r;
+    $('big').innerHTML=`${(Math.round(raw/2.5)*2.5)}<small> kg</small>`;
+    $('sub').textContent=`計算上 ${raw.toFixed(1)}kg（2.5kg刻みで表示）`;
+  }
+}
+$('v').value=st.v;$('ratio').value=st.ratio;$('v').oninput=calc;$('ratio').oninput=calc;
+draw();
+</script>
+</body>
+</html>

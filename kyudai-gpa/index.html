@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九大 GPA 計算機｜九州大学のS・A・B・C・F評価からGPAを計算</title>
+<meta name="description" content="九州大学（九大）のGPAを計算。S・A・B・C・Fの単位数を入れるだけ。科目ごとの入力や、目標GPAにするには残りの単位で平均何を取ればいいかもわかる。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/kyudai-gpa/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.sr{display:grid;grid-template-columns:1fr 80px 84px 30px;gap:6px;margin-top:6px}.sr input,.sr select{padding:8px;font-size:15px}.sr button{padding:0;font-size:16px;background:none;color:var(--sub)}.gr{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.gr label{font-size:13px;color:var(--sub);text-align:center}.gr input{text-align:center;padding:8px 4px}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>九大 GPA 計算機<small>九州大学の成績（S・A・B・C・F）からGPAを計算</small></h1>
+
+  <div class="card">
+    <div class="pills" id="modeP"></div>
+    <div id="bulk" style="margin-top:10px">
+      <div class="note" style="margin-top:0">評価ごとの単位数を入れる（成績表の単位数を足したもの）</div>
+      <div class="gr" style="margin-top:8px">
+        <label>S<input type="number" id="uS" inputmode="decimal" step="0.5"></label>
+        <label>A<input type="number" id="uA" inputmode="decimal" step="0.5"></label>
+        <label>B<input type="number" id="uB" inputmode="decimal" step="0.5"></label>
+        <label>C<input type="number" id="uC" inputmode="decimal" step="0.5"></label>
+        <label>F<input type="number" id="uF" inputmode="decimal" step="0.5"></label>
+      </div>
+    </div>
+    <div id="each" class="hide" style="margin-top:10px">
+      <div class="sr" style="font-size:12px;color:var(--sub)"><span>科目名（なくてOK）</span><span>単位</span><span>評価</span><span></span></div>
+      <div id="rows"></div>
+      <div class="btns"><button id="addBtn">＋ 科目を追加</button></div>
+    </div>
+    <div class="result">
+      <div class="lbl">あなたのGPA</div>
+      <div class="big" id="gpa">-</div>
+      <div class="sub" id="gsub"></div>
+    </div>
+  </div>
+
+  <h2>目標GPAにするには？</h2>
+  <div class="card">
+    <div class="row">
+      <div><label class="f">これから取る単位数</label><input type="number" id="rem" inputmode="decimal" step="0.5" placeholder="例：30"></div>
+      <div><label class="f">目標のGPA</label><input type="number" id="goal" inputmode="decimal" step="0.01" placeholder="例：3.0"></div>
+    </div>
+    <div class="result"><div class="lbl">残りの単位で必要な平均GP</div><div class="big" id="need">-</div><div class="sub" id="nsub"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>九大のGPAの計算方法</h2>
+    <p>九州大学のGPAは、各科目の評価をGP（グレードポイント）に置きかえて、単位数で重みをつけた平均です。</p>
+    <table class="t" style="max-width:360px;margin:8px auto"><tr><th>評価</th><th>GP</th><th>意味</th></tr><tr><td>S</td><td>4</td><td>基準を大きく超えて優秀</td></tr><tr><td>A</td><td>3</td><td>基準を超えて優秀</td></tr><tr><td>B</td><td>2</td><td>望ましい基準に達している</td></tr><tr><td>C</td><td>1</td><td>単位を認める最低限の基準</td></tr><tr><td>F</td><td>0</td><td>不合格</td></tr></table>
+    <p><b>GPA ＝（GP × 単位数）の合計 ÷ 履修した単位数の合計</b></p>
+    <p>F（不合格）もGPAの計算に入ります。R（合格のみの科目）や、成績証明書のGP欄に「*」がある科目はGPAの計算に入りません。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>九大のGPAの平均は？</dt><dd>学部や学年によってかなり違います。自分の学部の分布は、学部から配られる資料や学務情報システムで確認してください。</dd>
+      <dt>計算結果が成績表のGPAとズレる</dt><dd>GPA対象外の科目（R評価や「*」の科目）を入れていないか確認してください。2014年度以前の入学の人は、A＝4〜D＝1の旧制度の場合があります。</dd>
+    </dl>
+    <p class="note">九州大学の公式ツールではありません。正確なGPAは学務情報システムの成績表で確認してください。</p>
+  </section>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='kyudaiGpa.v1';
+const GP={S:4,A:3,B:2,C:1,F:0};
+let st=Object.assign({mode:'bulk',u:{S:'',A:'',B:'',C:'',F:''},rows:Array.from({length:6},()=>['',2,'A']),rem:'',goal:''},JSON.parse(localStorage.getItem(KEY)||'{}'));
+let cur={gpa:null,units:0};
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function renderMode(){
+  $('modeP').innerHTML='';[['bulk','単位数をまとめて入力'],['each','科目ごとに入力']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st.mode===v?'on':'';b.onclick=()=>{st.mode=v;renderMode();calc();};$('modeP').appendChild(b);});
+  $('bulk').classList.toggle('hide',st.mode!=='bulk');$('each').classList.toggle('hide',st.mode!=='each');
+}
+function renderRows(){
+  $('rows').innerHTML=st.rows.map((r,i)=>`<div class="sr"><input type="text" value="${String(r[0]).replace(/"/g,'&quot;')}" data-i="${i}" data-k="0" placeholder="科目${i+1}"><input type="number" value="${r[1]}" data-i="${i}" data-k="1" inputmode="decimal" step="0.5"><select data-i="${i}" data-k="2">${['S','A','B','C','F','R'].map(g=>`<option ${g===r[2]?'selected':''}>${g}</option>`).join('')}</select><button data-del="${i}">✕</button></div>`).join('');
+  $('rows').querySelectorAll('input,select').forEach(el=>{el.oninput=el.onchange=()=>{st.rows[el.dataset.i][el.dataset.k]=el.dataset.k==='0'||el.dataset.k==='2'?el.value:el.value;calc();};});
+  $('rows').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{st.rows.splice(+b.dataset.del,1);renderRows();calc();});
+}
+function calc(){
+  let pts=0,units=0,earned=0;
+  if(st.mode==='bulk'){
+    for(const g in GP){st.u[g]=$('u'+g).value;const u=parseFloat(st.u[g])||0;pts+=GP[g]*u;units+=u;if(g!=='F') earned+=u;}
+  }else{
+    st.rows.forEach(r=>{const u=parseFloat(r[1])||0;if(r[2]==='R'){earned+=u;return;}pts+=GP[r[2]]*u;units+=u;if(r[2]!=='F') earned+=u;});
+  }
+  cur={gpa:units?pts/units:null,units,pts};
+  $('gpa').textContent=cur.gpa===null?'-':cur.gpa.toFixed(2);
+  $('gsub').textContent=units?`GPA対象 ${units}単位／修得 ${earned}単位`:'単位数を入れてください';
+  goal();save();
+}
+function goal(){
+  st.rem=$('rem').value;st.goal=$('goal').value;
+  const R=parseFloat(st.rem),G=parseFloat(st.goal);
+  if(!R||isNaN(G)){$('need').textContent='-';$('nsub').textContent='これから取る単位数と目標を入れてください';return;}
+  const need=(G*(cur.units+R)-(cur.pts||0))/R;
+  if(need>4){$('need').innerHTML='<span class="bad">ムリ</span>';$('nsub').textContent=`全部Sでも ${(((cur.pts||0)+4*R)/(cur.units+R)).toFixed(2)} までしか上がりません`;return;}
+  if(need<=0){$('need').innerHTML='<span class="good">達成済み</span>';$('nsub').textContent='全部Fでも目標以上をキープできます';return;}
+  const letter=need>3?'SとAの間':need>2?'AとBの間':need>1?'BとCの間':'C以上';
+  $('need').textContent=need.toFixed(2);
+  $('nsub').textContent=`残り ${R}単位で、平均 ${letter} くらいを取ればOK`;
+}
+for(const g in GP){$('u'+g).value=st.u[g];$('u'+g).oninput=calc;}
+$('rem').value=st.rem;$('goal').value=st.goal;$('rem').oninput=goal;$('goal').oninput=goal;
+$('addBtn').onclick=()=>{st.rows.push(['',2,'A']);renderRows();calc();};
+renderMode();renderRows();calc();
+</script>
+</body>
+</html>

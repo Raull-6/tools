@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飲み放題 元取れる？計算機｜何杯飲めばお得か一発でわかる</title>
+<meta name="description" content="飲み放題の料金と1杯の値段を入れるだけで、何杯飲めば元が取れるかを計算。時間内に何分に1杯ペースで飲めばいいか、単品で頼んだ場合といくら違うかもわかる。飲み会・宴会の前にどうぞ。">
+<link rel="canonical" href="https://raull-6.github.io/tools/nomihodai/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.dr{display:grid;grid-template-columns:1fr 90px 120px;gap:6px;align-items:center;margin-top:6px}.dr input{padding:8px;font-size:15px}.dr .cn{display:flex;align-items:center;gap:4px}.dr .cn button{width:34px;height:36px;padding:0;font-size:18px}.dr .cn b{width:24px;text-align:center}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>飲み放題 元取れる？計算機<small>何杯飲めばお得かが一発でわかる</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">飲み放題の料金（円）</label><input type="number" id="price" inputmode="numeric"></div>
+      <div><label class="f">時間</label><select id="time"><option value="60">60分</option><option value="90">90分</option><option value="120">120分</option><option value="150">150分</option><option value="180">180分</option></select></div>
+    </div>
+    <label class="f">よく飲む1杯の単品価格（円）</label><input type="number" id="cup" inputmode="numeric">
+    <div class="pills" style="margin-top:8px" id="loP"></div>
+    <div class="result">
+      <div class="lbl">元を取るには</div>
+      <div class="big" id="big">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+
+  <h2>飲む予定で損得チェック</h2>
+  <div class="card">
+    <div id="drinks"></div>
+    <div class="result">
+      <div class="lbl">単品で頼んだ場合の合計</div>
+      <div class="big" id="tot">-</div>
+      <div class="sub" id="judge"></div>
+    </div>
+    <div class="note">値段はお店のメニューに合わせて変えてください。飲みすぎには注意して、水も一緒に。</div>
+  </div>
+
+  <section class="doc">
+    <h2>飲み放題で元を取る目安</h2>
+    <p>飲み放題は2時間で1,500〜2,000円くらいが相場。1杯500円のお店なら、3〜4杯で元が取れる計算です。ラストオーダーが終了の30分前のお店が多いので、実際に注文できる時間はそれより短くなります。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>飲み放題 2000円 は何杯で元が取れる？</dt><dd>1杯500円なら4杯、1杯400円なら5杯です。</dd>
+      <dt>お酒が弱い人も飲み放題にしたほうがいい？</dt><dd>2〜3杯しか飲まないなら、単品の方が安いことが多いです。上の「損得チェック」で比べてみてください。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../yakiniku/">焼肉 何人前？何グラム？計算機<span>焼肉店で頼む量、家焼肉で買う量</span></a>
+    <a href="../bbq-meat/">BBQ 肉の量 計算機<span>バーベキューの肉・野菜・飲み物の量</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='nomihodai.v1';
+let st=Object.assign({price:1800,time:120,cup:500,lo:1,drinks:[['ビール',550,2],['ハイボール',450,1],['レモンサワー',400,1],['ソフトドリンク',300,0]]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function yen(v){return Math.round(v).toLocaleString('ja-JP');}
+function renderLo(){$('loP').innerHTML='';[[1,'ラストオーダーは30分前'],[0,'最後まで注文できる']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st.lo===v?'on':'';b.onclick=()=>{st.lo=v;renderLo();calc();};$('loP').appendChild(b);});}
+function calc(){
+  st.price=+$('price').value||0;st.time=+$('time').value;st.cup=+$('cup').value||0;
+  if(st.price&&st.cup){
+    const n=Math.ceil(st.price/st.cup), mins=st.time-(st.lo?30:0);
+    $('big').innerHTML=`${n}<small> 杯</small>`;
+    $('sub').innerHTML=`注文できる時間 ${mins}分 → <b>${Math.floor(mins/n)}分に1杯</b>のペース<br>${n}杯飲めば ${yen(n*st.cup-st.price)}円 お得、そこから1杯ごとに +${yen(st.cup)}円`;
+  }else{$('big').textContent='-';$('sub').textContent='料金と1杯の値段を入れてください';}
+  const tot=st.drinks.reduce((a,d)=>a+d[1]*d[2],0), cups=st.drinks.reduce((a,d)=>a+d[2],0);
+  $('tot').innerHTML=`${yen(tot)}<small> 円</small>`;
+  const diff=tot-st.price;
+  $('judge').innerHTML=cups?(diff>=0?`<span class="good">飲み放題が ${yen(diff)}円 お得（${cups}杯）</span>`:`<span class="bad">単品の方が ${yen(-diff)}円 安い（${cups}杯）</span>`):'飲む予定の杯数を入れてください';
+  save();
+}
+function renderDrinks(){
+  $('drinks').innerHTML='<div class="dr" style="font-size:12px;color:var(--sub)"><span>ドリンク</span><span>単価（円）</span><span>杯数</span></div>'+st.drinks.map((d,i)=>`<div class="dr"><input type="text" value="${d[0]}" data-i="${i}" data-k="0"><input type="number" value="${d[1]}" data-i="${i}" data-k="1" inputmode="numeric"><div class="cn"><button data-i="${i}" data-d="-1">−</button><b>${d[2]}</b><button data-i="${i}" data-d="1">＋</button></div></div>`).join('');
+  $('drinks').querySelectorAll('input').forEach(el=>el.oninput=()=>{st.drinks[el.dataset.i][el.dataset.k]=el.dataset.k==='1'?(+el.value||0):el.value;calc();});
+  $('drinks').querySelectorAll('button').forEach(el=>el.onclick=()=>{const d=st.drinks[el.dataset.i];d[2]=Math.max(0,d[2]+(+el.dataset.d));renderDrinks();calc();});
+}
+$('price').value=st.price;$('time').value=st.time;$('cup').value=st.cup;
+['price','time','cup'].forEach(k=>$(k).oninput=calc);$('time').onchange=calc;
+renderLo();renderDrinks();calc();
+</script>
+</body>
+</html>

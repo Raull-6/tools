@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dartboard Room Size Calculator | Will a Dartboard Fit in My Room?</title>
+<meta name="description" content="Enter your room size and find out if you have enough space for a dartboard. Uses the official throw distance (7'9¼&quot; steel tip, 8' soft tip), checks every wall and the diagonal, in feet or meters.">
+<link rel="canonical" href="https://raull-6.github.io/tools/en/dartboard-room/">
+<link rel="alternate" hreflang="en" href="https://raull-6.github.io/tools/en/dartboard-room/">
+<link rel="alternate" hreflang="ja" href="https://raull-6.github.io/tools/darts-room/">
+<link rel="stylesheet" href="../../assets/common.css">
+<style>#fig{width:100%;display:block;margin-top:10px}.stat small{display:block}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← Free Web Tools</a></div>
+  <h1>Dartboard Room Size Calculator<small>Will a dartboard fit in your room?</small></h1>
+
+  <div class="card">
+    <h3 style="margin-top:0">Board type</h3>
+    <div class="pills" id="typeP"></div>
+    <h3>Units</h3>
+    <div class="pills" id="unitP"></div>
+    <h3>Room size</h3>
+    <div class="pills" id="presetP"></div>
+    <div class="row" style="margin-top:8px">
+      <div><label class="f">Length (<span id="uL">ft</span>)</label><input type="number" id="L" inputmode="decimal" step="0.1"></div>
+      <div><label class="f">Width (<span id="uW">ft</span>)</label><input type="number" id="W" inputmode="decimal" step="0.1"></div>
+    </div>
+    <div class="row">
+      <div><label class="f">Wall to board face (cm)</label><input type="number" id="thick" inputmode="numeric"></div>
+      <div><label class="f">Space behind thrower (cm)</label><input type="number" id="back" inputmode="numeric"></div>
+    </div>
+    <div class="result">
+      <div id="verdict" style="font-size:20px;font-weight:800"></div>
+      <div class="lbl" style="margin-top:6px">Length you need</div>
+      <div class="big" id="need" style="font-size:36px"></div>
+      <div class="sub" id="needSub"></div>
+    </div>
+    <div class="grid3" id="opts"></div>
+    <svg id="fig"></svg>
+    <div class="note">Bullseye height from the floor: <b id="height"></b>. Red = board, yellow line = oche (throw line), blue = where you stand.</div>
+  </div>
+
+  <section class="doc">
+    <h2>Official dartboard distance and height</h2>
+    <dl>
+      <dt>Steel tip</dt><dd>7 ft 9¼ in (237 cm) from the face of the board to the oche. Bullseye 5 ft 8 in (173 cm) from the floor.</dd>
+      <dt>Soft tip</dt><dd>8 ft (244 cm) from the face of the board to the oche. Bullseye 5 ft 8 in (173 cm) from the floor.</dd>
+    </dl>
+    <h2>FAQ</h2>
+    <dl>
+      <dt>How much space do I need for a dartboard?</dt>
+      <dd>Plan for about 10 ft (3 m) of clear floor in front of the board: the throw distance plus room for your body behind the oche. Width-wise, about 5 ft (1.5 m) keeps other people and furniture safe.</dd>
+      <dt>My room is too short. What can I do?</dt>
+      <dd>Mount the board in a corner and throw along the diagonal. That usually gains you a few feet.</dd>
+      <dt>How much space should I leave behind the oche?</dt>
+      <dd>The oche marks your toes, so leave 16–24 in (40–60 cm) for your body and arm.</dd>
+    </dl>
+  </section>
+
+  <h2>More darts tools</h2>
+  <div class="related">
+    <a href="../darts-checkout/">Darts Checkout Practice Quiz<span>Learn your outs by tapping the board</span></a>
+  </div>
+  <footer><a href="../">Free Web Tools</a> ・ <a href="../privacy/">Privacy</a> ・ <a href="../../darts-room/">日本語</a></footer>
+</main>
+<script>
+window.ROOM_TEXT={
+  defType:'hard',defUnit:'ft',defPreset:'10x12',
+  types:[['hard',"Steel tip (7'9¼\")"],['soft',"Soft tip (8')"]],
+  units:[['ft','Feet'],['m','Meters']],
+  presets:[['10x10','10×10 ft',304.8,304.8],['10x12','10×12 ft',365.76,304.8],['12x12','12×12 ft',365.76,365.76],['12x14','12×14 ft',426.72,365.76],['custom','Custom']],
+  needBreak:(t,d,b)=>`wall to board ${t} + throw ${d} + behind you ${b}`,
+  enter:'Enter your room size',
+  longSide:'Long wall',shortSide:'Short wall',diag:'Diagonal (corner)',
+  spare:'spare',short:'short by',
+  okAny:'<span class="good">✔ Fits on any wall</span>',
+  okLong:'<span class="good">✔ Fits on the long wall</span>',
+  okDiag:'<span class="gold">△ Fits only on the diagonal</span>',
+  ng:x=>`<span class="bad">✖ ${x} too short</span>`
+};
+</script>
+<script src="../../assets/room.js"></script>
+</body>
+</html>

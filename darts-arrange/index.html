@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>ダーツ アレンジ練習クイズ＆アレンジ表｜01の上がり方を覚える</title>
+<meta name="description" content="ダーツ01のアレンジ（上がり方）をクイズで練習。残り点数が出たら、ボードをタップして上がりルートを答えるだけ。シングルアウト（ファットブル）とダブルアウト両対応のアレンジ表つき。無料・登録不要。">
+<link rel="canonical" href="https://raull-6.github.io/tools/darts-arrange/">
+<link rel="alternate" hreflang="ja" href="https://raull-6.github.io/tools/darts-arrange/">
+<link rel="alternate" hreflang="en" href="https://raull-6.github.io/tools/en/darts-checkout/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>
+  .q{text-align:center}
+  .q .lbl{font-size:12px;color:var(--sub)}
+  .q .rem{font-size:64px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .throws{display:flex;gap:6px;margin-top:6px}
+  .throws span{flex:1;text-align:center;background:#11141a;border:1px solid var(--line);border-radius:8px;padding:6px 0;font-weight:700;min-height:40px}
+  .throws span.empty{color:#444b57}
+  .msg{min-height:52px;text-align:center;margin-top:8px;font-weight:700}
+  .msg small{display:block;font-weight:400;color:#cfd5df}
+  #board{width:100%;max-width:440px;display:block;margin:4px auto 0;cursor:pointer;user-select:none}
+  .tbl{max-height:420px;overflow-y:auto}
+</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>ダーツ アレンジ練習クイズ<small>残り点数の上がり方を、ボードをタップして答える</small></h1>
+
+  <div class="card">
+    <div class="pills" id="modeP"></div>
+    <div class="pills" id="rangeP" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card">
+    <div class="q"><div class="lbl">残り</div><div class="rem" id="rem">-</div></div>
+    <div class="throws" id="throws"></div>
+    <div class="msg" id="msg"></div>
+    <div class="grid3">
+      <div class="stat">正解<b id="sOk">0</b></div>
+      <div class="stat">正解率<b id="sRate">-</b></div>
+      <div class="stat">連続正解<b id="sStreak">0</b></div>
+    </div>
+  </div>
+
+  <svg id="board" aria-label="ダーツボード（タップで回答）"></svg>
+  <div class="btns">
+    <button id="undoBtn">↶ 1本戻す</button>
+    <button id="hintBtn">答えを見る</button>
+    <button class="primary" id="nextBtn">次の問題</button>
+  </div>
+
+  <h2>アレンジ表</h2>
+  <div class="card">
+    <div class="pills" id="tblModeP"></div>
+    <div class="tbl" style="margin-top:8px"><table class="t" id="tbl"></table></div>
+    <div class="note">ルートは一例です。ほかの上がり方でも正解になります。</div>
+  </div>
+
+  <section class="doc">
+    <h2>使い方</h2>
+    <ol>
+      <li>ルール（シングルアウト／ダブルアウト）と難易度を選ぶ。</li>
+      <li>表示された残り点数を、ちょうど0にできるように、狙う場所をボード上でタップ（最大3本）。</li>
+      <li>上がれたら正解。わからないときは「答えを見る」でおすすめのアレンジが出ます。</li>
+    </ol>
+    <h2>アレンジとは？</h2>
+    <p>ダーツの01（ゼロワン）ゲームで、残り点数をぴったり0にするための「狙う順番」のこと。上手い人ほどアレンジが頭に入っていて、迷わず投げられます。クイズで繰り返すと自然に覚えられます。</p>
+    <dl>
+      <dt>シングルアウト（ファットブル）</dt>
+      <dd>どこに当てて0にしても上がれるルール。日本のソフトダーツで一般的。ブル（50点）を最後に残すアレンジが基本です。</dd>
+      <dt>ダブルアウト</dt>
+      <dd>最後の1本をダブル（外側の細い枠）かブルで0にしないと上がれないルール。ハードダーツや上級者向け。残り1点になるとバーストです。</dd>
+      <dt>3本で上がれない数字</dt>
+      <dd>ダブルアウトでは 159・162・163・165・166・168・169 と 171 以上は3本で上がれません。</dd>
+    </dl>
+  </section>
+
+  <h2>ほかのダーツツール</h2>
+  <div class="related">
+    <a href="../darts-simple/">ダーツ 3本合計 計算機<span>タップするだけで3本の合計を計算・記録</span></a>
+    <a href="../darts/">家ダーツ スコア計算機<span>カウントアップ・01・クリケット、1〜4人対応</span></a>
+    <a href="../darts-rating/">ダーツ レーティング計算機<span>スタッツからレーティングの目安を出す</span></a>
+    <a href="../darts-room/">ダーツ 部屋に置ける？計算機<span>距離・高さと部屋の広さをチェック</span></a>
+  </div>
+
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a> ・ <a href="../en/darts-checkout/">English</a></footer>
+</main>
+
+<script src="../assets/board.js"></script>
+<script src="../assets/checkout.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='dartsArrange.v1';
+let st=Object.assign({mode:'open',range:1,ok:0,total:0,streak:0,tblMode:'open'},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const RANGES={open:[[1,60,'1〜60'],[61,120,'61〜120'],[121,180,'121〜180']],double:[[2,40,'2〜40'],[41,100,'41〜100'],[101,170,'101〜170']]};
+let target=0,thr=[],done=false;
+const board=DartBoard($('board'),{bull:()=>st.mode==='double'?'sep':'fat',onHit:h=>tap(h)});
+
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function pills(el,items,cur,set){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=v===cur?'on':'';b.onclick=()=>{set(v);save();};el.appendChild(b);});}
+function renderOpts(){
+  pills($('modeP'),[['open','シングルアウト'],['double','ダブルアウト']],st.mode,v=>{st.mode=v;renderOpts();newQ();});
+  pills($('rangeP'),RANGES[st.mode].map((r,i)=>[i,r[2]]),st.range,v=>{st.range=v;renderOpts();newQ();});
+}
+function newQ(){
+  const [lo,hi]=RANGES[st.mode][st.range];
+  do{target=lo+Math.floor(Math.random()*(hi-lo+1));}while(!Checkout.canFinish(target,st.mode));
+  thr=[];done=false;$('msg').innerHTML='';render();
+}
+function remaining(){return target-thr.reduce((a,d)=>a+d.score,0);}
+function tap(h){
+  if(done||thr.length>=3) return;
+  thr.push(h);board.mark(h);
+  const r=remaining(), last=h;
+  let bust=r<0||(st.mode==='double'&&(r===1||(r===0&&last.mult!==2)));
+  if(bust) finish(false,'BUST');
+  else if(r===0) finish(true);
+  else if(thr.length===3) finish(false,'3本で上がれず');
+  render();
+}
+function finish(ok,why){
+  done=true;st.total++;
+  if(ok){st.ok++;st.streak++;$('msg').innerHTML='<span class="good">⭕ 正解！</span><small>次の問題へ</small>';}
+  else{st.streak=0;$('msg').innerHTML=`<span class="bad">❌ ${why}</span><small>おすすめ：${route(target,st.mode)}</small>`;}
+  save();
+}
+function route(v,m){const r=Checkout.best(v,m);return r?r.join(' → '):'3本では上がれない';}
+function render(){
+  $('rem').textContent=Math.max(remaining(),0)===0&&done?0:remaining();
+  $('throws').innerHTML=[0,1,2].map(i=>thr[i]?`<span>${thr[i].label}</span>`:'<span class="empty">—</span>').join('');
+  $('sOk').textContent=st.ok;$('sRate').textContent=st.total?Math.round(st.ok/st.total*100)+'%':'-';$('sStreak').textContent=st.streak;
+}
+$('undoBtn').onclick=()=>{if(done) return;thr.pop();board.clearMarks();thr.forEach(t=>board.mark(t));render();};
+$('hintBtn').onclick=()=>{if(!done){st.streak=0;st.total++;done=true;save();}$('msg').innerHTML=`<span class="gold">おすすめ：${route(target,st.mode)}</span>`;render();};
+$('nextBtn').onclick=()=>{board.clearMarks();newQ();};
+
+function renderTable(){
+  pills($('tblModeP'),[['open','シングルアウト'],['double','ダブルアウト']],st.tblMode,v=>{st.tblMode=v;renderTable();});
+  const max=st.tblMode==='double'?170:180,rows=[];
+  for(let v=max;v>=(st.tblMode==='double'?2:1);v--) rows.push(`<tr><td><b>${v}</b></td><td style="text-align:left">${route(v,st.tblMode)}</td></tr>`);
+  $('tbl').innerHTML='<tr><th>残り</th><th style="text-align:left">アレンジ（一例）</th></tr>'+rows.join('');
+}
+renderOpts();newQ();renderTable();
+</script>
+</body>
+</html>

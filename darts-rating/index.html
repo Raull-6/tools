@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ダーツ レーティング計算機｜スタッツからRtとフライトの目安を出す</title>
+<meta name="description" content="ダーツの01スタッツとクリケットスタッツ（MPR）を入れるだけで、レーティング（Rt）とフライトの目安を計算。次のレーティングまであと何点かもわかる。PPDからの換算にも対応。無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/darts-rating/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>ダーツ レーティング計算機<small>スタッツを入れるだけでRtの目安がわかる</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">01 スタッツ（1ラウンド平均）</label><input type="number" id="s01" inputmode="decimal" step="0.1" placeholder="例：62.5"></div>
+      <div><label class="f">クリケット スタッツ（MPR）</label><input type="number" id="scr" inputmode="decimal" step="0.01" placeholder="例：2.20"></div>
+    </div>
+    <div class="note">PPD（1本あたり）しかわからない場合 → <input type="number" id="ppd" inputmode="decimal" step="0.01" placeholder="PPD" style="width:110px;padding:6px 8px;font-size:14px;display:inline-block"> ×3 で01スタッツに入れる</div>
+    <div class="result">
+      <div class="lbl">レーティングの目安</div>
+      <div class="big" id="rt">-</div>
+      <div class="sub" id="flight"></div>
+    </div>
+    <div class="grid2">
+      <div class="stat">01 だけだと<b id="rt01">-</b><span id="nx01"></span></div>
+      <div class="stat">クリケット だけだと<b id="rtcr">-</b><span id="nxcr"></span></div>
+    </div>
+  </div>
+
+  <h2>レーティング表</h2>
+  <div class="card">
+    <table class="t" id="tbl"></table>
+    <div class="note">表はダーツライブ公式のレーティング区分。総合レーティングは「01とクリケットのレーティングの平均」で出した目安です（公式の正確な計算方法は非公開で、直近のゲームの比重などで実際の値とズレることがあります）。</div>
+  </div>
+
+  <section class="doc">
+    <h2>使い方</h2>
+    <ol>
+      <li>01スタッツ（1ラウンド＝3本の平均点）とクリケットスタッツ（1ラウンドの平均マーク数＝MPR）を入れる。</li>
+      <li>01とクリケットそれぞれのレーティングと、総合の目安が出ます。</li>
+      <li>「次のRtまで」で、あといくつスタッツを上げればいいかがわかります。</li>
+    </ol>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>家で投げたスタッツでもわかる？</dt>
+      <dd>わかります。家ダーツのカウントアップやゼロワンの平均点から、だいたいの実力の目安になります。ただし公式レーティングは対戦の記録だけで計算されます。</dd>
+      <dt>PPDとスタッツの違いは？</dt>
+      <dd>PPDは1本あたりの平均点、01スタッツは1ラウンド（3本）あたりの平均点。PPD×3＝01スタッツです。</dd>
+      <dt>フライトって何？</dt>
+      <dd>レーティングをざっくり分けたクラス。C（Rt1〜3）、CC（4〜5）、B（6〜7）、BB（8〜9）、A（10〜12）、AA（13〜15）、SA（16〜18）。Aフライト以上が上級者の目安です。</dd>
+    </dl>
+  </section>
+
+  <h2>ほかのダーツツール</h2>
+  <div class="related">
+    <a href="../darts-arrange/">ダーツ アレンジ練習クイズ<span>01の上がり方をクイズで覚える</span></a>
+    <a href="../darts/">家ダーツ スコア計算機<span>カウントアップ・01・クリケット、PPD・MPRを記録</span></a>
+    <a href="../darts-simple/">ダーツ 3本合計 計算機<span>タップするだけで3本の合計を計算・記録</span></a>
+    <a href="../darts-room/">ダーツ 部屋に置ける？計算機<span>距離・高さと部屋の広さをチェック</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const B01=[0,40,45,50,55,60,65,70,75,80,85,90,95,102,109,116,123,130];
+const BCR=[0,1.30,1.50,1.70,1.90,2.10,2.30,2.50,2.70,2.90,3.10,3.30,3.50,3.75,4.00,4.25,4.50,4.75];
+const FL=[[1,'C'],[4,'CC'],[6,'B'],[8,'BB'],[10,'A'],[13,'AA'],[16,'SA']];
+const $=id=>document.getElementById(id);
+function rt(x,B){if(isNaN(x)||x<0) return null;let k=0;for(let i=0;i<B.length;i++) if(x>=B[i]) k=i;if(k===B.length-1) return 18;return k+1+(x-B[k])/(B[k+1]-B[k]);}
+function flight(r){let f='C';FL.forEach(([v,n])=>{if(Math.floor(r)>=v) f=n;});return f;}
+function next(x,B,dec){if(isNaN(x)) return '';for(let i=0;i<B.length;i++) if(B[i]>x) return `<br><small>Rt${i+1}まであと ${(B[i]-x).toFixed(dec)}</small>`;return '<br><small>最高ランク</small>';}
+function calc(){
+  const a=parseFloat($('s01').value),c=parseFloat($('scr').value);
+  const r1=rt(a,B01),r2=rt(c,BCR);
+  $('rt01').textContent=r1?r1.toFixed(2):'-';$('rtcr').textContent=r2?r2.toFixed(2):'-';
+  $('nx01').innerHTML=next(a,B01,1);$('nxcr').innerHTML=next(c,BCR,2);
+  let r=null;if(r1&&r2) r=(r1+r2)/2;else r=r1||r2;
+  $('rt').innerHTML=r?`Rt ${Math.floor(r)}<small> (${r.toFixed(2)})</small>`:'-';
+  $('flight').textContent=r?`${flight(r)} フライト`+((r1&&r2)?'':'（片方だけの目安）'):'';
+  const cur=r?Math.floor(r):0;
+  $('tbl').innerHTML='<tr><th>Rt</th><th>01スタッツ</th><th>クリケット</th><th>フライト</th></tr>'+B01.map((b,i)=>`<tr class="${i+1===cur?'hl':''}"><td><b>${i+1}</b></td><td>${b.toFixed(1)}〜</td><td>${BCR[i].toFixed(2)}〜</td><td>${flight(i+1)}</td></tr>`).join('');
+  localStorage.setItem('dartsRating.v1',JSON.stringify({a:$('s01').value,c:$('scr').value}));
+}
+$('ppd').oninput=()=>{const p=parseFloat($('ppd').value);if(!isNaN(p)){$('s01').value=(p*3).toFixed(1);calc();}};
+$('s01').oninput=calc;$('scr').oninput=calc;
+try{const s=JSON.parse(localStorage.getItem('dartsRating.v1')||'{}');if(s.a) $('s01').value=s.a;if(s.c) $('scr').value=s.c;}catch(e){}
+calc();
+</script>
+</body>
+</html>

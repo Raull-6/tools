@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBQ 肉の量 計算機｜人数から肉・野菜・焼きそば・飲み物の量がわかる</title>
+<meta name="description" content="バーベキューの人数を入れるだけで、肉を何グラム買えばいいか計算。牛・豚・鶏・ソーセージの内訳、野菜、焼きそば、飲み物、氷の量も一緒にわかる買い物リストつき。無料・登録不要。">
+<link rel="canonical" href="https://raull-6.github.io/tools/bbq-meat/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>BBQ 肉の量 計算機<small>人数を入れるだけで買い物リストができる</small></h1>
+
+  <div class="card">
+    <h3 style="margin-top:0">人数</h3>
+    <div id="people"></div>
+    <h3>食欲</h3>
+    <div class="pills" id="appP"></div>
+    <h3>焼きそば・おにぎりも食べる？</h3>
+    <div class="pills" id="sideP"></div>
+    <div class="result">
+      <div class="lbl">肉の合計</div>
+      <div class="big" id="big">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <h3>買い物リスト</h3>
+    <table class="t" id="list"></table>
+    <div class="note">量は目安です。暑い日や長時間のときは、飲み物と氷を多めにしてください。</div>
+    <div class="btns"><button id="copyBtn">買い物リストをコピー</button></div>
+  </div>
+
+  <section class="doc">
+    <h2>BBQの肉の量の目安</h2>
+    <p>大人の男性で1人300g、女性で200g、小学生で150〜200gくらいが一般的な目安です。焼きそばやおにぎりも食べるなら、肉は少し減らしてOK。よく食べる人やお酒を飲む人が多いなら、1人あたり100gくらい増やしましょう。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>BBQ 10人なら肉は何キロ？</dt><dd>大人の男女5人ずつ・普通の食欲で、焼きそばも食べるなら約2.1kg、肉だけなら約2.5kgです。</dd>
+      <dt>肉の種類はどう分ける？</dt><dd>牛4：豚3：鶏2：ソーセージ1くらいにすると、予算と満足感のバランスがいいです。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../yakiniku/">焼肉 何人前？何グラム？計算機<span>焼肉店で頼む量、家焼肉で買う量</span></a>
+    <a href="../nomihodai/">飲み放題 元取れる？計算機<span>何杯飲めば元が取れるか</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script src="../assets/people.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='bbqMeat.v1';
+let st=Object.assign({m:3,f:3,k:0,y:0,app:1,side:1},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const BASE={m:300,f:200,k:180,y:80};
+const APP=[[0.8,'少なめ'],[1,'普通'],[1.3,'よく食べる']];
+let lines=[];
+function pills(el,items,cur,set){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=v===cur?'on':'';b.onclick=()=>{set(v);draw();};el.appendChild(b);});}
+function draw(){pills($('appP'),APP.map((a,i)=>[i,a[1]]),st.app,v=>st.app=v);pills($('sideP'),[[1,'食べる'],[0,'肉だけ']],st.side,v=>st.side=v);calc();}
+const r50=x=>Math.ceil(x/50)*50;
+function calc(){
+  const adults=st.m+st.f,kids=st.k+st.y,n=adults+kids;
+  const g=(st.m*BASE.m+st.f*BASE.f+st.k*BASE.k+st.y*BASE.y)*APP[st.app][0]*(st.side?0.85:1);
+  localStorage.setItem(KEY,JSON.stringify(st));
+  if(!n){$('big').textContent='-';$('sub').textContent='人数を入れてください';$('list').innerHTML='';lines=[];return;}
+  const total=r50(g);
+  $('big').innerHTML=total>=1000?`${(total/1000).toFixed(2).replace(/0$/,'')}<small> kg</small>`:`${total}<small> g</small>`;
+  $('sub').textContent=`1人あたり約${Math.round(g/n)}g`;
+  const sausage=Math.max(1,Math.round(total*0.1/25));
+  lines=[
+    ['牛肉',r50(total*.4)+'g'],['豚肉',r50(total*.3)+'g'],['鶏肉',r50(total*.2)+'g'],['ソーセージ',sausage+'本（約'+sausage*25+'g）'],
+    ['野菜（玉ねぎ・ピーマン・かぼちゃ等）',r50(adults*150+kids*100)+'g'],
+  ];
+  if(st.side) lines.push(['焼きそば麺',Math.ceil(adults*0.5+kids*0.3)+'玉'],['おにぎり',Math.ceil(adults*1+kids*0.5)+'個']);
+  lines.push(['飲み物',(Math.ceil((adults*1.5+kids*1)*2)/2)+'L'],['氷',Math.ceil(n/3)+'kg']);
+  $('list').innerHTML='<tr><th style="text-align:left">品目</th><th>量</th></tr>'+lines.map(([a,b])=>`<tr><td style="text-align:left">${a}</td><td><b>${b}</b></td></tr>`).join('');
+}
+$('copyBtn').onclick=()=>{const t='BBQ買い物リスト（'+(st.m+st.f+st.k+st.y)+'人）\n'+lines.map(([a,b])=>`・${a}：${b}`).join('\n');navigator.clipboard.writeText(t).then(()=>{$('copyBtn').textContent='コピーしました';setTimeout(()=>$('copyBtn').textContent='買い物リストをコピー',1500);});};
+Counter($('people'),[['m','大人（男性）'],['f','大人（女性）'],['k','小学生'],['y','幼児']],st,calc);
+draw();
+</script>
+</body>
+</html>

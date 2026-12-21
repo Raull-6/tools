@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>焼肉 何人前？何グラム？計算機｜人数から頼む量・買う量がわかる</title>
+<meta name="description" content="焼肉の人数を入れるだけで、お店で何人前頼めばいいか、家焼肉で肉を何グラム買えばいいかを計算。500gは何人前？も一発でわかる。カルビ・タン・ハラミなどの注文例つき。無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/yakiniku/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>焼肉 何人前？何グラム？計算機<small>人数を入れるだけで、頼む量・買う量がわかる</small></h1>
+
+  <div class="card">
+    <h3 style="margin-top:0">どこで食べる？</h3>
+    <div class="pills" id="sceneP"></div>
+    <h3>人数</h3>
+    <div id="people"></div>
+    <h3>食欲</h3>
+    <div class="pills" id="appP"></div>
+    <h3>ご飯・冷麺・サイドも食べる？</h3>
+    <div class="pills" id="sideP"></div>
+    <div id="shopOpt"><label class="f">お店の1人前（g）</label><input type="number" id="portion" inputmode="numeric"></div>
+
+    <div class="result">
+      <div class="lbl" id="resLbl"></div>
+      <div class="big" id="big">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <h3>注文・買い物の例</h3>
+    <div id="mix"></div>
+    <div class="note">量は目安です。部位の割合は一例なので好みで調整してください。</div>
+  </div>
+
+  <h2>○gは何人前？</h2>
+  <div class="card">
+    <div class="row">
+      <div><label class="f">肉の量（g）</label><input type="number" id="rg" inputmode="numeric" placeholder="例：500"></div>
+      <div><label class="f">1人前（g）</label><input type="number" id="rp" inputmode="numeric" value="100"></div>
+    </div>
+    <div class="result"><div class="big" id="rRes">-</div><div class="sub" id="rSub"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>焼肉の量の目安</h2>
+    <dl>
+      <dt>1人あたり</dt><dd>大人の男性で200〜300g、女性で150〜200g、子どもで100〜150gくらいが目安。ご飯や冷麺も食べるなら少なめでOK。</dd>
+      <dt>お店の「1人前」</dt><dd>焼肉店の1人前は100g前後のことが多いです（お店によって80〜150gと差があります）。メニューに書いてあればその数字を入れてください。</dd>
+      <dt>頼み方のコツ</dt><dd>最初に全部頼まず、計算した量の7割くらいを頼んで、足りなければ追加するとムダが出ません。</dd>
+    </dl>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>焼肉 500g は何人前？</dt><dd>1人前100gなら5人前。食べる量で言うと、大人の男性2人分くらいです。</dd>
+      <dt>家焼肉で4人なら何グラム買う？</dt><dd>大人の男女2人ずつ・普通の食欲なら、ご飯も食べるなら約750g、肉だけなら約850gです。上の計算機で人数を入れると出ます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../bbq-meat/">BBQ 肉の量 計算機<span>バーベキューの肉・野菜・飲み物の量</span></a>
+    <a href="../nomihodai/">飲み放題 元取れる？計算機<span>何杯飲めば元が取れるか</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script src="../assets/people.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='yakiniku.v1';
+let st=Object.assign({scene:'shop',m:2,f:2,k:0,app:1,side:1,portion:100},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const BASE={m:250,f:170,k:120};
+const APP=[[0.8,'少なめ'],[1,'普通'],[1.3,'よく食べる']];
+const MIX=[['カルビ・ロース',.40],['ハラミ',.20],['タン',.15],['ホルモン',.10],['豚・鶏など',.15]];
+function pills(el,items,cur,set){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=v===cur?'on':'';b.onclick=()=>{set(v);draw();};el.appendChild(b);});}
+function draw(){
+  pills($('sceneP'),[['shop','焼肉店'],['home','家で焼肉']],st.scene,v=>st.scene=v);
+  pills($('appP'),APP.map((a,i)=>[i,a[1]]),st.app,v=>st.app=v);
+  pills($('sideP'),[[1,'食べる'],[0,'肉だけ']],st.side,v=>st.side=v);
+  $('shopOpt').classList.toggle('hide',st.scene!=='shop');
+  calc();
+}
+function calc(){
+  st.portion=+$('portion').value||100;
+  const n=st.m+st.f+st.k;
+  const g=(st.m*BASE.m+st.f*BASE.f+st.k*BASE.k)*APP[st.app][0]*(st.side?0.85:1);
+  if(!n){$('big').textContent='-';$('sub').textContent='人数を入れてください';$('mix').innerHTML='';save();return;}
+  if(st.scene==='shop'){
+    const p=g/st.portion;
+    $('resLbl').textContent='頼む量の目安';
+    $('big').innerHTML=`${Math.round(p)}<small> 人前</small>`;
+    $('sub').innerHTML=`約 ${Math.round(g/10)*10}g（1人前${st.portion}g）／1人あたり約${Math.round(g/n)}g<br>最初は <b>${Math.max(1,Math.round(p*0.7))}人前</b> 頼んで、足りなければ追加`;
+    $('mix').innerHTML=MIX.map(([k,r])=>{const q=Math.max(0.5,Math.round(p*r*2)/2);return `<div class="bar"><span>${k}</span><i style="width:${r*150}px"></i><b>${q}人前</b></div>`;}).join('');
+  }else{
+    const buy=Math.ceil(g/50)*50;
+    $('resLbl').textContent='買う肉の量';
+    $('big').innerHTML=`${buy}<small> g</small>`;
+    $('sub').innerHTML=`1人あたり約${Math.round(g/n)}g／300gパックなら ${Math.ceil(buy/300)}パック、500gパックなら ${Math.ceil(buy/500)}パック`;
+    $('mix').innerHTML=MIX.map(([k,r])=>`<div class="bar"><span>${k}</span><i style="width:${r*150}px"></i><b>${Math.round(buy*r/10)*10}g</b></div>`).join('');
+  }
+  save();
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+function rcalc(){const g=+$('rg').value,p=+$('rp').value||100;if(!g){$('rRes').textContent='-';$('rSub').textContent='';return;}
+  $('rRes').innerHTML=`${(g/p).toFixed(1).replace(/\.0$/,'')}<small> 人前</small>`;
+  $('rSub').textContent=`食べる量だと：大人の男性 約${(g/BASE.m).toFixed(1)}人分／女性 約${(g/BASE.f).toFixed(1)}人分`;}
+$('portion').value=st.portion;$('portion').oninput=calc;
+$('rg').oninput=rcalc;$('rp').oninput=rcalc;
+Counter($('people'),[['m','大人（男性）'],['f','大人（女性）'],['k','子ども']],st,calc);
+draw();
+</script>
+</body>
+</html>

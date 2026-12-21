@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バーベル プレート計算機｜○kgにするには片側に何を付ける？</title>
+<meta name="description" content="挙げたい重量を入れるだけで、バーベルの片側に付けるプレートの組み合わせを計算。シャフト20kg・15kg・10kg、カラーあり／なし、ジムにあるプレートの種類も選べる。図で一目でわかる。無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/barbell-plate/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>#fig{width:100%;display:block;margin-top:12px}.plist{font-size:16px;margin-top:6px}.quick{display:flex;gap:6px;margin-top:8px}.quick button{flex:1;padding:8px 0;font-size:14px}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>バーベル プレート計算機<small>○kgにするには片側に何を付ける？</small></h1>
+
+  <div class="card">
+    <label class="f" style="margin-top:0">挙げたい重量（kg）</label>
+    <input type="number" id="target" inputmode="decimal" step="0.5">
+    <div class="quick"><button data-d="-5">−5</button><button data-d="-2.5">−2.5</button><button data-d="2.5">＋2.5</button><button data-d="5">＋5</button></div>
+    <h3>シャフト（バー）</h3>
+    <div class="pills" id="barP"></div>
+    <h3>カラー（留め具）</h3>
+    <div class="pills" id="colP"></div>
+    <h3>使えるプレート</h3>
+    <div class="pills" id="plP"></div>
+    <div class="result">
+      <div class="lbl">片側に付けるプレート</div>
+      <div class="plist" id="plist">-</div>
+      <div class="sub" id="sub"></div>
+      <svg id="fig" viewBox="0 0 320 120"></svg>
+    </div>
+  </div>
+
+  <section class="doc">
+    <h2>使い方</h2>
+    <ol>
+      <li>挙げたい合計の重量を入れる。</li>
+      <li>シャフトの重さと、カラーを付けるかを選ぶ（ジムのシャフトはふつう20kg、女性用は15kg）。</li>
+      <li>片側に付けるプレートが重い順に出ます。両側に同じものを付けてください。</li>
+    </ol>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>100kgにするには？</dt><dd>20kgのシャフトなら片側40kg。20kg×2枚、または25kg＋15kg です。</dd>
+      <dt>カラーの重さは？</dt><dd>普通のスプリングカラーはほぼ0kg。競技用カラーは1個2.5kg（両側で5kg）です。</dd>
+      <dt>ちょうどの重さにならないときは？</dt><dd>持っているプレートで作れる、いちばん近い重さを上下で表示します。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../rpe/">RPE 計算機<span>RPEと回数から1RMと今日の重量</span></a>
+    <a href="../dumbbell-convert/">ダンベル⇔バーベル 重量換算<span>ダンベルだと何kg？バーベルだと何kg？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='barbellPlate.v1';
+const PLATES=[25,20,15,10,5,2.5,1.25,0.5];
+const COLOR={25:'#d6303c',20:'#2f6fd6',15:'#e5b72b',10:'#1f9e57',5:'#e9e9e9',2.5:'#d6303c',1.25:'#b9bec7',0.5:'#b9bec7'};
+const HGT={25:100,20:100,15:100,10:100,5:70,2.5:56,1.25:46,0.5:38};
+let st=Object.assign({target:100,bar:20,col:0,use:[25,20,15,10,5,2.5,1.25]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function pills(el,items,isOn,click){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=isOn(v)?'on':'';b.onclick=()=>{click(v);draw();};el.appendChild(b);});}
+function draw(){
+  pills($('barP'),[[20,'20kg'],[15,'15kg'],[10,'10kg'],[7,'7kg（EZ等）']],v=>st.bar===v,v=>st.bar=v);
+  pills($('colP'),[[0,'なし・普通'],[2.5,'競技用 2.5kg×2']],v=>st.col===v,v=>st.col=v);
+  pills($('plP'),PLATES.map(p=>[p,p+'kg']),v=>st.use.includes(v),v=>{st.use=st.use.includes(v)?st.use.filter(x=>x!==v):st.use.concat(v).sort((a,b)=>b-a);});
+  calc();
+}
+// 片側の重さを、使えるプレートで最小枚数で作る（0.25kg単位のDP）
+function solve(side){
+  const U=Math.round(side*4), plates=st.use.map(p=>Math.round(p*4));
+  const best=new Array(U+1).fill(Infinity), from=new Array(U+1).fill(-1);best[0]=0;
+  for(let v=1;v<=U;v++) for(const p of plates) if(p<=v&&best[v-p]+1<best[v]){best[v]=best[v-p]+1;from[v]=p;}
+  return {best,from};
+}
+function build(from,v){const out=[];while(v>0&&from[v]>0){out.push(from[v]/4);v-=from[v];}return out.sort((a,b)=>b-a);}
+function calc(){
+  st.target=+$('target').value||0;localStorage.setItem(KEY,JSON.stringify(st));
+  const side=(st.target-st.bar-st.col*2)/2;
+  if(side<0){$('plist').textContent='シャフトより軽い重さです';$('sub').textContent='';$('fig').innerHTML='';return;}
+  if(side===0){$('plist').textContent='プレートなし（シャフトだけ）';$('sub').textContent='';fig([]);return;}
+  const U=Math.round(side*4),{best,from}=solve(side+15);
+  if(best[U]<Infinity){const ps=build(from,U);$('plist').innerHTML='<b>'+ps.map(p=>p+'kg').join(' ＋ ')+'</b>';$('sub').textContent=`片側 ${side}kg × 2 ＋ シャフト ${st.bar}kg${st.col?' ＋ カラー 5kg':''} ＝ ${st.target}kg`;fig(ps);return;}
+  let lo=U,hi=U;while(lo>0&&best[lo]===Infinity) lo--;while(hi<best.length&&best[hi]===Infinity) hi++;
+  const tot=u=>st.bar+st.col*2+u/4*2;
+  $('plist').innerHTML='<span class="bad">ちょうどは作れません</span>';
+  $('sub').innerHTML=`近いのは <b>${tot(lo)}kg</b>（${build(from,lo).join('+')||'なし'}）か <b>${hi<best.length?tot(hi)+'kg':'-'}</b>（${hi<best.length?build(from,hi).join('+'):''}）`;
+  fig(build(from,lo));
+}
+function fig(ps){
+  let g='<rect x="0" y="54" width="320" height="12" rx="3" fill="#9aa3b2"/><rect x="0" y="44" width="40" height="32" rx="3" fill="#7d8592"/>',x=44;
+  ps.forEach(p=>{const w=p>=10?16:p>=2.5?11:8,h=HGT[p];g+=`<rect x="${x}" y="${60-h/2}" width="${w}" height="${h}" rx="2" fill="${COLOR[p]}" stroke="#000"/>`;if(w>=11) g+=`<text x="${x+w/2}" y="64" font-size="9" fill="${p===5?'#000':'#fff'}" text-anchor="middle" transform="rotate(-90 ${x+w/2} 60)">${p}</text>`;x+=w+2;});
+  if(st.col) g+=`<rect x="${x}" y="46" width="10" height="28" rx="2" fill="#555" stroke="#000"/>`;
+  $('fig').innerHTML=g;
+}
+$('target').value=st.target;$('target').oninput=calc;
+document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{$('target').value=Math.max(0,(+$('target').value||0)+(+b.dataset.d));calc();});
+draw();
+</script>
+</body>
+</html>

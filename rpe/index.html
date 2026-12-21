@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RPE 計算機｜RPEと回数から1RM・今日の重量を計算（RPE表つき）</title>
+<meta name="description" content="筋トレのRPE（きつさ）と回数・重量から推定1RMを計算。目標の回数とRPEを入れると、今日使う重量も出せる。ベンチプレス・スクワット・デッドリフトに。RPE換算表つき、無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/rpe/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.tw{overflow-x:auto}table.t td,table.t th{padding:5px 3px;font-size:12px}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>RPE 計算機<small>RPEと回数から1RMと今日の重量を計算</small></h1>
+
+  <div class="card">
+    <h3 style="margin-top:0">① やったセットから 1RM を推定</h3>
+    <div class="row">
+      <div><label class="f">重量（kg）</label><input type="number" id="w" inputmode="decimal" step="0.5"></div>
+      <div><label class="f">回数</label><select id="r"></select></div>
+      <div><label class="f">RPE</label><select id="p"></select></div>
+    </div>
+    <div class="result"><div class="lbl">推定 1RM</div><div class="big" id="orm">-</div><div class="sub" id="ormSub"></div></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">② 1RM から今日の重量を出す</h3>
+    <div class="row">
+      <div><label class="f">1RM（kg）</label><input type="number" id="m" inputmode="decimal" step="0.5"></div>
+      <div><label class="f">目標の回数</label><select id="r2"></select></div>
+      <div><label class="f">目標 RPE</label><select id="p2"></select></div>
+    </div>
+    <label class="f">重量の刻み</label>
+    <div class="pills" id="stepP"></div>
+    <div class="result"><div class="lbl">今日の重量</div><div class="big" id="tw">-</div><div class="sub" id="twSub"></div></div>
+  </div>
+
+  <h2>RPE 換算表（%1RM）</h2>
+  <div class="card tw"><table class="t" id="tbl"></table></div>
+
+  <section class="doc">
+    <h2>RPEとは？</h2>
+    <p>RPE（Rate of Perceived Exertion）は「そのセットがどれくらいきつかったか」を10段階で表したもの。筋トレでは「あと何回できたか（RIR）」で考えるのがわかりやすいです。</p>
+    <dl>
+      <dt>RPE 10</dt><dd>限界。もう1回もできない。</dd>
+      <dt>RPE 9</dt><dd>あと1回できた。</dd>
+      <dt>RPE 8</dt><dd>あと2回できた。</dd>
+      <dt>RPE 7</dt><dd>あと3回できた。スピードを保てる重さ。</dd>
+      <dt>RPE 9.5 / 8.5 など</dt><dd>「あと1回は無理だけど、少し重いのなら1回いけたかも」という中間。</dd>
+    </dl>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>毎回限界まで追い込まなくても1RMがわかる？</dt><dd>わかります。たとえば「100kgを5回、RPE8」なら推定1RMは約123kg。限界まで挙げなくても、RPEから逆算できます。</dd>
+      <dt>計算の根拠は？</dt><dd>パワーリフティングで広く使われているRPE表（Mike Tuchscherer の RTS 表）をもとにしています。個人差があるので目安として使ってください。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../barbell-plate/">バーベル プレート計算機<span>片側に何kgのプレートを付けるか</span></a>
+    <a href="../dumbbell-convert/">ダンベル⇔バーベル 重量換算<span>ダンベルだと何kg？バーベルだと何kg？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+// RTS RPE表：%1RM =  S[(回数-1)*2 + (10-RPE)*2]
+const S=[100,97.8,95.5,93.9,92.2,90.7,89.2,87.8,86.3,85.0,83.7,82.4,81.1,79.9,78.6,77.4,76.2,75.1,73.9,72.3,70.7,69.4,68.0,66.7,65.3,64.0];
+const RPES=[10,9.5,9,8.5,8,7.5,7,6.5];
+const pct=(reps,rpe)=>S[(reps-1)*2+Math.round((10-rpe)*2)];
+const $=id=>document.getElementById(id);
+const KEY='rpe.v1';
+let st=Object.assign({w:100,r:5,p:8,m:'',r2:5,p2:8,step:2.5},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function opts(el,arr,cur,fmt){el.innerHTML=arr.map(v=>`<option value="${v}" ${v==cur?'selected':''}>${fmt(v)}</option>`).join('');}
+const REPS=[1,2,3,4,5,6,7,8,9,10];
+opts($('r'),REPS,st.r,v=>v+'回');opts($('r2'),REPS,st.r2,v=>v+'回');
+opts($('p'),RPES,st.p,v=>'RPE '+v);opts($('p2'),RPES,st.p2,v=>'RPE '+v);
+$('w').value=st.w;$('m').value=st.m;
+function round(v,s){return Math.round(v/s)*s;}
+function renderStep(){$('stepP').innerHTML='';[[1,'1kg'],[2.5,'2.5kg'],[5,'5kg']].forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st.step===v?'on':'';b.onclick=()=>{st.step=v;renderStep();calc2();};$('stepP').appendChild(b);});}
+let manual=!!st.m;
+function calc1(){
+  st.w=+$('w').value;st.r=+$('r').value;st.p=+$('p').value;
+  if(!st.w){$('orm').textContent='-';$('ormSub').textContent='';return;}
+  const q=pct(st.r,st.p), orm=st.w/(q/100);
+  $('orm').innerHTML=`${orm.toFixed(1)}<small> kg</small>`;
+  $('ormSub').textContent=`${st.w}kg × ${st.r}回 @RPE${st.p} は 1RM の ${q}%`;
+  if(!manual){$('m').value=orm.toFixed(1);}
+  calc2();
+}
+function calc2(){
+  st.m=$('m').value;st.r2=+$('r2').value;st.p2=+$('p2').value;
+  const m=+st.m;
+  localStorage.setItem(KEY,JSON.stringify(st));
+  if(!m){$('tw').textContent='-';$('twSub').textContent='';drawTable(0);return;}
+  const q=pct(st.r2,st.p2), raw=m*q/100;
+  $('tw').innerHTML=`${round(raw,st.step)}<small> kg</small>`;
+  $('twSub').textContent=`${st.r2}回 @RPE${st.p2} = 1RMの${q}%（計算上 ${raw.toFixed(1)}kg）`;
+  drawTable(m);
+}
+function drawTable(m){
+  $('tbl').innerHTML='<tr><th>RPE＼回数</th>'+REPS.map(r=>`<th>${r}</th>`).join('')+'</tr>'+RPES.map(p=>'<tr><th>'+p+'</th>'+REPS.map(r=>{const q=pct(r,p);const hl=(r===st.r2&&p===st.p2)?' style="background:#2a1a1e;font-weight:700"':'';return `<td${hl}>${q}%${m?`<br><small style="color:var(--sub)">${round(m*q/100,st.step)}</small>`:''}</td>`;}).join('')+'</tr>').join('');
+}
+['w','r','p'].forEach(k=>{$(k).oninput=calc1;$(k).onchange=calc1;});
+$('m').oninput=()=>{manual=true;calc2();};['r2','p2'].forEach(k=>$(k).onchange=calc2);
+renderStep();calc1();
+</script>
+</body>
+</html>

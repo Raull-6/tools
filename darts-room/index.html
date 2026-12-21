@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ダーツ 部屋に置ける？計算機｜6畳でも投げられるか・距離と高さをチェック</title>
+<meta name="description" content="家ダーツを置きたい部屋の広さを入れるだけで、スローライン（投げる距離）が取れるかを判定。6畳・4.5畳・8畳のプリセット、ソフトダーツ244cm・ハードダーツ237cm、対角線置きにも対応。">
+<link rel="canonical" href="https://raull-6.github.io/tools/darts-room/">
+<link rel="alternate" hreflang="ja" href="https://raull-6.github.io/tools/darts-room/">
+<link rel="alternate" hreflang="en" href="https://raull-6.github.io/tools/en/dartboard-room/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>#fig{width:100%;display:block;margin-top:10px}.stat small{display:block}</style>
+</head>
+<body>
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>ダーツ 部屋に置ける？計算機<small>部屋の広さで、投げる距離が取れるかチェック</small></h1>
+
+  <div class="card">
+    <h3 style="margin-top:0">ダーツの種類</h3>
+    <div class="pills" id="typeP"></div>
+    <h3>部屋の広さ</h3>
+    <div class="pills" id="presetP"></div>
+    <div class="row" style="margin-top:8px">
+      <div><label class="f">縦（<span id="uL">m</span>）</label><input type="number" id="L" inputmode="decimal" step="0.01"></div>
+      <div><label class="f">横（<span id="uW">m</span>）</label><input type="number" id="W" inputmode="decimal" step="0.01"></div>
+    </div>
+    <div class="pills hide" id="unitP"></div>
+    <div class="row">
+      <div><label class="f">壁から盤面まで（cm）</label><input type="number" id="thick" inputmode="numeric"></div>
+      <div><label class="f">投げる人の後ろの余裕（cm）</label><input type="number" id="back" inputmode="numeric"></div>
+    </div>
+    <div class="result">
+      <div id="verdict" style="font-size:20px;font-weight:800"></div>
+      <div class="lbl" style="margin-top:6px">必要な奥行き</div>
+      <div class="big" id="need" style="font-size:36px"></div>
+      <div class="sub" id="needSub"></div>
+    </div>
+    <div class="grid3" id="opts"></div>
+    <svg id="fig"></svg>
+    <div class="note">ブル（中心）の高さは床から <b id="height"></b>。赤＝ボード、黄色の線＝スローライン、青＝投げる人の場所。</div>
+  </div>
+
+  <section class="doc">
+    <h2>ダーツの正式な距離と高さ</h2>
+    <dl>
+      <dt>ソフトダーツ</dt><dd>盤面からスローラインまで 244cm、床からブルの中心まで 173cm。</dd>
+      <dt>ハードダーツ</dt><dd>盤面からスローラインまで 237cm、床からブルの中心まで 173cm。</dd>
+    </dl>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>6畳で家ダーツはできる？</dt>
+      <dd>6畳（約3.6m×2.7m）なら、長い辺の壁にボードを掛ければだいたい投げられます。短い辺だと足りないことが多いので、この計算機で確認してください。</dd>
+      <dt>距離が足りないときは？</dt>
+      <dd>部屋の角にボードを置いて対角線方向に投げると、距離を稼げます。どうしても足りない場合は、練習用と割り切って少し短い距離で投げる人もいます。</dd>
+      <dt>「後ろの余裕」はどれくらい必要？</dt>
+      <dd>スローラインはつま先の位置なので、体と腕の分が後ろに必要です。目安は40〜60cmです。</dd>
+    </dl>
+  </section>
+
+  <h2>ほかのダーツツール</h2>
+  <div class="related">
+    <a href="../darts-simple/">ダーツ 3本合計 計算機<span>タップするだけで3本の合計を計算・記録</span></a>
+    <a href="../darts/">家ダーツ スコア計算機<span>カウントアップ・01・クリケット、1〜4人対応</span></a>
+    <a href="../darts-arrange/">ダーツ アレンジ練習クイズ<span>01の上がり方をクイズで覚える</span></a>
+    <a href="../darts-rating/">ダーツ レーティング計算機<span>スタッツからレーティングの目安を出す</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a> ・ <a href="../en/dartboard-room/">English</a></footer>
+</main>
+<script>
+window.ROOM_TEXT={
+  defType:'soft',defUnit:'m',defPreset:'6',
+  types:[['soft','ソフトダーツ（244cm）'],['hard','ハードダーツ（237cm）']],
+  units:[['m','m']],
+  presets:[['4.5','4.5畳',270,270],['6','6畳',360,270],['8','8畳',360,360],['10','10畳',450,360],['custom','自分で入力']],
+  needBreak:(t,d,b)=>`壁〜盤面 ${t} ＋ 投げる距離 ${d} ＋ 後ろの余裕 ${b}`,
+  enter:'部屋の広さを入れてください',
+  longSide:'長い辺の壁',shortSide:'短い辺の壁',diag:'対角線（角に置く）',
+  spare:'余裕',short:'不足',
+  okAny:'<span class="good">⭕ どの向きでも置ける</span>',
+  okLong:'<span class="good">⭕ 長い辺の壁なら置ける</span>',
+  okDiag:'<span class="gold">△ 対角線に置けばギリいける</span>',
+  ng:x=>`<span class="bad">❌ ${x} 足りない</span>`
+};
+</script>
+<script src="../assets/room.js"></script>
+</body>
+</html>
