@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お米 1合・茶碗1杯 何円？計算機｜5kgの値段から1か月のお米代まで</title>
+<meta name="description" content="お米の値段（5kg・10kgなど）を入れるだけで、1合あたり・茶碗1杯あたり・おにぎり1個あたりの値段と、何合・何杯分あるか、1か月のお米代を計算。2つのお米の値段比較もできる。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/kome/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-rice">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🍚 お米 1合・茶碗1杯 何円？<small>袋の値段から、1杯の値段と1か月のお米代</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">お米の値段（円）</label><input type="number" id="price" inputmode="numeric"></div>
+      <div><label class="f">量</label><select id="kg"><option value="2">2kg</option><option value="5">5kg</option><option value="10">10kg</option><option value="30">30kg（玄米なら精米後の目安で）</option></select></div>
+    </div>
+    <div class="result">
+      <div class="lbl">茶碗1杯（ごはん150g）あたり</div>
+      <div class="big" id="bowl">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="grid3">
+      <div class="stat">1合あたり<b id="go">-</b></div>
+      <div class="stat">おにぎり1個<b id="oni">-</b></div>
+      <div class="stat">1kgあたり<b id="kgp">-</b></div>
+    </div>
+  </div>
+
+  <h2>1か月のお米代</h2>
+  <div class="card">
+    <div class="row">
+      <div><label class="f">1日に炊く量</label><select id="perday"><option value="1">1合</option><option value="1.5">1.5合</option><option value="2">2合</option><option value="3">3合</option><option value="4">4合</option><option value="5">5合</option></select></div>
+      <div><label class="f">炊く日数（月）</label><input type="number" id="days" inputmode="numeric"></div>
+    </div>
+    <div class="result"><div class="lbl">1か月のお米代</div><div class="big" id="month">-</div><div class="sub" id="msub"></div></div>
+  </div>
+
+  <h2>2つのお米を比べる</h2>
+  <div class="card">
+    <div class="row">
+      <div><label class="f">比べるお米の値段（円）</label><input type="number" id="price2" inputmode="numeric"></div>
+      <div><label class="f">量</label><select id="kg2"><option value="2">2kg</option><option value="5">5kg</option><option value="10">10kg</option></select></div>
+    </div>
+    <div class="result"><div class="sub" id="cmp">-</div></div>
+  </div>
+
+  <section class="doc">
+    <h2>計算の目安</h2>
+    <ul>
+      <li>お米1合 ＝ 約150g（炊くと約330gのごはん）</li>
+      <li>茶碗1杯 ＝ ごはん150g ＝ お米約0.45合</li>
+      <li>おにぎり1個 ＝ ごはん100g</li>
+      <li>5kg ＝ 約33合 ＝ 茶碗 約73杯分</li>
+    </ul>
+    <p>お米の値段はここ数年で大きく動いています。袋の値段だけ見ると高く感じても、茶碗1杯に直すと数十円。パンや麺と比べるときにも使えます。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>無洗米は？</dt><dd>計算は同じです。普通のお米よりぬかの分だけ少し実質量が多いと言われます。</dd>
+      <dt>5kgで何日もつ？</dt><dd>1日2合炊くなら約16日、1日1合なら約33日です。上の「1か月のお米代」に入れると表示されます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../protein-cost/">プロテイン コスパ計算機<span>タンパク質1gあたり何円？</span></a>
+    <a href="../danbou-denkidai/">暖房 電気代 比較計算<span>エアコン・こたつ・電気毛布、1時間いくら？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='kome.v1', G=150, BOWL=150*150/330, ONI=100*150/330;
+let st=Object.assign({price:4000,kg:5,perday:2,days:30,price2:3500,kg2:5},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const yen=(v,d=0)=>v.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+  ['price','kg','perday','days','price2','kg2'].forEach(k=>st[k]=+$(k).value||0);
+  if(!st.price){$('bowl').textContent='-';save();return;}
+  const g=st.kg*1000, pg=st.price/g;
+  $('bowl').innerHTML=`${yen(pg*BOWL,1)}<small> 円</small>`;
+  $('sub').innerHTML=`${st.kg}kg ＝ 約${Math.floor(g/G)}合 ＝ 茶碗 約${Math.floor(g/BOWL)}杯分`;
+  $('go').textContent=yen(pg*G,1)+'円';$('oni').textContent=yen(pg*ONI,1)+'円';$('kgp').textContent=yen(pg*1000)+'円';
+  const m=pg*G*st.perday*st.days;
+  $('month').innerHTML=`${yen(m)}<small> 円</small>`;
+  $('msub').innerHTML=`${st.perday}合 × ${st.days}日 ＝ ${yen(st.perday*G*st.days/1000,1)}kg ・ ${st.kg}kg袋が約${yen(g/(st.perday*G),0)}日でなくなる`;
+  if(st.price2){const p2=st.price2/(st.kg2*1000),d=(pg-p2)*G;$('cmp').innerHTML=`1合あたり ${yen(pg*G,1)}円 vs ${yen(p2*G,1)}円<br>`+(Math.abs(d)<0.05?'ほぼ同じ':`<b class="good">${d>0?'比べるお米':'今のお米'}の方が1合 ${yen(Math.abs(d),1)}円 安い</b>（1か月 ${yen(Math.abs(d)*st.perday*st.days)}円差）`);}
+  else $('cmp').textContent='比べるお米の値段を入れてください';
+  save();
+}
+['price','kg','perday','days','price2','kg2'].forEach(k=>{$(k).value=st[k];$(k).oninput=calc;$(k).onchange=calc;});
+calc();
+</script>
+</body>
+</html>

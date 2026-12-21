@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一気見 時間計算機｜アニメ・ドラマ全話を倍速で見たら何時間？いつ見終わる？</title>
+<meta name="description" content="アニメ・ドラマ・配信シリーズを一気見すると何時間かかるかを計算。話数・1話の長さ・倍速（1.25〜2倍）・OP/ED飛ばし・1日に見られる時間から、合計時間と見終わる日がわかる。年末年始の一気見計画に。">
+<link rel="canonical" href="https://raull-6.github.io/tools/ikkimi/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-cinema">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🎬 一気見 時間計算機<small>全話見るのに何時間？いつ見終わる？</small></h1>
+
+  <div class="card">
+    <label class="f">種類</label><div class="pills" id="typeP"></div>
+    <div class="row">
+      <div><label class="f">話数</label><input type="number" id="eps" inputmode="numeric"></div>
+      <div><label class="f">1話の長さ（分）</label><input type="number" id="len" inputmode="numeric"></div>
+    </div>
+    <label class="f">再生速度</label><div class="pills" id="spP"></div>
+    <label class="f">OP・EDを飛ばす（1話あたり）</label><div class="pills" id="skP"></div>
+    <div class="result">
+      <div class="lbl">全部見るのにかかる時間</div>
+      <div class="big" id="tot">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+
+  <h2>いつ見終わる？</h2>
+  <div class="card">
+    <div class="row">
+      <div><label class="f">1日に見られる時間</label><select id="perday"><option value="1">1時間</option><option value="2">2時間</option><option value="3">3時間</option><option value="4">4時間</option><option value="6">6時間</option><option value="8">8時間</option><option value="12">12時間</option></select></div>
+      <div><label class="f">見始める日</label><input type="text" id="start" readonly></div>
+    </div>
+    <div class="result"><div class="lbl">見終わる日</div><div class="big" id="endD" style="font-size:34px">-</div><div class="sub" id="esub"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>計算のしかた</h2>
+    <p>実際にかかる時間 ＝（1話の長さ − 飛ばすOP・ED）× 話数 ÷ 再生速度。例えば24分のアニメ12話を、OP・ED（約3分）を飛ばして1.5倍速で見ると、（24−3）×12÷1.5＝168分＝2時間48分です。「1.5倍速なら半分」ではなく「1.5で割る」のがポイント。</p>
+    <h2>長さの目安</h2>
+    <table class="t">
+      <tr><th>種類</th><th>1話</th><th>話数</th></tr>
+      <tr><td>アニメ（1クール）</td><td>約24分</td><td>12〜13話</td></tr>
+      <tr><td>日本のドラマ</td><td>約45〜54分</td><td>9〜11話</td></tr>
+      <tr><td>海外ドラマ</td><td>約40〜60分</td><td>8〜24話/シーズン</td></tr>
+    </table>
+    <p>一気見するときは、1時間に1回は立って休憩と水分補給を。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../countdown-2027/">年越しカウントダウン 2027<span>2027年まであと何秒？</span></a>
+    <a href="../oshikatsu/">推し活 費用 計算機<span>1年でいくら使ってる？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='ikkimi.v1';
+let st=Object.assign({type:'anime',eps:12,len:24,sp:1.5,sk:3,perday:3},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const hm=m=>{m=Math.round(m);const h=Math.floor(m/60);return h?`${h}時間${m%60?m%60+'分':''}`:`${m}分`;};
+const W='日月火水木金土';
+function calc(){
+  st.eps=+$('eps').value||0;st.len=+$('len').value||0;st.perday=+$('perday').value;
+  const per=Math.max(0,st.len-st.sk)/st.sp, tot=per*st.eps, orig=st.len*st.eps;
+  if(!tot){$('tot').textContent='-';$('sub').textContent='';$('endD').textContent='-';$('esub').textContent='';save();return;}
+  const h=Math.floor(Math.round(tot)/60);
+  $('tot').innerHTML=h?`${h}<small> 時間 </small>${Math.round(tot)%60}<small> 分</small>`:`${Math.round(tot)}<small> 分</small>`;
+  $('sub').innerHTML=`1話あたり ${hm(per)} ・ 普通に見ると ${hm(orig)} → <b class="good">${hm(orig-tot)} 短縮</b>`;
+  const days=Math.ceil(tot/(st.perday*60)), d=new Date();d.setDate(d.getDate()+days-1);
+  $('endD').textContent=`${d.getMonth()+1}月${d.getDate()}日（${W[d.getDay()]}）`;
+  $('esub').innerHTML=`1日${st.perday}時間ずつで <b>${days}日</b> ・ 1日 約${Math.floor(st.perday*60/per)}話ペース`;
+  save();
+}
+function pills(id,list,k,cb){$(id).innerHTML='';list.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st[k]===v?'on':'';b.onclick=()=>{st[k]=v;pills(id,list,k,cb);cb&&cb(v);calc();};$(id).appendChild(b);});}
+const T={anime:[12,24,3],drama:[10,54,0],kaigai:[10,50,1]};
+pills('typeP',[['anime','アニメ'],['drama','日本のドラマ'],['kaigai','海外ドラマ']],'type',v=>{[st.eps,st.len,st.sk]=T[v];$('eps').value=st.eps;$('len').value=st.len;pills('skP',SK,'sk');});
+pills('spP',[[1,'1倍'],[1.25,'1.25倍'],[1.5,'1.5倍'],[1.75,'1.75倍'],[2,'2倍']],'sp');
+const SK=[[0,'飛ばさない'],[1,'1分'],[3,'3分（アニメ）']];pills('skP',SK,'sk');
+const n=new Date();$('start').value=`今日（${n.getMonth()+1}/${n.getDate()}）`;
+['eps','len','perday'].forEach(k=>{$(k).value=st[k];$(k).oninput=calc;$(k).onchange=calc;});
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>福袋 元取れる？計算機 2027｜中身の定価と「使う分」で本当のお得度がわかる</title>
+<meta name="description" content="福袋の値段と中身（定価・食事券・クーポン）を入れるだけで、表示上のお得率と、実際に使う分だけで見た「実質お得率」を計算。元が取れたか、いくら得したかが一発でわかる。2027年の初売りに。">
+<link rel="canonical" href="https://raull-6.github.io/tools/fukubukuro/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.it{display:grid;grid-template-columns:1fr 92px 54px 26px;gap:5px;align-items:center;margin-top:6px}.it input[type=text],.it input[type=number]{padding:8px 6px;font-size:15px}.it label{display:flex;justify-content:center}.it input[type=checkbox]{width:22px;height:22px}.it>button{padding:6px 0;background:none;color:var(--sub);font-size:14px}.it.h{font-size:11px;color:var(--sub)}</style>
+</head>
+<body class="t-ny">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>福袋 元取れる？計算機<small>中身の定価と「使う分」で本当のお得度</small></h1>
+
+  <div class="card">
+    <label class="f">福袋の値段（円）</label><input type="number" id="price" inputmode="numeric">
+    <h3>中身（定価・券の額面）</h3>
+    <div class="it h"><span>中身</span><span>定価（円）</span><span style="text-align:center">使う？</span><span></span></div>
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ 中身を追加</button></div>
+  </div>
+
+  <div class="card">
+    <div class="grid2">
+      <div class="stat">中身の定価合計<b id="sum">-</b></div>
+      <div class="stat">表示上のお得率<b id="rate">-</b></div>
+    </div>
+    <div class="result">
+      <div class="lbl">実際に使う分だけで見ると</div>
+      <div class="big" id="real">-</div>
+      <div class="sub" id="judge"></div>
+    </div>
+  </div>
+
+  <section class="doc">
+    <h2>福袋で「元が取れた」かの考え方</h2>
+    <p>福袋の「○倍相当」は、中身を全部定価で買った場合の金額です。でも、着ない服や使わないグッズは、あなたにとっての価値は0円。だから本当のお得度は<b>「実際に使う分の定価 ÷ 福袋の値段」</b>で見るのがおすすめです。1倍を超えていれば元が取れています。</p>
+    <p>食事券・クーポン券は額面をそのまま入れてOK。ただし有効期限までに使い切れるかは要チェックです。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>定価がわからない中身は？</dt><dd>公式サイトやネットの販売価格を目安に入れてください。わからなければ、同じくらいの商品の値段でOKです。</dd>
+      <dt>中身が発表されていない福袋は？</dt><dd>買ったあとに中身を入れて、得したかどうかを答え合わせする使い方がおすすめです。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../otoshidama/">お年玉 計算機 2027<span>合計と新札の枚数</span></a>
+    <a href="../nomihodai/">飲み放題 元取れる？計算機<span>何杯飲めばお得か</span></a>
+    <a href="../oshikatsu/">推し活 費用 計算機<span>1年でいくら使ってる？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='fukubukuro.v1';
+let st=Object.assign({price:5000,items:[['お食事券',3000,true],['マグカップ',1800,true],['トートバッグ',2500,false],['ドリンク券',1000,true]]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+function calc(){
+  st.price=+$('price').value||0;
+  const sum=st.items.reduce((a,i)=>a+i[1],0), use=st.items.reduce((a,i)=>a+(i[2]?i[1]:0),0);
+  $('sum').textContent=yen(sum)+'円';
+  $('rate').textContent=st.price?(sum/st.price).toFixed(2)+'倍':'-';
+  if(st.price){const r=use/st.price,d=use-st.price;
+    $('real').innerHTML=`${r.toFixed(2)}<small> 倍</small>`;
+    $('judge').innerHTML=`使う分の定価 ${yen(use)}円 ／ 福袋 ${yen(st.price)}円<br>`+(d>=0?`<b class="good">元が取れてる！ ${yen(d)}円 お得</b>`:`<b class="bad">あと ${yen(-d)}円分 使えば元が取れる</b>`);
+  }else{$('real').textContent='-';$('judge').textContent='福袋の値段を入れてください';}
+  save();
+}
+function render(){
+  $('list').innerHTML=st.items.map((it,i)=>`<div class="it"><input type="text" value="${it[0]}" data-i="${i}" data-k="0"><input type="number" value="${it[1]}" data-i="${i}" data-k="1" inputmode="numeric"><label><input type="checkbox" data-i="${i}"${it[2]?' checked':''}></label><button data-x="${i}">✕</button></div>`).join('');
+  $('list').querySelectorAll('input[data-k]').forEach(el=>el.oninput=()=>{const k=+el.dataset.k;st.items[el.dataset.i][k]=k?(+el.value||0):el.value;calc();});
+  $('list').querySelectorAll('input[type=checkbox]').forEach(el=>el.onchange=()=>{st.items[el.dataset.i][2]=el.checked;calc();});
+  $('list').querySelectorAll('button[data-x]').forEach(el=>el.onclick=()=>{st.items.splice(+el.dataset.x,1);render();});
+  calc();
+}
+$('price').value=st.price;$('price').oninput=calc;
+$('add').onclick=()=>{st.items.push(['中身',1000,true]);render();};
+render();
+</script>
+</body>
+</html>

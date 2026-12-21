@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>推し活 費用 計算機｜1年でいくら使ってる？年間・月平均をシミュレーション</title>
+<meta name="description" content="推し活の費用を、チケット・遠征・グッズ・ファンクラブ・配信・課金などの項目ごとに入れるだけで、年間の合計と月平均、何にいくら使っているかの割合を計算。推し活の予算づくりに。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/oshikatsu/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.oc{display:grid;grid-template-columns:1fr 96px 74px;gap:6px;align-items:center;margin-top:6px;font-size:14px}.oc input{padding:8px 6px;font-size:15px}.oc.h{font-size:11px;color:var(--sub)}.bar i{background:linear-gradient(90deg,#9b5cff,#ff5d8f)}</style>
+</head>
+<body class="t-oshi">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>推し活 費用 計算機<small>1年でいくら使ってる？</small></h1>
+
+  <div class="card">
+    <div class="oc h"><span>項目</span><span>金額（円）</span><span>年に何回</span></div>
+    <div id="list"></div>
+    <div class="note">「年に何回」は、毎月なら12、年1回なら1。</div>
+    <div class="result">
+      <div class="lbl">推し活の年間費用</div>
+      <div class="big" id="year">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+
+  <h2>何にいくら？</h2>
+  <div class="card" id="bars"></div>
+
+  <h2>予算を決める</h2>
+  <div class="card">
+    <label class="f">1か月の推し活予算（円）</label><input type="number" id="budget" inputmode="numeric">
+    <div class="result"><div class="sub" id="bres">-</div></div>
+  </div>
+
+  <section class="doc">
+    <h2>推し活にみんないくら使ってる？</h2>
+    <p>調査によってばらつきがありますが、「月1万円未満」という人が多数派です。一方で、平均を出すと月1.5万円前後（年18〜20万円くらい）になる調査もあり、遠征やグッズに大きく使う人が平均を引き上げています。</p>
+    <p>見落としやすいのは、交通費・ホテル代・ファンクラブの年会費・配信のサブスク・ランダムグッズの「回した分」。一度ぜんぶ書き出すと、思っていたより多いことがよくあります。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>入力した内容は保存される？</dt><dd>この端末のブラウザの中だけに保存されます。外には送られません。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../oshi-birthday/">推しの誕生日カウントダウン<span>推しの誕生日まであと何日？</span></a>
+    <a href="../fukubukuro/">福袋 元取れる？計算機<span>本当のお得度がわかる</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='oshikatsu.v1';
+let st=Object.assign({budget:15000,items:[['ライブ・舞台チケット',9000,4],['遠征（交通費・ホテル）',15000,2],['グッズ',3000,6],['ランダムグッズ・ガチャ',2000,6],['ファンクラブ年会費',5000,1],['配信・サブスク',800,12],['ゲーム・アプリ課金',2000,12],['CD・円盤・雑誌',3000,4],['カフェ・コラボ・イベント',2500,3],['推しの誕生日（祭壇・ケーキ）',3000,1]]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+function calc(){
+  const rows=st.items.map(i=>[i[0],i[1]*i[2]]), y=rows.reduce((a,r)=>a+r[1],0);
+  $('year').innerHTML=`${yen(y)}<small> 円</small>`;
+  $('sub').innerHTML=`月平均 <b>${yen(y/12)}円</b> ・ 1日あたり ${yen(y/365)}円`;
+  const mx=Math.max(1,...rows.map(r=>r[1]));
+  $('bars').innerHTML=rows.filter(r=>r[1]).sort((a,b)=>b[1]-a[1]).map(r=>`<div class="bar"><span>${r[0].replace(/（.*?）/,'')}</span><i style="width:${Math.round(r[1]/mx*120)}px"></i><b>${yen(r[1])}円 <small style="color:var(--sub)">${y?Math.round(r[1]/y*100):0}%</small></b></div>`).join('')||'<div class="note">金額を入れるとグラフが出ます</div>';
+  st.budget=+$('budget').value||0;
+  if(st.budget){const d=st.budget*12-y;$('bres').innerHTML=`予算 年${yen(st.budget*12)}円 に対して<br>`+(d>=0?`<b class="good">${yen(d)}円 余裕あり</b>`:`<b class="bad">${yen(-d)}円 オーバー（月${yen(-d/12)}円）</b>`);}else $('bres').textContent='予算を入れると、オーバーしてないかがわかります';
+  save();
+}
+function render(){
+  $('list').innerHTML=st.items.map((it,i)=>`<div class="oc"><span>${it[0]}</span><input type="number" value="${it[1]}" data-i="${i}" data-k="1" inputmode="numeric"><input type="number" value="${it[2]}" data-i="${i}" data-k="2" inputmode="numeric"></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{st.items[el.dataset.i][+el.dataset.k]=+el.value||0;calc();});
+  calc();
+}
+$('budget').value=st.budget;$('budget').oninput=calc;
+render();
+</script>
+</body>
+</html>

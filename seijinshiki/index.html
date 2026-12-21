@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>成人式 いつ？計算機｜生年月日から自分（子ども）の成人式の年と日付がわかる</title>
+<meta name="description" content="生年月日を入れるだけで、成人式（二十歳のつどい）が何年の何月何日か、あと何日か、何年生まれが対象かを計算。早生まれにも対応。2027年の成人式は2006年4月2日〜2007年4月1日生まれが対象。">
+<link rel="canonical" href="https://raull-6.github.io/tools/seijinshiki/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-ny">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>成人式 いつ？計算機<small>生年月日から、成人式の年と日付</small></h1>
+
+  <div class="card">
+    <label class="f">生年月日</label>
+    <div class="row">
+      <div><select id="y"></select></div>
+      <div><select id="m"></select></div>
+      <div><select id="d"></select></div>
+    </div>
+    <div class="result">
+      <div class="lbl">成人式（二十歳のつどい）は</div>
+      <div class="big" id="when" style="font-size:32px">-</div>
+      <div class="sub" id="sub"></div>
+    </div>
+  </div>
+
+  <h2>成人式の対象 早見表</h2>
+  <div class="card"><table class="t" id="tbl"></table></div>
+
+  <section class="doc">
+    <h2>成人式の対象になる人</h2>
+    <p>多くの市区町村では、<b>その年度に20歳になる人</b>（4月2日〜翌年4月1日生まれ）が、1月の成人の日（1月の第2月曜日）前後の式典の対象です。つまり学年でいう「同級生」が同じ成人式に出ます。成人の日より後〜4月1日生まれの人は、式の時点ではまだ19歳です。</p>
+    <p>2022年に成人年齢が18歳になりましたが、ほとんどの自治体は「二十歳のつどい」などの名前で、これまでどおり20歳を対象にしています。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>成人式の日付は全国同じ？</dt><dd>成人の日（祝日）かその前日の日曜日にやる自治体が多いですが、雪の多い地域などでは夏やお盆に行うところもあります。正確な日程は住んでいる市区町村のお知らせで確認してください。</dd>
+      <dt>振袖の準備はいつから？</dt><dd>人気の柄は1〜2年前から予約が埋まり始めます。下の「あと何日」を目安にどうぞ。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../countdown-2027/">年越しカウントダウン 2027<span>2027年まであと何秒？</span></a>
+    <a href="../otoshidama/">お年玉 計算機 2027<span>合計と新札の枚数</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='seijinshiki.v1';
+const W='日月火水木金土';
+const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let st=Object.assign({y:2007,m:1,d:1},JSON.parse(localStorage.getItem(KEY)||'{}'));
+for(let y=now.getFullYear();y>=1990;y--)$('y').innerHTML+=`<option value="${y}">${y}年</option>`;
+for(let m=1;m<=12;m++)$('m').innerHTML+=`<option value="${m}">${m}月</option>`;
+function fillD(){const n=new Date(+$('y').value,+$('m').value,0).getDate(),v=+$('d').value||st.d;$('d').innerHTML='';for(let d=1;d<=n;d++)$('d').innerHTML+=`<option value="${d}">${d}日</option>`;$('d').value=Math.min(v,n);}
+function secondMonday(y){const d=new Date(y,0,1);const off=(8-d.getDay())%7;return new Date(y,0,1+off+7);}
+function cerYear(y,m,d){const sy=(m<4||(m===4&&d===1))?y-1:y;return sy+21;}
+function calc(){
+  st.y=+$('y').value;st.m=+$('m').value;st.d=+$('d').value;localStorage.setItem(KEY,JSON.stringify(st));
+  const cy=cerYear(st.y,st.m,st.d), day=secondMonday(cy), left=Math.round((day-today)/864e5);
+  const bd20=new Date(st.y+20,st.m-1,st.d), age=day>=bd20?20:19;
+  $('when').textContent=`${cy}年1月${day.getDate()}日（${W[day.getDay()]}）`;
+  $('sub').innerHTML=(left>0?`あと <b>${left.toLocaleString()}日</b>（約${(left/365).toFixed(1)}年）`:left===0?'<b class="good">今日が成人の日！おめでとう</b>':`${-left}日前に終わりました`)+`<br>成人式のときの年齢：<b>${age}歳</b>${age===19?'（早生まれ）':''}<br>同じ成人式：${cy-21}年4月2日〜${cy-20}年4月1日生まれ`;
+}
+function table(){const y0=now.getFullYear()-1;let h='<tr><th>成人式</th><th>成人の日</th><th>対象の生まれ</th></tr>';for(let cy=y0;cy<y0+8;cy++){const d=secondMonday(cy);h+=`<tr${cy===2027?' class="hl"':''}><td>${cy}年</td><td>1月${d.getDate()}日</td><td>${cy-21}/4/2〜${cy-20}/4/1</td></tr>`;}$('tbl').innerHTML=h;}
+$('y').value=st.y;$('m').value=st.m;fillD();$('d').value=st.d;
+$('y').onchange=()=>{fillD();calc();};$('m').onchange=()=>{fillD();calc();};$('d').onchange=calc;
+table();calc();
+</script>
+</body>
+</html>

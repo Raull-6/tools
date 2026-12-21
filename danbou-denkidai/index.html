@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>暖房 電気代 比較計算｜エアコン・こたつ・電気毛布・ヒーター 1時間・1か月いくら？</title>
+<meta name="description" content="エアコン・こたつ・電気毛布・ホットカーペット・セラミックヒーター・オイルヒーターなど暖房器具の電気代を、1時間・1日・1か月で比較計算。使う時間と電気料金の単価を変えられる。冬の電気代の節約に。">
+<link rel="canonical" href="https://raull-6.github.io/tools/danbou-denkidai/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.ht{display:grid;grid-template-columns:24px 1fr 70px 70px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.ht input[type=number]{padding:6px;font-size:15px}.ht input[type=checkbox]{width:20px;height:20px}.ht.h{font-size:11px;color:var(--sub)}.ht b{text-align:right;font-variant-numeric:tabular-nums}</style>
+</head>
+<body class="t-winter">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>❄️ 暖房 電気代 比較計算<small>1時間・1か月でいくら？</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">1日に使う時間</label><input type="number" id="hours" inputmode="decimal"></div>
+      <div><label class="f">月に使う日数</label><input type="number" id="days" inputmode="numeric"></div>
+      <div><label class="f">単価 円/kWh</label><input type="number" id="rate" inputmode="decimal"></div>
+    </div>
+    <h3>暖房器具（消費電力は目安。家のものに合わせて変えられます）</h3>
+    <div class="ht h"><span></span><span>器具</span><span>W（目安）</span><b>1時間</b></div>
+    <div id="list"></div>
+    <div class="note">チェックを入れた器具の合計を下に出します。</div>
+  </div>
+
+  <div class="card">
+    <table class="t" id="tbl"></table>
+    <div class="result"><div class="lbl">チェックした器具の1か月の電気代</div><div class="big" id="sum">-</div><div class="sub" id="ssub"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>電気代の計算式</h2>
+    <p>電気代 ＝ 消費電力（kW）× 使った時間（h）× 電気料金の単価（円/kWh）。例えば500Wのエアコンを1時間使うと、0.5×1×31＝15.5円。単価の31円は、家電の目安としてよく使われる数字です。実際の単価は電力会社の明細で確認できます。</p>
+    <h2>消費電力の目安について</h2>
+    <p>エアコンやこたつは、部屋が暖まると自動で電力を下げるので、最大の消費電力よりかなり少なくなります。ここではよくある使い方での平均の目安を入れています。ヒーター類は「強」「弱」で大きく変わります。</p>
+    <h2>電気代を下げるコツ</h2>
+    <ul>
+      <li>体だけ温めるなら、電気毛布・こたつがダントツで安い</li>
+      <li>エアコンは設定温度を1℃下げると約10%節電と言われる</li>
+      <li>セラミックヒーター・電気ストーブは短時間・足元だけに</li>
+    </ul>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../kome/">お米 1合・茶碗1杯 何円？<span>1か月のお米代も</span></a>
+    <a href="../sauna-timer/">サウナ タイマー<span>サウナ→水風呂→外気浴を自動で切り替え</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='danbou-denkidai.v1';
+let st=Object.assign({hours:6,days:30,rate:31,items:[['エアコン（6畳・暖まったあと）',500,true],['こたつ（中）',100,false],['電気毛布（中）',30,false],['ホットカーペット（2畳・中）',200,false],['セラミックヒーター（強）',1200,false],['オイルヒーター（中）',700,false],['電気ストーブ（2灯）',800,false],['ファンヒーター（電気代のみ）',15,false]]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+const yen=(v,d=0)=>v.toLocaleString('ja-JP',{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+  ['hours','days','rate'].forEach(k=>st[k]=+$(k).value||0);
+  const per=w=>w/1000*st.rate;
+  document.querySelectorAll('.ph').forEach(el=>el.textContent=yen(per(st.items[el.dataset.i][1]),1)+'円');
+  const rows=st.items.map(i=>[i[0],per(i[1])]).sort((a,b)=>a[1]-b[1]);
+  $('tbl').innerHTML='<tr><th>器具</th><th>1日</th><th>1か月</th></tr>'+rows.map(r=>`<tr><td style="text-align:left">${r[0].replace(/（.*?）/,'')}</td><td>${yen(r[1]*st.hours)}円</td><td>${yen(r[1]*st.hours*st.days)}円</td></tr>`).join('');
+  const sel=st.items.filter(i=>i[2]), m=sel.reduce((a,i)=>a+per(i[1])*st.hours*st.days,0);
+  $('sum').innerHTML=`${yen(m)}<small> 円</small>`;
+  $('ssub').innerHTML=sel.length?`${sel.map(i=>i[0].replace(/（.*?）/,'')).join('＋')}<br>1日${st.hours}時間 × ${st.days}日 ・ 単価${st.rate}円/kWh`:'器具にチェックを入れてください';
+  save();
+}
+function render(){
+  $('list').innerHTML=st.items.map((it,i)=>`<div class="ht"><input type="checkbox" data-i="${i}"${it[2]?' checked':''}><span>${it[0]}</span><input type="number" value="${it[1]}" data-i="${i}" inputmode="numeric"><b class="ph" data-i="${i}"></b></div>`).join('');
+  $('list').querySelectorAll('input[type=number]').forEach(el=>el.oninput=()=>{st.items[el.dataset.i][1]=+el.value||0;calc();});
+  $('list').querySelectorAll('input[type=checkbox]').forEach(el=>el.onchange=()=>{st.items[el.dataset.i][2]=el.checked;calc();});
+  calc();
+}
+['hours','days','rate'].forEach(k=>{$(k).value=st[k];$(k).oninput=calc;});
+render();
+</script>
+</body>
+</html>

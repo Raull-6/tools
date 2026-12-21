@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サウナ タイマー｜サウナ→水風呂→外気浴を自動で切り替え（3セット）</title>
+<meta name="description" content="サウナ・水風呂・外気浴の時間を決めておくと、自動で次に切り替わるサウナ用タイマー。音とバイブで次の合図、セット数も数える。自宅サウナ・サウナテント・ととのい練習に。登録不要・無料でブラウザですぐ使える。">
+<link rel="canonical" href="https://raull-6.github.io/tools/sauna-timer/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.ring{position:relative;width:240px;height:240px;margin:6px auto}.ring svg{transform:rotate(-90deg)}.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.ring .ph{font-size:18px;font-weight:700}.ring .t{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}.ring .s{font-size:13px;color:var(--sub)}.cfg{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px}.cfg label{font-size:11px;color:var(--sub)}.cfg input{padding:8px;font-size:16px}.steps{display:flex;gap:4px;justify-content:center;margin-top:6px;flex-wrap:wrap}.steps i{width:14px;height:6px;border-radius:3px;background:var(--btn)}.steps i.on{background:var(--accent)}.steps i.d{background:var(--green)}</style>
+</head>
+<body class="t-sauna">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🧖 サウナ タイマー<small>サウナ → 水風呂 → 外気浴 を自動で切り替え</small></h1>
+
+  <div class="card">
+    <div class="ring"><svg width="240" height="240"><circle cx="120" cy="120" r="108" stroke="var(--line)" stroke-width="12" fill="none"/><circle id="arc" cx="120" cy="120" r="108" stroke="var(--accent)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="678.6" stroke-dashoffset="0"/></svg>
+      <div class="c"><div class="ph" id="ph">準備OK</div><div class="t" id="t">0:00</div><div class="s" id="s"></div></div></div>
+    <div class="steps" id="steps"></div>
+    <div class="btns"><button class="primary" id="go">スタート</button><button id="skip">次へ</button><button id="reset">リセット</button></div>
+  </div>
+
+  <div class="card">
+    <div class="cfg">
+      <div><label>サウナ（分）</label><input type="number" id="c0" inputmode="decimal" step="1"></div>
+      <div><label>水風呂（秒）</label><input type="number" id="c1" inputmode="numeric" step="10"></div>
+      <div><label>外気浴（分）</label><input type="number" id="c2" inputmode="decimal" step="1"></div>
+      <div><label>セット数</label><input type="number" id="c3" inputmode="numeric"></div>
+    </div>
+    <div class="note">切り替わるときに音とバイブ（対応スマホのみ）で知らせます。画面はつけたままにしてください。</div>
+    <div class="result"><div class="lbl">全部でかかる時間</div><div class="big" id="total">-</div></div>
+  </div>
+
+  <section class="doc">
+    <h2>サウナの時間の目安</h2>
+    <table class="t">
+      <tr><th></th><th>目安</th></tr>
+      <tr><td>サウナ</td><td>6〜12分（心拍が普段の約2倍になるくらい）</td></tr>
+      <tr><td>水風呂</td><td>30秒〜1分（呼吸が落ち着くまで）</td></tr>
+      <tr><td>外気浴（休憩）</td><td>5〜10分</td></tr>
+      <tr><td>セット数</td><td>2〜3セット</td></tr>
+    </table>
+    <p>時間はあくまで目安。体調に合わせて短くしてOKです。飲酒後・体調が悪いときのサウナはやめて、水分補給を忘れずに。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>スマホをサウナ室に持ち込んでいい？</dt><dd>高温でスマホが壊れることがあるので、サウナ室への持ち込みはおすすめしません。サウナ室の外に置いて、合図を聞く使い方や、自宅サウナ・テントサウナ向けです。</dd>
+      <dt>画面が消えるとどうなる？</dt><dd>対応しているブラウザでは、タイマー中は画面がつけたままになります。消えてもタイマーの時間はずれませんが、音は鳴らないことがあります。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../kintore-yaruki/">筋トレのモチベが上がる言葉<span>ジムに行きたくない日に</span></a>
+    <a href="../danbou-denkidai/">暖房 電気代 比較計算<span>1時間・1か月いくら？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sauna-timer.v1';
+let cfg=Object.assign({c0:8,c1:60,c2:7,c3:3},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const PH=[['サウナ','#ff9f43'],['水風呂','#6cc6ff'],['外気浴','#4fd1c5']];
+let seq=[],idx=-1,end=0,dur=0,paused=0,tick=null,wake=null,actx=null;
+function build(){seq=[];for(let s=1;s<=cfg.c3;s++){seq.push([0,cfg.c0*60,s],[1,cfg.c1,s],[2,cfg.c2*60,s]);}}
+function fmt(s){s=Math.max(0,Math.ceil(s));return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+function beep(n){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+i*.35;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3);}}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300]);}catch(e){}}
+function steps(){$('steps').innerHTML=seq.map((x,i)=>`<i class="${i<idx?'d':i===idx?'on':''}"></i>`).join('');}
+function startPhase(i){idx=i;if(idx>=seq.length){finish();return;}const [p,d]=seq[idx];dur=d;end=Date.now()+d*1000;$('arc').style.stroke=PH[p][1];beep(idx===0?1:2);steps();upd();}
+function upd(){
+  if(idx<0||idx>=seq.length)return;
+  const left=paused?paused:(end-Date.now())/1000;
+  const [p,,s]=seq[idx];
+  $('ph').textContent=PH[p][0];$('ph').style.color=PH[p][1];$('t').textContent=fmt(left);
+  const nx=seq[idx+1];$('s').textContent=`${s} / ${cfg.c3}セット`+(nx?` ・ 次：${PH[nx[0]][0]}`:' ・ ラスト');
+  $('arc').style.strokeDashoffset=678.6*(1-Math.max(0,left)/dur);
+  if(!paused&&left<=0)startPhase(idx+1);
+}
+async function lock(){try{wake=await navigator.wakeLock.request('screen');}catch(e){}}
+function finish(){clearInterval(tick);tick=null;idx=seq.length;steps();$('ph').textContent='ととのった！';$('ph').style.color='';$('t').textContent='おつかれ';$('s').textContent='水分補給を忘れずに';$('go').textContent='スタート';beep(3);try{wake&&wake.release();}catch(e){}}
+$('go').onclick=()=>{
+  if(!tick&&(idx<0||idx>=seq.length)){build();startPhase(0);tick=setInterval(upd,250);lock();$('go').textContent='一時停止';return;}
+  if(paused){end=Date.now()+paused*1000;paused=0;tick=setInterval(upd,250);$('go').textContent='一時停止';lock();}
+  else{paused=Math.max(0.01,(end-Date.now())/1000);clearInterval(tick);tick=null;$('go').textContent='再開';}
+};
+$('skip').onclick=()=>{if(idx>=0&&idx<seq.length){paused=0;if(!tick){tick=setInterval(upd,250);$('go').textContent='一時停止';}startPhase(idx+1);}};
+$('reset').onclick=()=>{clearInterval(tick);tick=null;paused=0;idx=-1;build();steps();$('ph').textContent='準備OK';$('ph').style.color='';$('t').textContent=fmt(cfg.c0*60);$('s').textContent='';$('arc').style.strokeDashoffset=0;$('go').textContent='スタート';};
+function total(){const t=(cfg.c0*60+cfg.c1+cfg.c2*60)*cfg.c3;$('total').innerHTML=`${Math.round(t/60)}<small> 分</small>`;}
+['c0','c1','c2','c3'].forEach(k=>{$(k).value=cfg[k];$(k).oninput=()=>{cfg[k]=Math.max(k==='c3'?1:0,+$(k).value||0);localStorage.setItem(KEY,JSON.stringify(cfg));total();if(!tick&&!paused)$('reset').onclick();};});
+total();$('reset').onclick();
+</script>
+</body>
+</html>

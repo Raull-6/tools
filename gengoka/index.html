@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>言語化トレーニング お題ジェネレーター｜1分で書く・話す練習</title>
+<meta name="description" content="言語化力を鍛えるお題をランダムに出すジェネレーター。1分タイマーで書く・話す練習ができる。説明・感情・比較・要約・たとえ話のジャンル別。就活の面接、プレゼン、日記の練習に。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/gengoka/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.odai{font-size:21px;font-weight:800;text-align:center;padding:18px 6px;min-height:110px;display:flex;align-items:center;justify-content:center}.hint{font-size:13px;color:var(--sub);text-align:center;margin-top:-6px}.tm{font-size:40px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}textarea{width:100%;min-height:150px;padding:10px;border:1px solid var(--line);border-radius:6px;font-size:16px;font-family:inherit;background:var(--in);color:var(--text);line-height:1.7}</style>
+</head>
+<body class="t-note">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>言語化トレーニング<small>お題ジェネレーター</small></h1>
+
+  <div class="card">
+    <div class="pills" id="catP"></div>
+    <div class="odai" id="odai"></div>
+    <div class="hint" id="hint"></div>
+    <div class="btns"><button id="nextB">別のお題</button></div>
+  </div>
+
+  <div class="card">
+    <div class="pills" id="secP"></div>
+    <div class="tm" id="tm">1:00</div>
+    <div class="btns"><button class="primary" id="go">スタート</button></div>
+    <textarea id="memo" placeholder="ここに書いてみる（声に出して話すだけでもOK）"></textarea>
+    <div class="note" id="cc">0文字</div>
+    <div class="grid2"><div class="stat">今日やったお題<b id="today">0</b></div><div class="stat">これまでの合計<b id="total">0</b></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>言語化力を鍛えるコツ</h2>
+    <p>言語化は「頭の中のモヤモヤを、人に伝わる言葉にする力」。才能ではなく、回数で伸びるスキルです。コツは、<b>結論 → 理由 → 具体例</b>の順に話すこと。1分という短い時間で区切ると、だらだら話すクセが抜けて、要点から話せるようになります。</p>
+    <ol class="doc">
+      <li>お題を見る</li>
+      <li>スタートを押して、1分で書く（または声に出して話す）</li>
+      <li>読み返して「一番言いたいことは最初にあるか」をチェック</li>
+    </ol>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>就活の面接対策になる？</dt><dd>なります。「仕事・就活」のお題は、面接でよく聞かれる質問の形にしてあります。</dd>
+      <dt>書いた内容は保存される？</dt><dd>送信も保存もされません。ページを閉じると消えます（回数だけこの端末に残ります）。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../yaruki/">勉強のやる気が出る言葉<span>押すたびに1つ届く</span></a>
+    <a href="../houfu/">新年の抱負 ジェネレーター 2027<span>今年の目標をランダムで決める</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='gengoka.v1';
+const C={
+ explain:['説明する','知らない人に、わかるように',['自分の好きな食べ物を、食べたことない人に説明して','スマホを、100年前の人に説明して','自分の住んでる街のいいところを3つ','好きな曲の「いいところ」を説明して','自分の趣味を、興味ない人に説明して','自転車の乗り方を、言葉だけで説明して','最近ハマっていることを紹介して','自分の得意料理の作り方を説明して','今日の天気を、気分も入れて説明して','自分の部屋を、見たことない人に説明して']],
+ feel:['気持ち','「やばい」「すごい」を使わずに',['最近いちばんうれしかったことは？','最近ちょっとイラッとしたことと、その理由','今の気分を、天気にたとえると？','好きな映画を観たあとの気持ちを言葉にして','朝起きたときの気分を、正直に','人に言われてうれしかった言葉と、その理由','緊張したときの体の感じを言葉にして','「懐かしい」と感じるものと、その理由','疲れたときに何を思う？','楽しみにしていることと、なぜ楽しみか']],
+ compare:['比べる','ちがいを1つに絞って',['犬と猫、飼うならどっち？理由も','朝型と夜型、どっちがいい？','電子書籍と紙の本のちがい','コンビニとスーパー、使い分けは？','夏と冬、好きなのはどっち？','一人旅とみんなで旅行のちがい','LINEと電話、伝えやすいのはどっち？','和食と洋食、毎日食べるならどっち？','都会と田舎、住むならどっち？','動画と文章、学ぶならどっち？']],
+ summary:['要約','ひとことで言うと？',['昨日1日を、1文で','自分の性格を、3つの言葉で','今年がんばったことを、1文で','好きな作品のあらすじを、30秒で','最近見たニュースを、1文で','自分の長所を、具体例つきで','自分の夢を、小学生にもわかるように','今いちばん大事なものを、理由つきで','人生でいちばん大きかった出来事を1文で','自分を動物にたとえると？理由も']],
+ job:['仕事・就活','面接のつもりで',['学生時代にいちばん力を入れたことは？','あなたの強みと、それが出たエピソードは？','失敗した経験と、そこから学んだことは？','チームで動いたとき、どんな役割だった？','最近気になったニュースと、あなたの意見は？','5年後、どうなっていたい？','苦手な人とどう付き合う？','あなたを一言で表すと？','ストレスをどう解消している？','最後に何か質問はありますか？（逆質問を考えて）']],
+};
+let st=Object.assign({cat:'all',sec:60,total:0,day:'',today:0},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const td=new Date().toDateString();if(st.day!==td){st.day=td;st.today=0;}
+function save(){localStorage.setItem(KEY,JSON.stringify(st));}
+let cur=null,timer=null,left=st.sec;
+function next(){
+  const ks=st.cat==='all'?Object.keys(C):[st.cat];const k=ks[Math.floor(Math.random()*ks.length)];
+  let o;do{o=C[k][2][Math.floor(Math.random()*10)];}while(o===cur&&true);cur=o;
+  $('odai').textContent=o;$('hint').textContent='コツ：'+C[k][1];stop();left=st.sec;show();$('memo').value='';cc();
+}
+function show(){$('tm').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;}
+function stop(){clearInterval(timer);timer=null;$('go').textContent='スタート';}
+function done(){stop();st.total++;st.today++;save();$('today').textContent=st.today;$('total').textContent=st.total;$('tm').textContent='終了！';try{navigator.vibrate&&navigator.vibrate(200);}catch(e){}}
+$('go').onclick=()=>{if(timer){stop();return;}if(left<=0)left=st.sec;$('go').textContent='ストップ';$('memo').focus();timer=setInterval(()=>{left--;show();if(left<=0)done();},1000);};
+function cc(){$('cc').textContent=$('memo').value.length+'文字';}
+$('memo').oninput=cc;
+function pills(id,list,k,cb){$(id).innerHTML='';list.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.className=st[k]===v?'on':'';b.onclick=()=>{st[k]=v;save();pills(id,list,k,cb);cb();};$(id).appendChild(b);});}
+pills('catP',[['all','ぜんぶ']].concat(Object.keys(C).map(k=>[k,C[k][0]])),'cat',next);
+pills('secP',[[30,'30秒'],[60,'1分'],[180,'3分']],'sec',()=>{stop();left=st.sec;show();});
+$('nextB').onclick=next;$('today').textContent=st.today;$('total').textContent=st.total;
+next();
+</script>
+</body>
+</html>

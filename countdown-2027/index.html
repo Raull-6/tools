@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年越しカウントダウン 2027｜2027年まであと何日・何時間・何秒</title>
+<meta name="description" content="2027年のお正月まであと何日・何時間・何分・何秒かをリアルタイムでカウントダウン。全画面表示で年越しの瞬間をみんなで見られる。2026年の残り日数と経過割合、2027年の干支（丁未・ひつじ年）も。">
+<link rel="canonical" href="https://raull-6.github.io/tools/countdown-2027/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>body.t-night{background:radial-gradient(ellipse at top,#1a2350 0%,#070b1f 60%)}.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin:10px 0}.cd div{background:var(--in);border:1px solid var(--line);border-radius:12px;padding:10px 2px}.cd b{display:block;font-size:34px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1}.cd span{font-size:11px;color:var(--sub)}.yr{text-align:center;font-size:15px;color:var(--sub)}.yr b{font-size:46px;color:var(--text);display:block;letter-spacing:.08em}.prog{height:10px;background:var(--btn);border-radius:5px;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:linear-gradient(90deg,#e8b84a,#ff6b6b)}#fs{position:fixed;inset:0;background:#070b1f;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9;cursor:pointer}#fs .big2{font-size:min(28vw,220px);font-weight:800;color:#e8b84a;font-variant-numeric:tabular-nums;line-height:1}#fs .sm{color:#9aa3c7;font-size:min(5vw,28px);margin-top:10px}.hny{animation:glow 1s ease-in-out infinite alternate}@keyframes glow{to{text-shadow:0 0 30px #e8b84a}}</style>
+</head>
+<body class="t-night">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🎆 年越しカウントダウン<small>新年まで、あとどれくらい？</small></h1>
+
+  <div class="card">
+    <div class="yr"><b id="ny">2027</b><span id="lbl">年まで あと</span></div>
+    <div class="cd"><div><b id="d">-</b><span>日</span></div><div><b id="h">-</b><span>時間</span></div><div><b id="m">-</b><span>分</span></div><div><b id="s">-</b><span>秒</span></div></div>
+    <div class="btns"><button class="primary" id="full">全画面で表示（年越し用）</button></div>
+  </div>
+
+  <div class="card">
+    <h3 id="py">今年の進み具合</h3>
+    <div class="prog"><i id="pb"></i></div>
+    <div class="grid3"><div class="stat">経過<b id="pp">-</b></div><div class="stat">今年の残り<b id="rd">-</b></div><div class="stat">来年の干支<b id="eto">-</b></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>2027年はどんな年？</h2>
+    <p>2027年の干支は「丁未（ひのと・ひつじ）」、ひつじ年です。1月1日は金曜日。成人の日は1月11日（月）です。</p>
+    <p>全画面表示にすると、残り時間が大きく表示されます。テレビにつないだり、パーティーで画面を見せたりして、みんなでカウントダウンするのにどうぞ。最後の10秒は数字だけになります。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>時間は正確？</dt><dd>お使いの端末の時計を使っています。端末の時刻が自動設定になっていれば、ほぼ正確です。</dd>
+      <dt>年が明けたら？</dt><dd>「あけましておめでとう」の表示のあと、自動で次の年越しまでのカウントダウンに変わります。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../houfu/">新年の抱負 ジェネレーター 2027<span>今年の目標をランダムで決める</span></a>
+    <a href="../otoshidama/">お年玉 計算機 2027<span>合計と新札の枚数</span></a>
+    <a href="../seijinshiki/">成人式 いつ？計算機<span>生年月日から自分の成人式の年と日付</span></a>
+    <a href="../ikkimi/">一気見 時間計算機<span>年末年始の一気見計画に</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<div id="fs"><div class="big2" id="fbig"></div><div class="sm" id="fsm"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const ETO=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'], ETOY=['ねずみ','うし','とら','うさぎ','たつ','へび','うま','ひつじ','さる','とり','いぬ','いのしし'];
+const p2=n=>String(n).padStart(2,'0');
+function tick(){
+  const now=new Date(), y=now.getFullYear(), target=new Date(y+1,0,1), start=new Date(y,0,1);
+  const newYearMoment=now.getMonth()===0&&now.getDate()===1&&now.getHours()===0&&now.getMinutes()<10;
+  let ms=target-now;
+  $('ny').textContent=y+1;
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
+  $('d').textContent=d;$('h').textContent=p2(h);$('m').textContent=p2(m);$('s').textContent=p2(s);
+  const pct=(now-start)/(target-start)*100;
+  $('py').textContent=`${y}年の進み具合`;$('pb').style.width=pct+'%';$('pp').textContent=pct.toFixed(1)+'%';
+  $('rd').textContent=Math.ceil(ms/864e5)+'日';const e=(y+1-4)%12;$('eto').textContent=`${ETOY[e]}`;
+  if(newYearMoment){$('fbig').textContent=y;$('fbig').classList.add('hny');$('fsm').textContent='あけましておめでとう！';}
+  else if(ms<=10000){$('fbig').textContent=Math.ceil(ms/1000);$('fbig').classList.remove('hny');$('fsm').textContent='';}
+  else{$('fbig').textContent=d?`${d}日 ${p2(h)}:${p2(m)}:${p2(s)}`:`${p2(h)}:${p2(m)}:${p2(s)}`;$('fbig').style.fontSize=d?'min(13vw,120px)':'';$('fbig').classList.remove('hny');$('fsm').textContent=`${y+1}年まで あと`;}
+  if(ms<=10000||newYearMoment)$('fbig').style.fontSize='';
+}
+$('full').onclick=()=>{$('fs').style.display='flex';try{document.documentElement.requestFullscreen();}catch(e){}};
+$('fs').onclick=()=>{$('fs').style.display='none';try{document.exitFullscreen();}catch(e){}};
+tick();setInterval(tick,200);
+</script>
+</body>
+</html>
