@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卒業旅行 予算 計算機｜1人いくら？出発までに毎月いくら貯める？（国内・海外）</title>
+<meta name="description" content="卒業旅行の予算を、行き先のタイプ・泊数・人数から計算。交通費・宿・食費・観光・お土産の内訳と1人あたりの合計、出発日までに毎月いくら貯めればいいかも。国内・韓国・台湾・ハワイなどのざっくり目安つき。大学生・高校生の卒業旅行に。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/sotsugyo-ryoko/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.ex{display:grid;grid-template-columns:1fr 110px;gap:6px;align-items:center;margin-top:6px;font-size:14px}.ex input{padding:8px;font-size:15px}</style>
+</head>
+<body class="t-winter">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>✈️ 卒業旅行 予算計算<small>1人いくら？毎月いくら貯める？</small></h1>
+
+  <div class="card">
+    <label class="f">行き先のタイプ（目安の金額が入ります）</label>
+    <div class="pills" id="dP"></div>
+    <div class="row">
+      <div><label class="f">何泊？</label><input type="number" id="n" inputmode="numeric"></div>
+      <div><label class="f">人数</label><input type="number" id="p" inputmode="numeric"></div>
+    </div>
+    <label class="f">1人あたりの金額（自由に変えられます）</label>
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <div class="result"><div class="lbl">1人あたりの予算</div><div class="big" id="tot">-</div><div class="sub" id="sub"></div></div>
+    <div id="bars"></div>
+    <label class="f">出発日</label><input type="date" id="dep">
+    <div class="result"><div class="lbl">出発までに貯める</div><div class="big" id="mon">-</div><div class="sub" id="monS"></div></div>
+    <div class="row" style="margin-top:6px"><div><label class="f">いま貯まっている（円）</label><input type="number" id="have" inputmode="numeric"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>卒業旅行の予算の目安</h2>
+    <p>ここに入る目安は、オフシーズン〜春休みの学生旅行を想定したざっくりした金額です。<b>2月〜3月は卒業旅行で混むので、航空券と宿は早めに取るほど安く</b>なります。海外は為替や燃油サーチャージで大きく変わるので、最後は予約サイトの金額で上書きしてください。</p>
+    <p>宿代は「1人1泊あたり」で入れます。4人で1部屋なら、部屋代を4で割った金額です。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>予備費は必要？</dt><dd>交通の遅れ・急な出費のために、1割くらい見ておくと安心です。このツールでは「予備費」に1割を自動で入れています。</dd>
+      <dt>みんなの立て替えはどうする？</dt><dd>帰ってから<a href="../tatekae/">立て替え精算 計算機</a>で、誰が誰にいくら払えばいいかを出すとスムーズです。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../tatekae/">立て替え精算 計算機<span>旅行で誰が誰にいくら払う？</span></a>
+    <a href="../gas-warikan/">ガソリン代 割り勘<span>車での旅行に</span></a>
+    <a href="../yosegaki/">寄せ書き メッセージ<span>卒業の一言をランダムで</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sotsugyo-ryoko.v1';
+// 交通(往復), 宿/泊, 食/日, 観光/日, お土産
+const DEST={near:['国内 近場',15000,8000,4000,3000,3000,1],far:['国内 遠方（沖縄・北海道）',40000,10000,4500,4000,5000,2],kr:['韓国',35000,7000,4000,4000,8000,2],tw:['台湾',45000,7000,3500,3500,8000,3],th:['タイ・ベトナム',60000,6000,3000,4000,8000,4],eu:['ハワイ・ヨーロッパ',150000,15000,7000,8000,15000,5]};
+const IT=['交通費（往復）','宿（1泊あたり）','食費（1日あたり）','観光・遊び（1日あたり）','お土産・買い物'];
+const d0=new Date();d0.setMonth(d0.getMonth()+3);
+let st=Object.assign({dest:'kr',n:2,p:4,v:DEST.kr.slice(1,6),dep:d0.toISOString().slice(0,10),have:0},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+function pills(){$('dP').innerHTML='';Object.entries(DEST).forEach(([k,d])=>{const b=document.createElement('button');b.textContent=d[0];b.className=st.dest===k?'on':'';b.onclick=()=>{st.dest=k;st.v=d.slice(1,6);st.n=d[6];$('n').value=st.n;pills();render();};$('dP').appendChild(b);});}
+function calc(){
+  st.n=Math.max(0,+$('n').value||0);st.p=Math.max(1,+$('p').value||1);st.dep=$('dep').value||st.dep;st.have=+$('have').value||0;
+  const days=st.n+1,parts=[st.v[0],st.v[1]*st.n,st.v[2]*days,st.v[3]*days,st.v[4]],sum=parts.reduce((a,b)=>a+b,0),res=Math.round(sum*0.1/1000)*1000,tot=sum+res;
+  $('tot').innerHTML=`${yen(tot)}<small> 円</small>`;
+  $('sub').innerHTML=`${st.n}泊${days}日 ・ ${st.p}人で合計 ${yen(tot*st.p)}円`;
+  const all=[...parts,res],lab=['交通費','宿','食費','観光・遊び','お土産','予備費（1割）'],mx=Math.max(...all)||1;
+  $('bars').innerHTML=all.map((v,i)=>`<div class="bar"><span>${lab[i]}</span><i style="width:${v/mx*45}%"></i><b>${yen(v)}円</b></div>`).join('');
+  const [y,m,d]=st.dep.split('-').map(Number),dep=new Date(y,m-1,d),n=new Date();
+  const months=Math.max(0,(dep.getFullYear()-n.getFullYear())*12+dep.getMonth()-n.getMonth()-(dep.getDate()<n.getDate()?1:0));
+  const need=Math.max(0,tot-st.have);
+  $('mon').innerHTML=need===0?'<span class="good">もう足りてる！</span>':months>0?`${yen(Math.ceil(need/months/100)*100)}<small> 円/月</small>`:`${yen(need)}<small> 円</small>`;
+  $('monS').innerHTML=need&&months>0?`あと${yen(need)}円を${months}か月で ・ 1週間あたり ${yen(Math.ceil(need/(months*4.3)/100)*100)}円`:need?'出発まで1か月を切っています':'';
+  localStorage.setItem(KEY,JSON.stringify(st));
+}
+function render(){
+  $('list').innerHTML=IT.map((t,i)=>`<div class="ex"><span>${t}</span><input type="number" value="${st.v[i]}" data-i="${i}" inputmode="numeric"></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{st.v[el.dataset.i]=+el.value||0;calc();});
+  calc();
+}
+$('n').value=st.n;$('p').value=st.p;$('dep').value=st.dep;$('have').value=st.have;
+['n','p','dep','have'].forEach(k=>$(k).oninput=calc);
+pills();render();
+</script>
+</body>
+</html>

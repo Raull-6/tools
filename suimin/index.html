@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>何時に寝ればいい？睡眠 計算機｜起きる時間から寝る時間を逆算、睡眠負債もチェック</title>
+<meta name="description" content="起きる時間を入れると、90分の睡眠サイクルに合わせた「何時に寝ればいいか」を表示。今から寝たら何時に起きればいいかも。1週間の睡眠時間から睡眠負債（寝不足の貯金）も計算。テスト前・夜ふかしの日に。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/suimin/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.sl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.sl div{background:var(--in);border:1px solid var(--line);border-radius:10px;padding:8px 2px;text-align:center}.sl div.best{border-color:var(--accent);background:var(--hl)}.sl b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.sl small{font-size:11px;color:var(--sub)}.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.wk label{font-size:11px;color:var(--sub);text-align:center}.wk input{padding:7px 2px;text-align:center;font-size:15px}</style>
+</head>
+<body class="t-night">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🌙 何時に寝ればいい？<small>起きる時間から逆算／睡眠負債チェック</small></h1>
+
+  <div class="card">
+    <div class="pills" id="mode"></div>
+    <div id="m1"><label class="f">起きたい時間</label><input type="time" id="wake"></div>
+    <div id="m2" style="display:none"><label class="f">寝る時間（入れないと「今から」）</label><input type="time" id="bed"></div>
+    <label class="f">布団に入ってから眠るまで（分）</label><input type="number" id="lat" inputmode="numeric">
+    <div class="result"><div class="lbl" id="lbl"></div><div class="sl" id="sl"></div><div class="sub" id="sub" style="margin-top:8px"></div></div>
+  </div>
+
+  <h2>睡眠負債チェック（この1週間）</h2>
+  <div class="card">
+    <label class="f">毎日の睡眠時間（時間）</label>
+    <div class="wk" id="wk"></div>
+    <label class="f">自分に必要な睡眠（時間）</label><input type="number" id="need" step="0.5" inputmode="decimal">
+    <div class="result"><div class="lbl">1週間の睡眠負債</div><div class="big" id="debt">-</div><div class="sub" id="debtS"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>90分サイクルって本当？</h2>
+    <p>眠りは「浅い眠り→深い眠り→夢を見るレム睡眠」を、だいたい<b>90分前後</b>でくり返すと言われています。サイクルの切れ目（眠りが浅いとき）に起きると、すっきり起きやすいという考え方です。ただし、サイクルの長さは人によって70〜120分くらいの幅があり、夜の後半ほど長くなることもあるので、あくまで目安にしてください。</p>
+    <h2>睡眠負債とは？</h2>
+    <p>必要な睡眠より少ない日が続くと、その不足分が「借金」のようにたまっていきます。これが睡眠負債です。週末の寝だめで少しは返せますが、平日の寝不足を全部取り返すのは難しいので、<b>毎日30分早く寝る</b>ほうが効果的です。大人に必要な睡眠は7〜9時間が目安とされています。</p>
+    <p>強い眠気が続く、いびきや呼吸の止まりを指摘されたなどの場合は、医療機関に相談してください。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../caffeine/">カフェイン 今日あと何杯OK？<span>コーヒー・エナドリの飲みすぎチェック</span></a>
+    <a href="../kyotsu-test/">共通テストまで あと何日？<span>残りの勉強時間も</span></a>
+    <a href="../homete/">褒めてくれるサイト<span>寝る前に1回押す</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='suimin.v1',DW='月火水木金土日';
+let st=Object.assign({mode:'wake',wake:'07:00',bed:'',lat:15,wk:[6,5.5,6,5,6.5,9,8],need:7.5},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const fm=m=>{m=((Math.round(m)%1440)+1440)%1440;return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;};
+const tm=s=>{const [h,m]=s.split(':').map(Number);return h*60+m;};
+function pills(){$('mode').innerHTML='';[['wake','起きる時間から'],['bed','寝る時間から']].forEach(o=>{const b=document.createElement('button');b.textContent=o[1];b.className=st.mode===o[0]?'on':'';b.onclick=()=>{st.mode=o[0];pills();calc();};$('mode').appendChild(b);});}
+function calc(){
+  st.wake=$('wake').value||'07:00';st.bed=$('bed').value;st.lat=+$('lat').value||0;
+  $('m1').style.display=st.mode==='wake'?'':'none';$('m2').style.display=st.mode==='bed'?'':'none';
+  const C=[6,5,4,3];let html='';
+  if(st.mode==='wake'){
+    const w=tm(st.wake);$('lbl').textContent=`${st.wake}に起きるなら、この時間に布団へ`;
+    html=C.map(c=>`<div class="${c===5?'best':''}"><b>${fm(w-c*90-st.lat)}</b><small>${c}サイクル<br>${c*1.5}時間</small></div>`).join('');
+    $('sub').innerHTML='おすすめは5〜6サイクル（7.5〜9時間）。';
+  }else{
+    const n=new Date(),b=st.bed?tm(st.bed):n.getHours()*60+n.getMinutes();
+    $('lbl').textContent=`${st.bed||'今'}${st.bed?'に':''}布団に入るなら、この時間に起きる`;
+    html=C.slice().reverse().map(c=>`<div class="${c===5?'best':''}"><b>${fm(b+st.lat+c*90)}</b><small>${c}サイクル<br>${c*1.5}時間</small></div>`).join('');
+    $('sub').innerHTML='アラームをこの時間に合わせると、すっきり起きやすい目安です。';
+  }
+  $('sl').innerHTML=html;
+  st.need=+$('need').value||0;
+  st.wk=[...document.querySelectorAll('#wk input')].map(i=>+i.value||0);
+  const debt=st.wk.reduce((a,h)=>a+Math.max(0,st.need-h),0),avg=st.wk.reduce((a,b)=>a+b,0)/7;
+  $('debt').innerHTML=debt?`${debt.toFixed(1)}<small> 時間</small>`:'<span class="good">なし！</span>';
+  $('debtS').innerHTML=`平均 ${avg.toFixed(1)}時間/日`+(debt?`<br>${debt>=7?'<span class="bad">かなりたまっています。</span>':debt>=3?'<span class="bad">たまりぎみ。</span>':''}毎日30分早く寝ると、約${Math.ceil(debt/0.5)}日で返せます`:'');
+  save();
+}
+$('wk').innerHTML=DW.split('').map((d,i)=>`<div><label>${d}</label><input type="number" step="0.5" value="${st.wk[i]}" inputmode="decimal"></div>`).join('');
+$('wake').value=st.wake;$('bed').value=st.bed;$('lat').value=st.lat;$('need').value=st.need;
+['wake','bed','lat','need'].forEach(k=>$(k).oninput=calc);document.querySelectorAll('#wk input').forEach(i=>i.oninput=calc);
+pills();calc();
+</script>
+</body>
+</html>

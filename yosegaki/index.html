@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寄せ書き メッセージ ジェネレーター｜卒業・送別の一言をランダムで（友達・先輩・後輩・先生・職場）</title>
+<meta name="description" content="寄せ書きや色紙に書く一言を、友達・先輩・後輩・先生・職場の送別の相手別にランダムで表示。卒業・退職・異動のメッセージに。コピーして自分の思い出を足して使える。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/yosegaki/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-warm">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>寄せ書き メッセージ ジェネレーター<small>卒業・送別の一言をランダムで</small></h1>
+
+  <div class="card">
+    <div class="note" style="margin-top:0">相手を選んでボタンを押すと、寄せ書きの一言が出ます。自分の思い出を1つ足して使ってください。</div>
+    <div class="pills" id="mood" style="margin-top:8px"></div>
+    <div class="result"><div class="word" id="word"></div></div>
+    <div class="btns"><button class="primary" id="next">別の言葉</button></div>
+    <div class="btns"><button id="copy">コピー</button><button id="share">Xでシェア</button></div>
+    <div class="note" style="text-align:center">これまでに <b id="count">0</b> 回出しました</div>
+  </div>
+
+  <section class="doc">
+    <h2>寄せ書きのメッセージのコツ</h2>
+    <p>寄せ書きは1人分のスペースが小さいので、<b>「感謝」＋「具体的な思い出1つ」＋「応援」</b>の2〜3行で十分です。ここで出た言葉に、「部活の帰り道」「文化祭の準備」など2人だけの思い出を1つ足すと、ぐっと自分の言葉になります。</p>
+    <p>「○年間」「○○さん」の部分は、自分で書き換えて使ってください。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>送別で避けたほうがいい言葉は？</dt><dd>「残念」「さみしくて仕方ない」など後ろ向きすぎる言葉や、退職理由にふれる言葉は避けるのが無難です。</dd>
+      <dt>色紙に書くときの順番は？</dt><dd>真ん中に贈る相手の名前、そのまわりに放射状に書くのが定番です。最後に書く人のスペースも残しておきましょう。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../homete/">褒めてくれるサイト<span>押すと全力で褒めてくれる</span></a>
+    <a href="../sotsugyo-ryoko/">卒業旅行 予算計算<span>1人いくら？毎月いくら貯める？</span></a>
+    <a href="../gengoka/">言語化トレーニング<span>1分で書く・話す練習</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script src="../assets/words.js"></script>
+<script>
+Words({"friend": ["友達へ（卒業）", ["毎日一緒に笑ってくれてありがとう！\n離れても、ずっと友達でいてね。", "くだらない話で笑った時間が\nいちばんの思い出です。また遊ぼう！", "いつも助けてくれてありがとう。\n次は私が力になるね。", "新しい場所でも、\nそのままの君でいてね。応援してる！", "一緒に過ごした毎日が宝物です。\nまた絶対に会おうね。", "卒業しても連絡するから、\n無視しないでね（笑）", "出会えて本当によかった。\nこれからもよろしく！", "つらいときに隣にいてくれたこと、\nずっと忘れないよ。"]], "senpai": ["先輩へ", ["たくさんのことを教えてくださり\nありがとうございました！", "先輩の背中を見て、ここまで来られました。\n新しい場所でのご活躍を応援しています。", "いつも優しく声をかけてくれて\n本当にうれしかったです。", "先輩みたいになれるよう\nこれからもがんばります！", "先輩がいたから、毎日が楽しかったです。\nまた遊びに来てください！", "ご卒業おめでとうございます！\nこれからも先輩は憧れです。"]], "kohai": ["後輩へ", ["いつも明るくしてくれてありがとう！\nこれからも応援してるよ。", "頼りない先輩だったけど\nついてきてくれてありがとう。", "これからはみんなが引っぱる番。\nきっと大丈夫！", "困ったらいつでも連絡してね。\nずっと味方だよ。", "一緒に過ごせて楽しかった！\nまた顔を出すね。"]], "teacher": ["先生へ", ["○年間、本当にお世話になりました。\n先生の言葉は一生忘れません。", "いつも見守ってくださり\nありがとうございました。", "先生の授業が大好きでした。\nこれからもお元気で！", "迷ったときに背中を押してくれて\nありがとうございました。", "先生に出会えてよかったです。\nまた会いに来ます！"]], "work": ["職場の送別", ["大変お世話になりました。\n新しい場所でのご活躍をお祈りしています。", "いつも丁寧に教えていただき\nありがとうございました。", "○○さんのおかげで、毎日楽しく働けました。\nお体に気をつけてください。", "一緒に働けて本当に心強かったです。\nまたどこかでご一緒できたらうれしいです。", "困ったときに助けていただいたこと\n忘れません。ありがとうございました！", "これからのご活躍を\n心から応援しています。"]]}, {key:'yosegaki', tag:'#寄せ書き'});
+</script>
+</body>
+</html>

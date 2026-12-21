@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一人暮らし 家電・家具 そろえるといくら？新生活 予算チェックリスト</title>
+<meta name="description" content="一人暮らしの新生活で必要な家電・家具・生活用品をチェックリストで選ぶと、そろえる合計金額を計算。冷蔵庫・洗濯機・電子レンジ・ベッドなどの目安の値段つきで、もう持っている物・もらう物は外せる。金額は自由に変更できて保存も。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/shinseikatsu/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.it{display:grid;grid-template-columns:26px 1fr 92px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.it input[type=checkbox]{width:22px;height:22px}.it input[type=number]{padding:7px;font-size:14px;text-align:right}.it.off span{color:var(--sub);text-decoration:line-through}.grp{margin:14px 0 2px;font-weight:700;font-size:13px;color:var(--sub);display:flex;justify-content:space-between}</style>
+</head>
+<body class="t-rice">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🏠 新生活 家電・家具 予算<small>一人暮らし、そろえるといくら？</small></h1>
+
+  <div class="card">
+    <label class="f">買い方</label><div class="pills" id="gP"></div>
+    <div class="result"><div class="lbl">そろえる合計</div><div class="big" id="tot">-</div><div class="sub" id="sub"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="note" style="margin-top:0">いらない物・もう持っている物はチェックを外してください。金額は自由に変えられます。</div>
+    <div id="list"></div>
+    <div class="btns"><button id="reset">最初の状態にもどす</button></div>
+  </div>
+
+  <section class="doc">
+    <h2>一人暮らしの家電・家具、いくらかかる？</h2>
+    <p>新品で最低限をそろえると<b>15万〜25万円くらい</b>が目安です。家電量販店の「新生活セット」（冷蔵庫・洗濯機・電子レンジなど）は、1つずつ買うより安いことが多いです。中古・リサイクルショップやフリマを使うと半分くらいに抑えられます。</p>
+    <p>エアコン・照明・カーテンは、物件によって付いている・サイズがちがうので、<b>部屋が決まってから</b>確認して買うのが安全です。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>最初はなくてもいい物は？</dt><dd>テレビ・炊飯器（鍋やレンジで代用）・掃除機（フロアワイパーで代用）などは、住んでから必要か考えても間に合います。</dd>
+      <dt>入力は保存される？</dt><dd>この端末のブラウザの中だけに保存されます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../hikkoshi-todo/">引越し やることリスト<span>引越し日から逆算</span></a>
+    <a href="../danboru/">引越し 段ボール 何箱？<span>間取りから大小の箱数</span></a>
+    <a href="../jisui/">自炊 vs 外食 いくら差？<span>一人暮らしの食費</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='shinseikatsu.v1';
+// [グループ, 名前, 新品の目安, 最初からチェック]
+const L=[
+ ['家電','冷蔵庫（2ドア 150L前後）',40000,1],['家電','洗濯機（5〜6kg）',40000,1],['家電','電子レンジ',12000,1],['家電','炊飯器（3合）',8000,1],['家電','掃除機（スティック）',12000,1],['家電','電気ケトル',3000,1],['家電','ドライヤー',3000,1],['家電','照明（シーリングライト）',6000,1],['家電','エアコン（付いていない部屋）',70000,0],['家電','テレビ',35000,0],['家電','トースター',4000,0],
+ ['家具','ベッド＋マットレス',30000,1],['家具','布団セット（ベッドなしの場合）',12000,0],['家具','カーテン（2枚）',6000,1],['家具','ローテーブル',5000,1],['家具','収納（棚・衣装ケース）',8000,1],['家具','ラグ・クッション',5000,0],['家具','自転車',18000,0],
+ ['生活用品','調理器具（フライパン・鍋・包丁）',6000,1],['生活用品','食器・はし・コップ',4000,1],['生活用品','タオル・バスマット',4000,1],['生活用品','洗剤・ティッシュ・トイレットペーパー',4000,1],['生活用品','ゴミ箱・掃除用品',3000,1],['生活用品','ハンガー・物干し',2500,1],['生活用品','延長コード・電池',2000,1],
+];
+const GR={new:['ぜんぶ新品',1],set:['家電は新生活セット',0.8],used:['中古・リサイクル中心',0.5]};
+function init(){return {g:'new',items:L.map(x=>[x[2],!!x[3]])};}
+let st=Object.assign(init(),JSON.parse(localStorage.getItem(KEY)||'{}'));
+if(!st.items||st.items.length!==L.length)st.items=init().items;
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+function pills(){$('gP').innerHTML='';Object.entries(GR).forEach(([k,g])=>{const b=document.createElement('button');b.textContent=g[0];b.className=st.g===k?'on':'';b.onclick=()=>{st.g=k;pills();calc();};$('gP').appendChild(b);});}
+function rate(i){const g=st.g;if(g==='set')return L[i][0]==='家電'?0.8:1;return GR[g][1];}
+function calc(){
+  const sums={};let tot=0,cnt=0;
+  st.items.forEach((it,i)=>{if(!it[1])return;const v=it[0]*rate(i);tot+=v;cnt++;sums[L[i][0]]=(sums[L[i][0]]||0)+v;});
+  $('tot').innerHTML=`${yen(Math.round(tot/100)*100)}<small> 円</small>`;
+  $('sub').innerHTML=`${cnt}品 ・ `+Object.entries(sums).map(([k,v])=>`${k} ${yen(Math.round(v/100)*100)}円`).join(' ・ ')+(st.g!=='new'?`<br>（${GR[st.g][0]}の目安で計算）`:'');
+  document.querySelectorAll('.grp b').forEach(b=>b.textContent=yen(Math.round((sums[b.dataset.g]||0)/100)*100)+'円');
+  localStorage.setItem(KEY,JSON.stringify(st));
+}
+function render(){
+  let html='',grp='';
+  L.forEach((x,i)=>{if(x[0]!==grp){grp=x[0];html+=`<div class="grp"><span>${grp}</span><b data-g="${grp}"></b></div>`;}
+    const it=st.items[i];html+=`<label class="it${it[1]?'':' off'}"><input type="checkbox" data-i="${i}"${it[1]?' checked':''}><span>${x[1]}</span><input type="number" value="${it[0]}" data-v="${i}" inputmode="numeric"></label>`;});
+  $('list').innerHTML=html;
+  $('list').querySelectorAll('input[type=checkbox]').forEach(el=>el.onchange=()=>{st.items[el.dataset.i][1]=el.checked;el.parentNode.classList.toggle('off',!el.checked);calc();});
+  $('list').querySelectorAll('input[type=number]').forEach(el=>el.oninput=()=>{st.items[el.dataset.v][0]=+el.value||0;calc();});
+  calc();
+}
+$('reset').onclick=()=>{if(confirm('最初の状態にもどしますか？')){st=init();pills();render();}};
+pills();render();
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共通テストまであと何日？2027 カウントダウン｜残りの勉強時間と土日の回数も</title>
+<meta name="description" content="2027年（令和9年度）大学入学共通テスト（1月16日・17日）まであと何日・何時間・何秒かをリアルタイムで表示。1日の勉強時間から本番までの残り勉強時間、残りの土日の回数、国公立二次（前期2月25日〜）までの日数も。受験生の追い込みに。">
+<link rel="canonical" href="https://raull-6.github.io/tools/kyotsu-test/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.clock{display:flex;justify-content:center;gap:6px;margin-top:6px}.clock div{background:var(--in);border:1px solid var(--line);border-radius:10px;padding:8px 4px;min-width:62px;text-align:center}.clock b{display:block;font-size:30px;font-variant-numeric:tabular-nums;line-height:1.1}.clock small{font-size:11px;color:var(--sub)}</style>
+</head>
+<body class="t-uni">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>共通テストまで あと何日？<small>2027年 1月16日（土）・17日（日）</small></h1>
+
+  <div class="card">
+    <div class="result"><div class="lbl" id="lbl">共通テスト 1日目まで</div><div class="big" id="days">-</div>
+      <div class="clock"><div><b id="h">-</b><small>時間</small></div><div><b id="mi">-</b><small>分</small></div><div><b id="s">-</b><small>秒</small></div></div>
+      <div class="sub" id="sub" style="margin-top:8px"></div></div>
+  </div>
+
+  <h2>残りの勉強時間</h2>
+  <div class="card">
+    <div class="row">
+      <div><label class="f">平日 1日（時間）</label><input type="number" id="wd" step="0.5" inputmode="decimal"></div>
+      <div><label class="f">土日 1日（時間）</label><input type="number" id="we" step="0.5" inputmode="decimal"></div>
+    </div>
+    <div class="result"><div class="lbl">本番までに勉強できる時間</div><div class="big" id="tot">-</div><div class="sub" id="totS"></div></div>
+    <div class="note">今日の分も入れて、前日（1月15日）までで計算しています。</div>
+  </div>
+
+  <section class="doc">
+    <h2>2027年度 共通テストの日程</h2>
+    <table class="t">
+      <tr><th>日程</th><th>日付</th></tr>
+      <tr><td>本試験</td><td>2027年1月16日（土）・17日（日）</td></tr>
+      <tr><td>国公立 二次試験（前期）</td><td>2月25日（木）から</td></tr>
+    </table>
+    <p>試験の時間割や持ち物、追試験の日程は、必ず大学入試センターの受験案内で確認してください。</p>
+    <h2>残り日数の使い方</h2>
+    <p>残りが少なくなったら、新しい問題集より<b>過去問・実戦問題の時間を計った演習と、まちがえた問題の解き直し</b>が中心です。本番と同じ時間割で1日通して解く日を、土日に1〜2回つくっておくと当日のペースがつかめます。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../study-plan/">テスト勉強 逆算計画<span>1日何ページやればいい？</span></a>
+    <a href="../yaruki/">勉強のやる気が出る言葉<span>押すたびに1つ届く</span></a>
+    <a href="../suimin/">何時に寝ればいい？<span>起きる時間から逆算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='kyotsu-test.v1';
+const EX=new Date('2027-01-16T09:30:00+09:00'),END=new Date('2027-01-17T18:00:00+09:00'),NI=new Date('2027-02-25T00:00:00+09:00');
+let st=Object.assign({wd:4,we:8},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const pad=v=>String(v).padStart(2,'0');
+function jstDay(d){return new Date(d.getTime()+9*36e5).toISOString().slice(0,10);}
+function tick(){
+  const n=new Date(),ms=EX-n;
+  if(ms>0){
+    const s=Math.floor(ms/1000);
+    $('days').innerHTML=`${Math.floor(s/86400)}<small> 日</small>`;
+    $('h').textContent=pad(Math.floor(s%86400/3600));$('mi').textContent=pad(Math.floor(s%3600/60));$('s').textContent=pad(s%60);
+  }else if(n<END){$('lbl').textContent='';$('days').innerHTML='<span class="good">本番中！がんばれ！</span>';$('h').textContent=$('mi').textContent=$('s').textContent='00';}
+  else{$('lbl').textContent='国公立 二次（前期）まで';const s=Math.max(0,Math.floor((NI-n)/1000));$('days').innerHTML=`${Math.floor(s/86400)}<small> 日</small>`;$('h').textContent=pad(Math.floor(s%86400/3600));$('mi').textContent=pad(Math.floor(s%3600/60));$('s').textContent=pad(s%60);}
+}
+function calc(){
+  st.wd=+$('wd').value||0;st.we=+$('we').value||0;localStorage.setItem(KEY,JSON.stringify(st));
+  const today=jstDay(new Date()),last='2027-01-15';
+  let d=new Date(today+'T00:00:00Z'),wd=0,we=0;const e=new Date(last+'T00:00:00Z');
+  while(d<=e){const w=d.getUTCDay();(w===0||w===6)?we++:wd++;d.setUTCDate(d.getUTCDate()+1);}
+  const h=wd*st.wd+we*st.we;
+  $('tot').innerHTML=`${Math.round(h).toLocaleString()}<small> 時間</small>`;
+  $('totS').innerHTML=wd+we>0?`平日 ${wd}日 ＋ 土日 ${we}日（土日はあと<b>${Math.ceil(we/2)}回</b>）<br>1日あたり平均 ${(h/(wd+we)).toFixed(1)}時間`:'もう本番です。';
+  const nd=Math.ceil((NI-new Date(today+'T00:00:00+09:00'))/864e5);
+  $('sub').innerHTML=`2日目（1/17）まで含めて本番は2日間 ・ 二次（前期）まで あと${nd}日`;
+}
+$('wd').value=st.wd;$('we').value=st.we;$('wd').oninput=calc;$('we').oninput=calc;
+calc();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>

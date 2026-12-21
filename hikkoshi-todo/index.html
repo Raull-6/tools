@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引越し やることリスト（日付で逆算）｜引越し日を入れると、いつまでに何をやるか自動で</title>
+<meta name="description" content="引越し日を入れるだけで、解約連絡・業者の予約・転出届・電気ガス水道・郵便の転送・転入届・免許の住所変更などを「何月何日までに」の期限つきチェックリストに。チェックは保存され、期限切れは赤で表示。一人暮らし・新生活の引越しに。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/hikkoshi-todo/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.chk small{display:block;color:var(--sub);font-size:12px}.chk .dd{margin-left:auto;font-size:12px;white-space:nowrap;color:var(--sub);text-align:right}.chk .dd.late{color:#e5484d;font-weight:700}.chk .dd.soon{color:var(--accent);font-weight:700}.grp{margin:14px 0 2px;font-weight:700;font-size:13px;color:var(--sub)}</style>
+</head>
+<body class="t-kraft">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>📦 引越し やることリスト<small>引越し日から逆算して、期限つきで</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">引越し日</label><input type="date" id="day"></div>
+      <div><label class="f">引越し先</label><select id="area"><option value="other">別の市区町村</option><option value="same">同じ市区町村の中</option></select></div>
+    </div>
+    <label class="f">あてはまるもの</label>
+    <div class="pills" id="opt"></div>
+    <div class="result"><div class="lbl" id="cd">-</div><div class="big" id="prog">-</div><div class="sub" id="nx"></div></div>
+  </div>
+
+  <div class="card"><div id="list"></div>
+    <div class="row" style="margin-top:10px"><input type="text" id="nt" placeholder="自分のやることを追加（例：ピアノの運送）"><button id="add" style="flex:0 0 70px">追加</button></div>
+    <div class="btns"><button id="reset">チェックを全部はずす</button></div>
+  </div>
+
+  <section class="doc">
+    <h2>引越しの手続き、期限があるもの</h2>
+    <table class="t">
+      <tr><th>手続き</th><th>期限の目安</th></tr>
+      <tr><td>賃貸の解約連絡</td><td>契約書どおり（多くは1か月前）</td></tr>
+      <tr><td>転出届</td><td>引越しの約14日前から当日まで</td></tr>
+      <tr><td>転入届・転居届</td><td>引越してから14日以内</td></tr>
+      <tr><td>郵便の転送届</td><td>1週間前までに出すと安心</td></tr>
+    </table>
+    <p>マイナンバーカードがあれば、転出届はマイナポータルからオンラインでもできます。期限は自治体や契約によって違うことがあるので、最後は役所や契約書で確認してください。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>チェックは保存される？</dt><dd>この端末のブラウザの中だけに保存されます。次に開いても続きからできます。</dd>
+      <dt>3月・4月の引越しは？</dt><dd>引越し業者が一番混む時期です。見積もり・予約はできれば1か月半〜2か月前に。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../danboru/">引越し 段ボール 何箱？<span>間取りから大小の箱数</span></a>
+    <a href="../shinseikatsu/">新生活 家電・家具 予算<span>そろえるといくら？</span></a>
+    <a href="../tatekae/">立て替え精算 計算機<span>誰が誰にいくら払う？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='hikkoshi-todo.v1';
+// [id, 何日前(-)/後(+), 内容, 補足, 条件]
+const T=[
+ ['kaiyaku',-30,'今の部屋の解約を連絡','契約書で「何日前まで」か確認','chintai'],
+ ['gyosha',-30,'引越し業者の見積もり・予約','3〜4月は早めに。2〜3社比べる',''],
+ ['sodai',-21,'粗大ごみ・不用品の申し込み','回収日が先になることが多い',''],
+ ['net',-21,'ネット回線の移転・新規申し込み','工事が必要だと2〜4週間かかることも',''],
+ ['school',-21,'学校・園に転校の連絡','在学証明書などをもらう','kids'],
+ ['nidukuri',-14,'荷造りスタート','使わない物から箱へ',''],
+ ['tenshutsu',-14,'転出届を出す','約14日前から。マイナポータルでもOK','other'],
+ ['denki',-7,'電気・ガス・水道の停止と開始の連絡','ガスの開栓は立ち会いの予約が必要',''],
+ ['yubin',-7,'郵便の転送届（e転居）','1年間、新しい住所に届く',''],
+ ['pet',-7,'ペットの移動の準備','',"pet"],
+ ['reizo',-2,'冷蔵庫の中身を減らす','前日に電源を切って水抜き',''],
+ ['sentaku',-1,'洗濯機の水抜き・冷蔵庫の電源オフ','',''],
+ ['soji',0,'旧居の掃除・退去の立ち会い','鍵を返す','chintai'],
+ ['gas',0,'新居のガス開栓・電気と水道の確認','',''],
+ ['aisatsu',3,'近所へのあいさつ','',''],
+ ['tennyu',14,'転入届（または転居届）を出す','引越してから14日以内',''],
+ ['mynumber',14,'マイナンバーカードの住所変更','転入届と同時に',''],
+ ['kokuho',14,'国民健康保険・国民年金の手続き','加入している人だけ','kokuho'],
+ ['jidou',14,'児童手当など子どもの手続き','','kids'],
+ ['menkyo',30,'運転免許証の住所変更','警察署・免許センターで','car'],
+ ['shako',30,'車庫証明・車の住所変更','','car'],
+ ['bank',30,'銀行・カード・携帯・通販の住所変更','',''],
+];
+const OPT=[['chintai','今の家が賃貸'],['car','車・免許あり'],['kids','子どもがいる'],['pet','ペットがいる'],['kokuho','国保・国民年金']];
+const d0=new Date();d0.setDate(d0.getDate()+30);
+let st=Object.assign({day:d0.toISOString().slice(0,10),area:'other',opt:{chintai:true},done:{},own:[]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const W='日月火水木金土';
+function pills(){$('opt').innerHTML='';OPT.forEach(o=>{const b=document.createElement('button');b.textContent=o[1];b.className=st.opt[o[0]]?'on':'';b.onclick=()=>{st.opt[o[0]]=!st.opt[o[0]];pills();render();};$('opt').appendChild(b);});}
+function render(){
+  st.day=$('day').value||st.day;st.area=$('area').value;save();
+  const [y,m,d]=st.day.split('-').map(Number),mv=new Date(y,m-1,d),n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const left=Math.round((mv-today)/864e5);
+  const items=T.filter(t=>!t[4]||(t[4]==='other'?st.area==='other':st.opt[t[4]])).map(t=>({id:t[0],off:t[1],txt:t[0]==='tennyu'&&st.area==='same'?'転居届を出す':t[2],note:t[3]}))
+    .concat(st.own.map((o,i)=>({id:'own'+i,off:-1,txt:o,note:'自分で追加',own:i})));
+  items.sort((a,b)=>a.off-b.off);
+  let html='',grp='',done=0,next=null;
+  items.forEach(it=>{
+    const g=it.off<-14?'1か月〜2週間前':it.off<-3?'2週間〜1週間前':it.off<0?'直前':it.off===0?'当日':'引越し後';
+    if(g!==grp){html+=`<div class="grp">${g}</div>`;grp=g;}
+    const due=new Date(mv);due.setDate(due.getDate()+it.off);
+    const dl=Math.round((due-today)/864e5),ok=st.done[it.id];
+    if(ok)done++;else if(!next)next=it;
+    const cls=ok?'':dl<0?'late':dl<=3?'soon':'';
+    html+=`<label class="chk${ok?' done':''}"><input type="checkbox" data-id="${it.id}"${ok?' checked':''}><span>${it.txt}${it.note?`<small>${it.note}</small>`:''}</span><span class="dd ${cls}">${due.getMonth()+1}/${due.getDate()}(${W[due.getDay()]})${it.off===0?'':it.off<0?'まで':'までに'}${!ok&&dl<0?'<br>期限すぎ':''}</span></label>`;
+  });
+  $('list').innerHTML=html;
+  $('list').querySelectorAll('input').forEach(el=>el.onchange=()=>{st.done[el.dataset.id]=el.checked;render();});
+  $('cd').textContent=left>0?`引越しまで あと${left}日`:left===0?'今日は引越し日！':`引越しから${-left}日`;
+  $('prog').innerHTML=`${done}<small> / ${items.length} 完了</small>`;
+  $('nx').innerHTML=next?`次にやること：<b>${next.txt}</b>`:'<span class="good">全部終わった！おつかれさま</span>';
+}
+$('day').value=st.day;$('area').value=st.area;
+$('day').onchange=render;$('area').onchange=render;
+$('add').onclick=()=>{const v=$('nt').value.trim();if(!v)return;st.own.push(v);$('nt').value='';render();};
+$('reset').onclick=()=>{if(confirm('チェックを全部はずしますか？')){st.done={};render();}};
+pills();render();
+</script>
+</body>
+</html>

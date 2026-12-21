@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自炊 vs 外食 いくら差？計算機｜外食を自炊に変えたら1か月・1年でいくら浮く？</title>
+<meta name="description" content="外食・コンビニ・自炊の1食の値段と週の回数から、1か月の食費と、外食を自炊に変えたらいくら浮くかを計算。料理にかかる時間を時給で考えた「本当のお得度」も。一人暮らし・学生の食費の節約に。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/jisui/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.ml{display:grid;grid-template-columns:1fr 92px 120px;gap:6px;align-items:center;margin-top:6px;font-size:14px}.ml input{padding:8px;font-size:15px}.ml .cn{display:flex;align-items:center;gap:3px}.ml .cn button{width:32px;height:36px;padding:0;font-size:18px}.ml .cn b{width:30px;text-align:center}.ml.h{font-size:11px;color:var(--sub)}</style>
+</head>
+<body class="t-food">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🍳 自炊 vs 外食 いくら差？<small>外食を自炊に変えたら、いくら浮く？</small></h1>
+
+  <div class="card">
+    <div class="ml h"><span>今の食事</span><span>1食（円）</span><span>週に何回</span></div>
+    <div id="list"></div>
+    <div class="result"><div class="lbl">今の食費（1か月）</div><div class="big" id="now">-</div><div class="sub" id="nowS"></div></div>
+  </div>
+
+  <h2>外食を自炊に変えたら？</h2>
+  <div class="card">
+    <label class="f">外食・コンビニのうち、自炊にする回数（週）</label>
+    <div class="ml" style="grid-template-columns:1fr 120px"><span id="maxT"></span><div class="cn"><button id="m">−</button><b id="sw">0</b><button id="p">＋</button></div></div>
+    <div class="row" style="margin-top:8px">
+      <div><label class="f">料理と片づけ（分/食）</label><input type="number" id="min" inputmode="numeric"></div>
+      <div><label class="f">自分の時給（円）</label><input type="number" id="wage" inputmode="numeric"></div>
+    </div>
+    <div class="result"><div class="lbl">1か月で浮くお金</div><div class="big" id="save">-</div><div class="sub" id="saveS"></div></div>
+    <div class="note">高い順（外食→コンビニ）に置きかえて計算しています。1か月＝約4.3週。</div>
+  </div>
+
+  <section class="doc">
+    <h2>自炊は1食いくら？</h2>
+    <p>一人暮らしの自炊は、ご飯・おかず1品・汁物くらいで<b>1食200〜400円</b>が目安です。お米1杯は約50円、卵1個は約30円、もやし1袋は約40円。まとめて作って冷凍すると、1食の値段も時間も下がります。</p>
+    <p>ただし、自炊には買い物・料理・片づけの時間がかかります。「その時間バイトしたらいくら？」で考えると、忙しい日は外食のほうが得なこともあります。下の「時間も含めた差」はそのための数字です。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>1か月の食費の平均は？</dt><dd>総務省の家計調査では、一人暮らし（単身世帯）の食費は月4万円前後です。</dd>
+      <dt>入力は保存される？</dt><dd>この端末のブラウザの中だけに保存されます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../kome/">お米 1合・茶碗1杯 何円？<span>1杯の値段と1か月のお米代</span></a>
+    <a href="../recipe-bairitsu/">レシピ 人数 換算<span>2人分→1人分、大さじ→グラム</span></a>
+    <a href="../payday/">給料日まで 1日いくら使える？<span>残高から毎日の予算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='jisui.v1',WK=30/7;
+let st=Object.assign({rows:[['外食',900,5],['コンビニ・お弁当',550,6],['自炊',300,7],['朝はパンなど',150,3]],sw:5,min:40,wage:1100},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+function calc(){
+  st.min=+$('min').value||0;st.wage=+$('wage').value||0;
+  const wk=st.rows.reduce((a,r)=>a+r[1]*r[2],0),meals=st.rows.reduce((a,r)=>a+r[2],0);
+  $('now').innerHTML=`${yen(wk*WK)}<small> 円</small>`;
+  $('nowS').innerHTML=`1週間 ${yen(wk)}円 ・ 1食平均 ${meals?yen(wk/meals):0}円 ・ 1年 ${yen(wk*52)}円`;
+  const jis=st.rows.find(r=>r[0]==='自炊')||[,300,0];
+  const out=st.rows.filter(r=>r[0]!=='自炊'&&r[1]>jis[1]).sort((a,b)=>b[1]-a[1]);
+  const max=out.reduce((a,r)=>a+r[2],0);st.sw=Math.min(st.sw,max);
+  let k=st.sw,diff=0;for(const r of out){const t=Math.min(k,r[2]);diff+=t*(r[1]-jis[1]);k-=t;}
+  const mon=diff*WK,hrs=st.sw*WK*st.min/60,tc=hrs*st.wage;
+  $('sw').textContent=st.sw;$('maxT').textContent=`週${max}回のうち`;
+  $('save').innerHTML=`${yen(mon)}<small> 円</small>`;
+  $('saveS').innerHTML=`1年で <b>${yen(diff*52)}円</b> ・ 1回あたり ${st.sw?yen(diff/st.sw):0}円お得<br>料理の時間 月${hrs.toFixed(1)}時間（時給で ${yen(tc)}円分）<br>時間も含めた差：`+(mon-tc>=0?`<span class="good">月 ${yen(mon-tc)}円 自炊が得</span>`:`<span class="bad">月 ${yen(tc-mon)}円 外食のほうが得</span>`);
+  localStorage.setItem(KEY,JSON.stringify(st));
+}
+function render(){
+  $('list').innerHTML=st.rows.map((r,i)=>`<div class="ml"><span>${r[0]}</span><input type="number" value="${r[1]}" data-i="${i}" inputmode="numeric"><div class="cn"><button data-i="${i}" data-d="-1">−</button><b>${r[2]}</b><button data-i="${i}" data-d="1">＋</button></div></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{st.rows[el.dataset.i][1]=+el.value||0;calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=st.rows[b.dataset.i];r[2]=Math.max(0,Math.min(21,r[2]+(+b.dataset.d)));render();});
+  calc();
+}
+$('min').value=st.min;$('wage').value=st.wage;$('min').oninput=calc;$('wage').oninput=calc;
+$('m').onclick=()=>{st.sw=Math.max(0,st.sw-1);calc();};$('p').onclick=()=>{st.sw++;calc();};
+render();
+</script>
+</body>
+</html>

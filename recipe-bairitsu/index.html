@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>レシピ 人数 換算 計算機｜2人分→1人分・4人分、大さじ・小さじ・グラムに自動で</title>
+<meta name="description" content="レシピの材料を入れて人数を変えると、分量を自動で換算。大さじ1.5→「大さじ1＋小さじ1と1/2」のように計りやすい形で表示し、醤油・砂糖・塩・みりんなどはグラムも表示。一人暮らしの自炊、家族分の作りおきに。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/recipe-bairitsu/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.ig{display:grid;grid-template-columns:1fr 64px 78px 24px;gap:5px;margin-top:6px}.ig input,.ig select{padding:8px 5px;font-size:15px}.ig>button{background:none;color:var(--sub);padding:2px}.out{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.out b{text-align:right}.out small{display:block;color:var(--sub);font-size:12px;font-weight:400}</style>
+</head>
+<body class="t-egg">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🥄 レシピ 人数 換算<small>大さじ・小さじ・グラムに自動で</small></h1>
+
+  <div class="card">
+    <div class="row">
+      <div><label class="f">レシピは何人分？</label><input type="number" id="from" step="0.5" inputmode="decimal"></div>
+      <div><label class="f">作りたい人数</label><input type="number" id="to" step="0.5" inputmode="decimal"></div>
+    </div>
+    <label class="f">材料（レシピに書いてある量）</label>
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ 材料を追加</button><button id="clr">空にする</button></div>
+  </div>
+
+  <div class="card">
+    <div class="result" style="text-align:left"><div class="lbl" id="ratio" style="text-align:center">-</div><div id="out"></div></div>
+    <div class="note">煮物などの水分や調味料は、量が増えるほど少し控えめにして、味見で調整するのがコツです。</div>
+  </div>
+
+  <section class="doc">
+    <h2>大さじ・小さじ 何グラム？</h2>
+    <table class="t">
+      <tr><th>材料</th><th>小さじ1（5ml）</th><th>大さじ1（15ml）</th></tr>
+      <tr><td>水・酒・酢</td><td>5g</td><td>15g</td></tr>
+      <tr><td>醤油・みりん・味噌</td><td>6g</td><td>18g</td></tr>
+      <tr><td>塩（精製塩）</td><td>6g</td><td>18g</td></tr>
+      <tr><td>砂糖（上白糖）</td><td>3g</td><td>9g</td></tr>
+      <tr><td>油・バター・マヨネーズ</td><td>4g</td><td>12g</td></tr>
+      <tr><td>小麦粉・片栗粉</td><td>3g</td><td>9g</td></tr>
+      <tr><td>はちみつ</td><td>7g</td><td>21g</td></tr>
+      <tr><td>ケチャップ</td><td>5g</td><td>15g</td></tr>
+    </table>
+    <p>1カップは200ml、1合（お米）は180mlです。グラムは目安で、塩の種類（あら塩など）によって変わります。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>卵が1.5個になったら？</dt><dd>溶いて半分だけ使うか、「多めの1個」か「2個」にして、ほかの材料で調整します。</dd>
+      <dt>ゆで時間・焼き時間も倍になる？</dt><dd>なりません。量が増えると少し長くなる程度です。フライパンや鍋の大きさも見直してください。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../microwave/">電子レンジ ワット数 換算<span>500W⇔600W</span></a>
+    <a href="../jisui/">自炊 vs 外食 いくら差？<span>1か月でいくら浮く？</span></a>
+    <a href="../yudetamago/">ゆで卵 タイマー<span>半熟・固ゆで</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='recipe-bairitsu.v1';
+const U=['大さじ','小さじ','カップ','g','ml','個','本','枚','片','合','適量'];
+// 1ml あたりのグラム
+const G=[[/醤油|しょうゆ|みりん|味噌|みそ|塩/,1.2],[/砂糖|小麦粉|片栗粉|薄力粉|パン粉/,0.6],[/油|バター|マヨ/,0.8],[/はちみつ|蜂蜜/,1.4],[/水|酒|酢|ケチャップ|だし/,1]];
+let st=Object.assign({from:2,to:1,rows:[['豚こま肉',200,'g'],['玉ねぎ',1,'個'],['醤油',1.5,'大さじ'],['みりん',1,'大さじ'],['砂糖',1,'小さじ'],['水',1,'カップ']]},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const r2=v=>Math.round(v*100)/100;
+function frac(v){// 0.25刻みで分数
+  const q=Math.round(v*4)/4,w=Math.floor(q),f=q-w,fs=f===0.25?'1/4':f===0.5?'1/2':f===0.75?'3/4':'';
+  return w&&fs?`${w}と${fs}`:w?`${w}`:fs||'0';
+}
+function spoon(ml){// ml → 大さじ＋小さじ
+  if(ml<1.25)return '少々';
+  let o=Math.floor(ml/15+1e-9),rest=ml-o*15,k=Math.round(rest/5*4)/4;
+  if(k>=3){o++;k=0;}
+  return [o?`大さじ${o}`:'',k?`小さじ${frac(k)}`:''].filter(Boolean).join('＋')||`大さじ${o}`;
+}
+function fmt(name,a,u,k){
+  const v=a*k;
+  if(u==='適量')return ['適量',''];
+  if(u==='大さじ'||u==='小さじ'||u==='カップ'){
+    const ml=v*(u==='大さじ'?15:u==='小さじ'?5:200);const g=G.find(x=>x[0].test(name));
+    const main=u==='カップ'&&ml>=50?`${frac(v)}カップ（${Math.round(ml)}ml）`:spoon(ml);
+    return [main,`${r2(ml)}ml${g?` ・ 約${Math.round(ml*g[1])}g`:''}`];
+  }
+  if(u==='g'||u==='ml')return [`${v>=10?Math.round(v):r2(v)}${u}`,''];
+  return [`${frac(v)}${u}`,Math.abs(v*4-Math.round(v*4))>0.01?`（正確には ${r2(v)}${u}）`:''];
+}
+function calc(){
+  st.from=+$('from').value||1;st.to=+$('to').value||0;localStorage.setItem(KEY,JSON.stringify(st));
+  const k=st.to/st.from;
+  $('ratio').innerHTML=`${st.from}人分 → <b>${st.to}人分</b>（×${r2(k)}）`;
+  $('out').innerHTML=st.rows.filter(r=>r[0]).map(r=>{const [a,b]=fmt(r[0],r[1],r[2],k);return `<div class="out"><span>${r[0]}</span><b>${a}${b?`<small>${b}</small>`:''}</b></div>`;}).join('')||'<div class="note">材料を入れてください</div>';
+}
+function render(){
+  $('list').innerHTML=st.rows.map((r,i)=>`<div class="ig"><input type="text" value="${r[0]}" data-i="${i}" data-k="0" placeholder="材料"><input type="number" value="${r[1]}" step="0.25" data-i="${i}" data-k="1" inputmode="decimal"><select data-i="${i}" data-k="2">${U.map(u=>`<option${u===r[2]?' selected':''}>${u}</option>`).join('')}</select><button data-x="${i}">✕</button></div>`).join('');
+  $('list').querySelectorAll('input,select').forEach(el=>el.oninput=el.onchange=()=>{const k=+el.dataset.k;st.rows[el.dataset.i][k]=k===1?(+el.value||0):el.value;calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.rows.splice(+b.dataset.x,1);render();});
+  calc();
+}
+$('from').value=st.from;$('to').value=st.to;$('from').oninput=calc;$('to').oninput=calc;
+$('add').onclick=()=>{st.rows.push(['',1,'大さじ']);render();};
+$('clr').onclick=()=>{st.rows=[['',1,'大さじ']];render();};
+render();
+</script>
+</body>
+</html>

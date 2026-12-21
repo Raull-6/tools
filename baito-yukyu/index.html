@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バイトの有給 何日もらえる？計算機｜週の出勤日数と働いた期間から（比例付与）</title>
+<meta name="description" content="アルバイト・パートの有給休暇が何日もらえるかを、週の出勤日数（週何回シフト）と働きはじめた日から計算。次にもらえる日、有給1日でもらえるお給料の目安、2年の時効で消える日も。学生バイトでも有給はある。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/baito-yukyu/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-suit">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>バイトの有給 何日もらえる？<small>週の出勤日数と、働いた期間から</small></h1>
+
+  <div class="card">
+    <label class="f">働きはじめた日</label><input type="date" id="start">
+    <label class="f">週に何日シフトに入る？（だいたい）</label>
+    <div class="pills" id="dP"></div>
+    <label class="f" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="h30" style="width:20px;height:20px"> 週30時間以上働いている</label>
+    <div class="row">
+      <div><label class="f">時給（円）</label><input type="number" id="wage" inputmode="numeric"></div>
+      <div><label class="f">1回のシフト（時間）</label><input type="number" id="hrs" step="0.5" inputmode="decimal"></div>
+    </div>
+    <div class="result"><div class="lbl" id="lbl">いま有給がある目安</div><div class="big" id="now">-</div><div class="sub" id="sub"></div></div>
+    <div class="note">出勤すべき日の8割以上出勤している前提です。</div>
+  </div>
+
+  <div class="card"><div id="tbl"></div></div>
+
+  <section class="doc">
+    <h2>バイトにも有給はある</h2>
+    <p>有給休暇は、<b>働きはじめて6か月たって、出勤すべき日の8割以上出勤</b>していれば、アルバイトやパートでももらえます（労働基準法39条）。週の出勤日数が少ない人は、日数が少なめになる「比例付与」というルールです。</p>
+    <table class="t">
+      <tr><th>週の日数</th><th>6か月</th><th>1年半</th><th>2年半</th><th>3年半</th><th>4年半</th><th>5年半</th><th>6年半〜</th></tr>
+      <tr><td>5日以上</td><td>10</td><td>11</td><td>12</td><td>14</td><td>16</td><td>18</td><td>20</td></tr>
+      <tr><td>4日</td><td>7</td><td>8</td><td>9</td><td>10</td><td>12</td><td>13</td><td>15</td></tr>
+      <tr><td>3日</td><td>5</td><td>6</td><td>6</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+      <tr><td>2日</td><td>3</td><td>4</td><td>4</td><td>5</td><td>6</td><td>6</td><td>7</td></tr>
+      <tr><td>1日</td><td>1</td><td>2</td><td>2</td><td>2</td><td>3</td><td>3</td><td>3</td></tr>
+    </table>
+    <p>週4日以下でも、週30時間以上働いていれば「5日以上」の行になります。シフトが毎週ちがう人は、1年間の出勤日数（週1日＝48〜72日、2日＝73〜120日、3日＝121〜168日、4日＝169〜216日）で判断します。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>有給はいつまで使える？</dt><dd>もらってから2年で時効になり消えます。このツールでは、2年以内にもらった分を「いまある目安」として合計しています（使った分は引いていません）。</dd>
+      <dt>有給を使うとお給料はいくら？</dt><dd>多くの場合「時給×そのシフトの時間」です。会社によって計算のしかたがちがうこともあります。</dd>
+      <dt>「バイトに有給はない」と言われたら？</dt><dd>条件を満たしていれば法律上もらえます。困ったときは、労働基準監督署の総合労働相談コーナーに相談できます。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../fuyou/">扶養内 あと何時間働ける？<span>年収の壁まで</span></a>
+    <a href="../baito-yaruki/">バイト行きたくない時に読む言葉<span>出勤前の1分</span></a>
+    <a href="../jikyu-kaeru/">時給で考える 何時間働けば買える？<span>値段を時間に換算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='baito-yukyu.v1';
+const TB={5:[10,11,12,14,16,18,20],4:[7,8,9,10,12,13,15],3:[5,6,6,8,9,10,11],2:[3,4,4,5,6,6,7],1:[1,2,2,2,3,3,3]};
+const d0=new Date();d0.setFullYear(d0.getFullYear()-1);
+let st=Object.assign({start:d0.toISOString().slice(0,10),d:3,h30:false,wage:1100,hrs:5},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const W='日月火水木金土',fd=d=>`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})`;
+function addM(d,m){const x=new Date(d);const day=x.getDate();x.setMonth(x.getMonth()+m);if(x.getDate()!==day)x.setDate(0);return x;}
+function pills(){$('dP').innerHTML='';[1,2,3,4,5].forEach(v=>{const b=document.createElement('button');b.textContent=v===5?'5日以上':`${v}日`;b.className=st.d===v?'on':'';b.onclick=()=>{st.d=v;pills();calc();};$('dP').appendChild(b);});}
+function calc(){
+  st.start=$('start').value||st.start;st.h30=$('h30').checked;st.wage=+$('wage').value||0;st.hrs=+$('hrs').value||0;
+  localStorage.setItem(KEY,JSON.stringify(st));
+  const row=TB[st.h30?5:st.d],[y,m,d]=st.start.split('-').map(Number),s=new Date(y,m-1,d);
+  const n=new Date(),today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  const g=[];for(let i=0;i<10;i++){const at=addM(s,6+12*i);g.push({at,days:row[Math.min(i,6)],exp:addM(at,24)});}
+  const got=g.filter(x=>x.at<=today),valid=got.filter(x=>x.exp>today),next=g.find(x=>x.at>today);
+  const has=valid.reduce((a,x)=>a+x.days,0),pay=st.wage*st.hrs;
+  $('now').innerHTML=`${has}<small> 日</small>`;
+  $('sub').innerHTML=(has?`お給料にすると 約${Math.round(has*pay).toLocaleString()}円分（1日 ${Math.round(pay).toLocaleString()}円）<br>`:'')+(next?`次は <b>${fd(next.at)}</b> に <b>${next.days}日</b> もらえる（あと${Math.round((next.at-today)/864e5)}日）`:'')+(valid.length?`<br>いちばん古い${valid[0].days}日分は ${fd(valid[0].exp)} に消える`:'');
+  $('tbl').innerHTML=`<table class="t"><tr><th>もらう日</th><th>日数</th><th>消える日</th></tr>${g.slice(0,7).map(x=>`<tr class="${valid.includes(x)?'hl':''}"><td>${fd(x.at)}</td><td>${x.days}日</td><td>${x.exp<=today?'<s>'+fd(x.exp)+'</s>':fd(x.exp)}</td></tr>`).join('')}</table><div class="note">色つきの行が、いま使える分です。</div>`;
+}
+$('start').value=st.start;$('h30').checked=st.h30;$('wage').value=st.wage;$('hrs').value=st.hrs;
+['start','h30','wage','hrs'].forEach(k=>$(k).oninput=calc);$('h30').onchange=calc;
+pills();calc();
+</script>
+</body>
+</html>
