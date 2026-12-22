@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>大学受験 費用 計算機｜受験料・交通費・滑り止めの入学金、全部でいくら？</title>
+<meta name="description" content="受ける大学ごとに、受験料・交通費と宿泊費・滑り止めの入学金を入れて、大学受験にかかる合計を計算。これから払う分だけの合計もわかる。私立の一般・共通テスト利用・国公立の二次をボタンで追加できて、保存もされる。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/juken-hiyou/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.sc{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}.sc .hd{display:flex;gap:6px}.sc .hd button{flex:0 0 40px;padding:0;background:none;color:var(--sub)}.sc .row input{padding:8px 6px;font-size:15px}.pd{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}.pd input{width:20px;height:20px}</style>
+</head>
+<body class="t-uni">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🎓 大学受験 費用計算<small>受験料・交通費・滑り止めの入学金、全部でいくら？</small></h1>
+
+  <div class="card">
+    <div class="result"><div class="lbl">受験にかかるお金</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="parts"></div>
+  </div>
+
+  <div class="card">
+    <label class="f">受ける試験を追加</label><div class="pills" id="add"></div>
+    <div id="list"></div>
+    <div class="note">最初の金額は目安です。募集要項の金額に書きかえてください。入力はこの端末の中だけに保存されます。</div>
+  </div>
+
+  <section class="doc">
+    <h2>見落としやすいのは「滑り止めの入学金」</h2>
+    <p>私立の滑り止めに受かると、<b>第1志望の合格発表より前に、入学金の締め切りが来る</b>ことがあります。払わないと合格が取り消しになり、払ったあとに別の大学へ行っても、入学金はもどらないのが一般的です。私立の入学金は20万〜30万円くらいが多いので、受験料より大きな出費になることもあります。</p>
+    <p>受ける前に、「合格発表の日」と「入学手続きの締め切り」を並べて、払う必要があるか確認しておくと安心です。</p>
+    <h2>受験料の目安</h2>
+    <table class="t">
+      <tr><th>試験</th><th>受験料</th></tr>
+      <tr><td>国公立の二次試験</td><td>約17,000円</td></tr>
+      <tr><td>私立の一般入試</td><td>約35,000円</td></tr>
+      <tr><td>私立の共通テスト利用</td><td>約15,000〜20,000円</td></tr>
+      <tr><td>私立の医学部・歯学部</td><td>約40,000〜60,000円</td></tr>
+    </table>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>受験料を安くする方法は？</dt><dd>同じ大学でいくつも受けると2つ目から安くなる「併願割引」や、共通テスト利用、地元の会場で受けられる地方試験があります。</dd>
+      <dt>お金が足りないときは？</dt><dd>国の教育ローンや、社会福祉協議会の受験料の貸し付けなどがあります。申し込みに時間がかかるので、早めに学校の先生や窓口に相談してください。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../kyotsu-test/">共通テストまで あと何日？<span>残りの勉強時間も</span></a>
+    <a href="../shinseikatsu/">新生活 家電・家具 予算<span>そろえるといくら？</span></a>
+    <a href="../hikkoshi-todo/">引越し やることリスト<span>引越し日から逆算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='juken-hiyou.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+const TY=[['kyo','共通テスト',18000,0],['koku','国公立の二次',17000,20000],['shi','私立 一般',35000,2000],['riyo','私立 共テ利用',18000,0],['med','私立 医歯系',60000,2000],['oth','その他',0,0]];
+let st=load({rows:[{n:'共通テスト',f:18000,t:0,a:0,p:true},{n:'国公立の二次',f:17000,t:20000,a:0,p:false},{n:'私立A 一般',f:35000,t:2000,a:250000,p:false},{n:'私立B 共テ利用',f:18000,t:0,a:0,p:false}]});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function calc(){
+  const s=k=>st.rows.reduce((a,r)=>a+r[k],0),f=s('f'),t=s('t'),a=s('a'),tot=f+t+a,paid=st.rows.reduce((x,r)=>x+(r.p?r.f:0),0);
+  $('big').innerHTML=`${yen(tot)}<small> 円</small>`;
+  $('sub').innerHTML=`${st.rows.length}つの試験 ・ これから払う分 <b>${yen(tot-paid)}円</b>`;
+  const m=Math.max(f,t,a,1);
+  $('parts').innerHTML=[['受験料',f],['交通費・宿泊費',t],['滑り止めの入学金',a]].map(x=>`<div class="bar"><span>${x[0]}</span><i style="width:${x[1]/m*40}%"></i><b>${yen(x[1])}円</b></div>`).join('');
+  save();
+}
+function render(){
+  $('list').innerHTML=st.rows.map((r,i)=>`<div class="sc"><div class="hd"><input type="text" value="${esc(r.n)}" data-i="${i}" data-k="n" aria-label="試験の名前"><button data-x="${i}" aria-label="${esc(r.n)}を消す">✕</button></div><div class="row">${[['f','受験料'],['t','交通・宿'],['a','入学金']].map(([k,l])=>`<div><label class="f">${l}<input type="number" min="0" inputmode="numeric" value="${r[k]}" data-i="${i}" data-k="${k}"></label></div>`).join('')}</div><label class="pd"><input type="checkbox" data-i="${i}" data-k="p"${r.p?' checked':''}> 受験料は支払いずみ</label></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{const r=st.rows[el.dataset.i],k=el.dataset.k;r[k]=k==='n'?el.value:k==='p'?el.checked:Math.max(0,+el.value||0);calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.rows.splice(+b.dataset.x,1);render();});
+  calc();
+}
+TY.forEach(t=>{const b=document.createElement('button');b.textContent='＋ '+t[1];b.onclick=()=>{st.rows.push({n:t[1],f:t[2],t:t[3],a:0,p:false});render();};$('add').appendChild(b);});
+render();
+</script>
+</body>
+</html>

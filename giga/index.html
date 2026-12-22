@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>ギガ残り 1日何GB使える？計算機｜月末まで・リセット日まで、動画なら何時間</title>
+<meta name="description" content="残りのギガとリセット日から、1日に使える量（GB・MB）を計算。YouTube・音楽・SNSなら1日何時間分かも表示。今のペースだと足りるか、いつなくなるかもわかる。通信制限になる前に。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/giga/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-note">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>📱 ギガ残り 1日何GB？<small>リセット日まで、毎日どれだけ使える？</small></h1>
+
+  <div class="card">
+    <div class="row"><div><label class="f" for="left">残りのギガ（GB）</label><input type="number" id="left" min="0" step="0.1" inputmode="decimal"></div><div><label class="f" for="plan">1か月のギガ（GB）</label><input type="number" id="plan" min="0" step="1" inputmode="decimal"></div></div>
+    <label class="f" for="reset">ギガが戻る日（毎月）</label><select id="reset"></select>
+    <div class="result"><div class="lbl">1日に使えるのは</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="pace"></div>
+  </div>
+
+  <h2>1日これだけできる</h2>
+  <div class="card"><div id="use"></div><div class="note">どれか1つだけに使った場合の目安です。画質やアプリの設定で変わります。</div></div>
+
+  <section class="doc">
+    <h2>ギガを減らさないコツ</h2>
+    <p>いちばん減るのは動画です。<b>画質を1段下げるだけで、使う量は半分くらい</b>になります。SNSの「動画の自動再生」を切る、音楽や動画は家のWi-Fiでダウンロードしておく、アプリの更新をWi-Fiだけにする、の3つも効きます。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>1GBは何MB？</dt><dd>携帯会社では1GB＝1,024MBで数えることが多いです。このツールでは、ざっくり1,000MBで計算しています。</dd>
+      <dt>残りのギガはどこで見る？</dt><dd>契約している会社のアプリやマイページで見られます。スマホ本体の表示とは少しずれることがあります。</dd>
+      <dt>ギガが戻るのは何日？</dt><dd>毎月1日の会社が多いですが、契約した日が基準の会社もあります。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../mobile-battery/">モバイルバッテリー 計算<span>何回充電できる？飛行機OK？</span></a>
+    <a href="../subsc/">サブスク 合計 年間いくら？<span>解約したらいくら浮く？</span></a>
+    <a href="../ikkimi/">一気見 時間計算機<span>全話で何時間？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='giga.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+let st=load({left:6,plan:20,reset:1});
+for(let i=1;i<=31;i++)$('reset').innerHTML+=`<option value="${i}">${i}日</option>`;
+// 1時間に使うGB
+const U=[['YouTube（ふつう画質）',0.5],['YouTube（高画質HD）',1.2],['ショート動画・SNSの動画',0.8],['音楽アプリ',0.06],['ビデオ通話',0.6],['ネット・マップ・文字だけのSNS',0.1]];
+const at=(y,m,d)=>new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate()));
+function calc(){
+  st.reset=+$('reset').value;
+  const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  let nx=at(t.getFullYear(),t.getMonth(),st.reset);if(nx<=t)nx=at(t.getFullYear(),t.getMonth()+1,st.reset);
+  let pv=at(nx.getFullYear(),nx.getMonth()-1,st.reset);
+  const D=Math.round((nx-t)/864e5),el=Math.round((t-pv)/864e5),day=st.left/D;
+  $('big').innerHTML=day>=1?`${day.toFixed(2)}<small> GB</small>`:`${Math.round(day*1000)}<small> MB</small>`;
+  $('sub').innerHTML=`あと<b>${D}日</b>（${nx.getMonth()+1}月${nx.getDate()}日に戻る） ・ 1週間なら ${(day*7).toFixed(1)}GB`;
+  const used=st.plan-st.left;let p='';
+  if(st.plan>0&&used>=0&&el>0){const r=used/el;
+    if(r>0&&st.left/r<D){const z=new Date(t);z.setDate(z.getDate()+Math.floor(st.left/r));p=`<div class="note bad">今まで1日${r.toFixed(2)}GBのペース。このままだと ${z.getMonth()+1}月${z.getDate()}日ごろになくなります。</div>`;}
+    else p=`<div class="note good">今まで1日${r.toFixed(2)}GBのペース。このままなら${(st.left-r*D).toFixed(1)}GBあまります。</div>`;}
+  $('pace').innerHTML=p;
+  const f=h=>h>=24?'1日中OK':h>=1?`${Math.floor(h)}時間${Math.round(h%1*60)}分`:`${Math.round(h*60)}分`;
+  $('use').innerHTML='<table class="t">'+U.map(u=>`<tr><td style="text-align:left">${u[0]}</td><td><b>${f(day/u[1])}</b></td></tr>`).join('')+'</table>';
+  save();
+}
+bind(['left','plan'],calc);$('reset').value=st.reset;$('reset').onchange=calc;calc();
+</script>
+</body>
+</html>

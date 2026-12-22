@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>コンタクト 1dayと2week どっちが安い？計算機｜週に何日使うかで比較</title>
+<meta name="description" content="コンタクトレンズの1day（ワンデー）と2week（2週間）、どっちが安いかを週に使う日数で比較。洗浄液（ケア用品）の代金も入れて、1か月・1年の費用と「週何日より多いと2weekが得か」を計算。自分の買っている値段を入れられる。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/contact/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-rice">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>👁️ コンタクト どっちが安い？<small>1day と 2week を、使う日数で比較</small></h1>
+
+  <div class="card">
+    <label class="f">週に何日つける？</label><div class="pills" id="wP"></div>
+    <label class="f">使う目</label><div class="pills" id="eP"></div>
+    <h2>1day（ワンデー）</h2>
+    <div class="row"><div><label class="f" for="p1">1箱の値段（円）</label><input type="number" id="p1" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="n1">1箱の枚数</label><input type="number" id="n1" min="0" step="1" inputmode="numeric"></div></div>
+    <h2>2week（2週間）</h2>
+    <div class="row"><div><label class="f" for="p2">1箱の値段（円）</label><input type="number" id="p2" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="n2">1箱の枚数</label><input type="number" id="n2" min="0" step="1" inputmode="numeric"></div></div><div><label class="f" for="care">洗浄液などのケア用品（円/月）</label><input type="number" id="care" min="0" step="1" inputmode="numeric"></div><div class="result"><div class="lbl">安いのは</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="more"></div>
+    <div class="note">最初に入っている値段は例です。自分が買っている値段に変えてください。眼科の検査代は入っていません。</div>
+  </div>
+
+  <section class="doc">
+    <h2>2weekは「14回」じゃなくて「14日」</h2>
+    <p>2weekは、<b>袋を開けた日から2週間</b>で捨てるレンズです。週に2日しか使わなくても、14日たったら交換します。だから、使う日が少ない人ほど1日あたりの値段が高くなります。</p>
+    <p>1dayは使った日の分だけお金がかかり、洗浄液もいりません。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>使う期限をのばして節約してもいい？</dt><dd>ダメです。期限を過ぎたレンズは、角膜の傷や感染症の原因になります。1dayを次の日に使うのも同じです。</dd>
+      <dt>メガネと半々にするなら？</dt><dd>1dayが向いています。スポーツや旅行の日だけ使う人も同じです。</dd>
+      <dt>値段だけで決めていい？</dt><dd>目の状態によって合うレンズがちがいます。種類を変えるときは、眼科で相談してください。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../subsc/">サブスク 合計 年間いくら？<span>毎月の固定費を見直す</span></a>
+    <a href="../teiki/">定期券 どっちが得？<span>何往復で元が取れる？</span></a>
+    <a href="../jisui/">自炊 vs 外食 いくら差？<span>1か月でいくら浮く？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='contact.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+let st=load({w:5,e:2,p1:2500,n1:30,p2:2500,n2:6,care:600});
+function calc(){
+  const u1=st.n1?st.p1/st.n1:0,u2=st.n2?st.p2/st.n2:0,Y=365;
+  const one=w=>u1*st.e*w*Y/7,two=u2*st.e*Y/14+st.care*12,a=one(st.w),d=Math.abs(a-two);
+  $('big').innerHTML=d<100?'ほぼ同じ':a<two?'1day':'2week';
+  $('sub').innerHTML=d<100?'使いやすいほうでOK':`1か月 約${yen(d/12)}円、1年で <b>約${yen(d)}円</b> お得`;
+  const be=one(1)?two/one(1):0;
+  $('more').innerHTML=`<table class="t"><tr><th></th><th>1か月</th><th>1年</th><th>使う日1日</th></tr><tr class="${a<two?'hl':''}"><td>1day</td><td>${yen(a/12)}円</td><td>${yen(a)}円</td><td>${yen(u1*st.e)}円</td></tr><tr class="${a>two?'hl':''}"><td>2week</td><td>${yen(two/12)}円</td><td>${yen(two)}円</td><td>${yen(two/(st.w*Y/7))}円</td></tr></table><div class="note">${be>7?'この値段だと、毎日使っても1dayのほうが安いです。':`分かれ目は <b>週${be.toFixed(1)}日</b>。それより多く使うなら2week、少ないなら1dayが安いです。`}</div>`;
+  save();
+}
+pills('wP',[1,2,3,4,5,6,7].map(v=>[v,v===7?'毎日':`${v}日`]),'w',calc);
+pills('eP',[[2,'両目'],[1,'片目だけ']],'e',calc);
+bind(['p1','n1','p2','n2','care'],calc);calc();
+</script>
+</body>
+</html>

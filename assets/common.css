@@ -10,7 +10,8 @@ h2{font-size:16px;margin:26px 0 8px;border-left:4px solid var(--accent);padding-
 h3{font-size:13px;color:var(--sub);font-weight:500;margin:12px 0 6px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
 label.f{display:block;font-size:13px;color:var(--sub);margin:10px 0 4px}
-input[type=number],input[type=text],select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--text);font-size:17px;font-family:inherit}
+input[type=number],input[type=text],input[type=date],input[type=time],select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--text);font-size:17px;font-family:inherit}
+.t-night input[type=time],.t-night input[type=date]{color-scheme:dark}
 .row{display:flex;gap:8px}
 .row>*{flex:1;min-width:0}
 .pills{display:flex;flex-wrap:wrap;gap:6px}

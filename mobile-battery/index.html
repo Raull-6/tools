@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>モバイルバッテリー Wh計算｜飛行機に持ち込める？スマホ何回充電できる？（2027年対応）</title>
+<meta name="description" content="モバイルバッテリーのmAhからWh（ワットアワー）を計算して、飛行機に持ち込めるかの目安を判定。2027年1月1日からの100Wh制限（JAL・ANA・Peach）にも対応。スマホ・タブレットを何回充電できるかもわかる。旅行・帰省の前に。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/mobile-battery/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-suit">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🔋 モバイルバッテリー 計算<small>飛行機OK？ スマホ何回分？</small></h1>
+
+  <div class="card">
+    <div class="row"><div><label class="f" for="mah">容量（mAh）</label><input type="number" id="mah" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="v">電圧（V）</label><input type="number" id="v" min="0" step="0.01" inputmode="decimal"></div></div>
+    <div class="pills" id="mP" style="margin-top:8px"></div>
+    <div class="row"><div><label class="f" for="cnt">持っていく個数</label><input type="number" id="cnt" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="fly">飛行機に乗る日</label><input type="date" id="fly"></div></div><div class="result"><div class="lbl">ワットアワー</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="judge"></div>
+    <div class="note">電圧は、本体に「3.7V」などと書いてある電池の電圧です。USBの出力（5V・9Vなど）ではありません。本体に「Wh」が書いてあれば、そちらが正確です。</div>
+  </div>
+
+  <h2>何回充電できる？</h2>
+  <div class="card">
+    <label class="f">充電するもの</label><div class="pills" id="dP"></div>
+    <div><label class="f" for="dev">充電するもののバッテリー（mAh）</label><input type="number" id="dev" min="0" step="1" inputmode="numeric"></div><div class="result"><div class="lbl">0%から満タンに</div><div class="big" id="big2">-</div><div class="sub" id="sub2"></div></div>
+  </div>
+
+  <section class="doc">
+    <h2>飛行機に持ち込むときのルール（2026年12月に確認）</h2>
+    <ul>
+      <li><b>預ける荷物には入れられない。</b>必ず手荷物で持ち込みます。</li>
+      <li><b>1人2個まで</b>、1個160Wh以下（2026年4月24日から）。</li>
+      <li>機内で、モバイルバッテリーを充電するのも、スマホなどに充電するのも禁止。</li>
+      <li>端子にテープを貼るか、1個ずつ袋に入れて、ショートを防ぎます。</li>
+      <li><b>2027年1月1日に乗る便から、1個100Wh以下</b>に変わります（JAL・ANA・Peachなど）。3.7Vなら約27,000mAhまでです。</li>
+      <li>年末に出発して1月に帰る人は、<b>行きはOKでも帰りに持ち込めない</b>ことがあります。</li>
+    </ul>
+    <p>ルールは航空会社や路線でちがい、変わることもあります。このページの判定は目安なので、<b>乗る前に必ず航空会社の公式ページで確認してください</b>。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>Whの計算のしかたは？</dt><dd>「mAh × V ÷ 1000」です。10,000mAh・3.7Vなら37Whです。</dd>
+      <dt>10,000mAhなのに、4,000mAhのスマホを2.5回充電できないのはなぜ？</dt><dd>電圧を変えるときや熱で電気が減るからです。実際に使えるのは6〜7割くらいで、このツールでは65%で計算しています。</dd>
+      <dt>容量の表示が読めないときは？</dt><dd>Whを確認できないものは持ち込めないことがあります。表示が消えたものは、旅行には持っていかないのが安全です。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../giga/">ギガ残り 1日何GB？<span>リセット日まで毎日どれだけ？</span></a>
+    <a href="../sotsugyo-ryoko/">卒業旅行 予算計算<span>1人いくら？</span></a>
+    <a href="../countdown-2027/">年越しカウントダウン 2027<span>あと何秒？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='mobile-battery.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+let st=load({mah:10000,v:3.7,cnt:1,fly:'',d:'mid',dev:4000});
+const n0=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+if(!st.fly||st.fly<iso(n0))st.fly=iso(n0);
+const DV={small:['スマホ（小さめ）',3300],mid:['スマホ（ふつう）',4000],big:['スマホ（大きめ）',5000],tab:['タブレット',8000],ear:['イヤホンのケース',500]};
+function calc(){
+  const wh=st.mah*st.v/1000,y27=st.fly>='2027-01-01';
+  $('big').innerHTML=`${(Math.round(wh*10)/10).toLocaleString()}<small> Wh</small>`;
+  $('sub').innerHTML=`${yen(st.mah)}mAh × ${st.v}V ÷ 1000`;
+  let c,m;
+  if(!wh){c='';m='容量と電圧を入れてください';}
+  else if(wh>160){c='bad';m='<b>持ち込めません</b><br>160Whを超えるものは、機内にも預け荷物にも入れられません。';}
+  else if(st.cnt>2){c='bad';m='<b>個数オーバー</b><br>モバイルバッテリーは1人2個までです。';}
+  else if(wh>100){c='bad';m=y27?'<b>持ち込めません（JAL・ANA・Peachなど）</b><br>2027年1月1日に乗る便から、100Wh以下に変わります。ほかの会社も必ず確認を。':'<b>帰りの日に注意</b><br>2026年中は160Wh以下ならOKの会社が多いですが、2027年1月1日からは100Wh以下に変わります（JAL・ANA・Peachなど）。帰りが1月だと持ち込めません。';}
+  else{c='good';m='<b>持ち込めるサイズです</b><br>100Wh以下・2個まで。預け荷物には入れず、手荷物で。';}
+  $('judge').innerHTML=`<div class="result"><div class="sub ${c}" style="font-size:15px">${m}</div></div>`;
+  const k=st.dev?st.mah*0.65/st.dev:0;
+  $('big2').innerHTML=`約${k.toFixed(1)}<small> 回</small>`;
+  $('sub2').innerHTML=`実際に使えるのは 約${yen(st.mah*0.65)}mAh分`+(st.cnt>1?` ・ ${st.cnt}個で約${(k*st.cnt).toFixed(1)}回`:'');
+  save();
+}
+bind(['mah','v','cnt','fly','dev'],calc);
+[5000,10000,20000,26800,30000].forEach(v=>{const b=document.createElement('button');b.textContent=v.toLocaleString();b.onclick=()=>{st.mah=v;$('mah').value=v;calc();};$('mP').appendChild(b);});
+pills('dP',Object.entries(DV).map(([k,v])=>[k,v[0]]),'d',k=>{st.dev=DV[k][1];$('dev').value=st.dev;calc();});
+calc();
+</script>
+</body>
+</html>

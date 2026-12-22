@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>加湿 必要な水の量 計算機｜湿度を50%にするには何ml？加湿器のタンクは何時間もつ？</title>
+<meta name="description" content="部屋の広さ・室温・湿度から、目標の湿度にするのに必要な水の量（ml）を計算。換気で逃げる分も入れて、1時間あたり何mlの加湿器が必要か、タンクが何時間もつか、窓が結露しはじめる温度もわかる。乾燥・のどの痛み対策に。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/kashitsu/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-winter">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>💧 加湿 必要な水の量<small>湿度を上げるには、あと何ml？</small></h1>
+
+  <div class="card">
+    <div class="row"><div><label class="f" for="jo">部屋の広さ（畳）</label><input type="number" id="jo" min="0" step="0.5" inputmode="decimal"></div><div><label class="f" for="t">室温（℃）</label><input type="number" id="t" min="0" step="0.5" inputmode="decimal"></div></div><div class="row"><div><label class="f" for="h1">今の湿度（%）</label><input type="number" id="h1" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="h2">目標の湿度（%）</label><input type="number" id="h2" min="0" step="1" inputmode="numeric"></div></div><div class="row"><div><label class="f" for="ot">外の気温（℃）</label><input type="number" id="ot" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="oh">外の湿度（%）</label><input type="number" id="oh" min="0" step="1" inputmode="numeric"></div></div><div><label class="f" for="tank">加湿器のタンク（L）</label><input type="number" id="tank" min="0" step="0.1" inputmode="decimal"></div>
+    <label class="f">換気</label><div class="pills" id="vP"></div>
+    <div class="result"><div class="lbl">湿度をキープするのに必要な加湿</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="more"></div>
+    <div class="note">外の気温は − も入力できます。天井の高さ2.4m、1畳1.62㎡で計算。壁や布が吸う水分があるので、実際はこれより多めに必要です。</div>
+  </div>
+
+  <section class="doc">
+    <h2>暖房をつけると、なぜ乾燥する？</h2>
+    <p>空気は、温かいほどたくさんの水分をふくめます。水分の量が同じまま温度だけ上がると、「湿度（%）」は下がります。たとえば外が5℃・湿度50%のとき、その空気を22℃まで温めると、湿度は約17%になります。</p>
+    <p>換気をすると乾いた外の空気が入り続けるので、<b>1回加湿して終わりではなく、足し続ける</b>必要があります。このツールの大きい数字は、その「足し続ける量」です。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>湿度は何%がいい？</dt><dd>冬は40〜60%が目安です。60%を大きく超えると、結露やカビの原因になります。</dd>
+      <dt>加湿器の「適用畳数」との違いは？</dt><dd>適用畳数は決まった条件での目安です。換気が多い部屋や外が寒い日は、表示より広い部屋用が必要になることがあります。</dd>
+      <dt>洗濯物の部屋干しでも加湿できる？</dt><dd>できます。脱水後の洗濯物には、1回分で1〜2Lほどの水分が残っていることが多いです。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../danbou-denkidai/">暖房 電気代 比較計算<span>1時間いくら？</span></a>
+    <a href="../touyu/">灯油 あと何日もつ？<span>灯油代も計算</span></a>
+    <a href="../suimin/">何時に寝ればいい？<span>起きる時間から逆算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='kashitsu.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+let st=load({jo:8,t:22,h1:30,h2:50,ot:5,oh:50,tank:3,v:0.5});
+// 空気1立方メートルにふくまれる水(g)
+const ah=(t,h)=>217*6.1078*Math.pow(10,7.5*t/(t+237.3))*h/100/(t+273.15);
+function dew(t,h){const g=Math.log10(Math.pow(10,7.5*t/(t+237.3))*h/100);return 237.3*g/(7.5-g);}
+function calc(){
+  const V=st.jo*1.62*2.4,a1=ah(st.t,st.h1),a2=ah(st.t,st.h2),ao=ah(st.ot,st.oh);
+  const first=Math.max(0,V*(a2-a1)),hr=Math.max(0,V*st.v*(a2-ao));
+  $('big').innerHTML=`${yen(Math.round(hr/10)*10)}<small> ml/時間</small>`;
+  $('sub').innerHTML=hr?`${st.tank}Lのタンクで 約<b>${(st.tank*1000/hr).toFixed(1)}時間</b> ・ 8時間で ${(hr*8/1000).toFixed(1)}L`:'外の空気のほうが湿っているので、加湿しなくても保てます';
+  const d=dew(st.t,st.h2);
+  $('more').innerHTML=`<table class="t"><tr><td>まず${st.h2}%まで上げる水</td><td><b>${yen(first)}ml</b></td></tr><tr><td>1時間で${st.h2}%にするなら</td><td>約${yen(Math.round((first+hr)/10)*10)}ml/時間の加湿器</td></tr><tr><td>窓が結露しはじめる温度</td><td>${d.toFixed(1)}℃以下</td></tr></table>`+(st.h2>60?'<div class="note bad">60%を超えると、カビ・結露が出やすくなります。</div>':'');
+  save();
+}
+bind(['jo','t','h1','h2','tank','oh'],calc);
+$('ot').removeAttribute('min');$('ot').value=st.ot;$('ot').oninput=()=>{st.ot=+$('ot').value||0;calc();};
+pills('vP',[[0.2,'ほぼ閉めきり'],[0.5,'ふつう（24時間換気）'],[1.5,'窓をよく開ける']],'v',calc);
+calc();
+</script>
+</body>
+</html>

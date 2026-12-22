@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>灯油 あと何日もつ？計算機｜18Lで何日・1時間いくら・1か月の灯油代</title>
+<meta name="description" content="残っている灯油の量と、1日に使う時間から「あと何日もつか」「いつなくなるか」を計算。1時間あたりの灯油代、1か月の灯油代、ポリタンク何個分かもわかる。石油ファンヒーター・石油ストーブに。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/touyu/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-sauna">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🔥 灯油 あと何日もつ？<small>なくなる日と、1か月の灯油代</small></h1>
+
+  <div class="card">
+    <div class="row"><div><label class="f" for="lit">残っている灯油（L）</label><input type="number" id="lit" min="0" step="0.5" inputmode="decimal"></div><div><label class="f" for="hrs">1日に使う時間</label><input type="number" id="hrs" min="0" step="0.5" inputmode="decimal"></div></div>
+    <div class="pills" id="tk" style="margin-top:8px"></div>
+    <label class="f">暖房の強さ</label><div class="pills" id="pP"></div>
+    <div class="row"><div><label class="f" for="lph">1時間に使う灯油（L）</label><input type="number" id="lph" min="0" step="0.01" inputmode="decimal"></div><div><label class="f" for="yen1">灯油の値段（円/L）</label><input type="number" id="yen1" min="0" step="1" inputmode="numeric"></div></div><div class="result"><div class="lbl">あと</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="more"></div>
+    <div class="note">「1時間に使う灯油」は、説明書や本体の「燃料消費量（L/h）」に書いてあります。入れるとより正確です。</div>
+  </div>
+
+  <section class="doc">
+    <h2>石油ファンヒーターは1時間いくら？</h2>
+    <p>木造9畳用くらいの石油ファンヒーターで、使う灯油は<b>弱で約0.07L、強で約0.26L</b>（1時間あたり）が目安です。つけ始めは強く、部屋が温まると弱くなるので、ふだん使いの平均はその間くらいになります。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>ポリタンク1個は何L？</dt><dd>よくある赤や青のポリタンクは18L入りです。</dd>
+      <dt>去年の灯油は使える？</dt><dd>前のシーズンの灯油は変質していることがあり、故障や不完全燃焼の原因になります。使わずに、買ったお店やガソリンスタンドに処分を相談してください。</dd>
+      <dt>気をつけることは？</dt><dd>1時間に1〜2回は換気し、給油するときは必ず火を消してください。ガソリンを混ぜるのは絶対にダメです。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../danbou-denkidai/">暖房 電気代 比較計算<span>エアコン・こたつ・電気毛布</span></a>
+    <a href="../kashitsu/">加湿 必要な水の量<span>湿度を上げるには何ml？</span></a>
+    <a href="../payday/">給料日まで 1日いくら使える？<span>残高から毎日の予算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='touyu.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+let st=load({lit:18,hrs:6,p:'mid',lph:0.15,yen1:120});
+const PW={low:['弱め',0.07],mid:['ふつう',0.15],high:['強め',0.26],big:['広い部屋・強',0.45]};
+function calc(){
+  const day=st.lph*st.hrs;
+  if(!day){$('big').textContent='-';$('sub').textContent='使う時間と量を入れてください';$('more').innerHTML='';save();return;}
+  const d=st.lit/day,e=new Date();e.setDate(e.getDate()+Math.floor(d));
+  $('big').innerHTML=`${d<10?d.toFixed(1):Math.floor(d)}<small> 日</small>`;
+  $('sub').innerHTML=`<b>${e.getMonth()+1}月${e.getDate()}日（${'日月火水木金土'[e.getDay()]}）</b>ごろになくなる ・ 使える時間 約${Math.round(st.lit/st.lph)}時間`;
+  $('more').innerHTML=`<table class="t"><tr><th></th><th>灯油</th><th>灯油代</th></tr><tr><td>1時間</td><td>${st.lph}L</td><td>${(st.lph*st.yen1).toFixed(1)}円</td></tr><tr><td>1日</td><td>${day.toFixed(1)}L</td><td>${yen(day*st.yen1)}円</td></tr><tr class="hl"><td>1か月（30日）</td><td>${(day*30).toFixed(0)}L（18L×${Math.ceil(day*30/18)}個）</td><td><b>${yen(day*30*st.yen1)}円</b></td></tr></table>`;
+  save();
+}
+bind(['lit','hrs','lph','yen1'],calc);
+[[18,'ポリタンク1個'],[36,'2個'],[9,'半分'],[5,'本体だけ（5L）']].forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{st.lit=v;$('lit').value=v;calc();};$('tk').appendChild(b);});
+pills('pP',Object.entries(PW).map(([k,v])=>[k,v[0]]),'p',k=>{st.lph=PW[k][1];$('lph').value=st.lph;calc();});
+calc();
+</script>
+</body>
+</html>

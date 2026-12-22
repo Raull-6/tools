@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>痛バ 缶バッジ 何個いる？計算機｜痛バッグのサイズから並べ方を図で表示</title>
+<meta name="description" content="痛バッグの窓のサイズと缶バッジの直径（57mm・75mmなど）から、必要な個数を計算。きれいに並べる・ずらして並べる・重ねるの配置を図で見られて、あと何個いるか、いくらかかるかもわかる。推し活・ライブ前の痛バ作りに。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/itabag/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-oshi">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🎀 痛バ 缶バッジ 何個いる？<small>並べ方を図で見ながら計算</small></h1>
+
+  <div class="card">
+    <label class="f">窓（飾るところ）の大きさ</label><div class="pills" id="bP"></div>
+    <div class="row"><div><label class="f" for="w">よこ（cm）</label><input type="number" id="w" min="0" step="0.5" inputmode="decimal"></div><div><label class="f" for="h">たて（cm）</label><input type="number" id="h" min="0" step="0.5" inputmode="decimal"></div></div>
+    <label class="f">缶バッジの直径</label><div class="pills" id="dP"></div>
+    <label class="f">並べ方</label><div class="pills" id="lP"></div>
+    <label class="f">重ねる量</label><div class="pills" id="oP"></div>
+    <div class="result"><div class="lbl">必要な缶バッジ</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="fig"></div>
+    <div class="row"><div><label class="f" for="have">持っている個数</label><input type="number" id="have" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="price">1個の値段（円）</label><input type="number" id="price" min="0" step="1" inputmode="numeric"></div></div>
+    <div id="buy"></div>
+  </div>
+
+  <section class="doc">
+    <h2>きれいに見える並べ方</h2>
+    <p><b>まっすぐ並べる</b>と、同じ絵柄をそろえた「無限回収」がきれいに見えます。<b>ずらして並べる</b>と、すき間が小さくなって密度が上がります。重ねる場合は、下の段から上の段へ順番に付けると、顔がかくれにくいです。</p>
+    <p>いきなりバッグに刺さずに、同じ大きさの紙やフェルトの上で一度並べてみるのがおすすめです。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>缶バッジのサイズはどれが多い？</dt><dd>アニメやゲームのグッズは直径57mmがよくあるサイズです。大きめの75〜76mmもあります。商品ページの「直径」を確認してください。</dd>
+      <dt>重くならない？</dt><dd>数十個付けるとかなり重くなります。厚めのフェルトや中敷きを使うと、バッグの形がくずれにくいです。</dd>
+      <dt>計算どおりに入らないことは？</dt><dd>窓の角が丸い、ふちに縫い目があるバッグは、少し減ることがあります。窓の内側をはかって入れてください。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../random-goods/">ランダムグッズ コンプ確率<span>何個買えば推しが出る？</span></a>
+    <a href="../oshikatsu/">推し活 費用 計算機<span>1年でいくら使ってる？</span></a>
+    <a href="../oshi-birthday/">推しの誕生日カウントダウン<span>あと何日？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='itabag.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+let st=load({b:'m',w:26,h:19,d:57,l:'grid',o:0,have:0,price:500});
+const B={s:['小（18×14）',18,14],m:['中（26×19）',26,19],a4:['A4くらい（30×21）',30,21],l:['大（36×26）',36,26]};
+// 中心の位置を全部出す
+function place(){
+  const W=st.w*10,H=st.h*10,d=st.d,p=d*(1-st.o),c=[];
+  if(W<d||H<d)return c;
+  const ry=st.l==='hex'?p*Math.sqrt(3)/2:p,rows=Math.floor((H-d)/ry+1e-9)+1;
+  for(let r=0;r<rows;r++){const off=st.l==='hex'&&r%2?p/2:0;if(W<d+off)continue;const n=Math.floor((W-d-off)/p+1e-9)+1;for(let i=0;i<n;i++)c.push([d/2+off+i*p,d/2+r*ry]);}
+  const mx=Math.max(...c.map(q=>q[0]))+d/2,my=Math.max(...c.map(q=>q[1]))+d/2;
+  return c.map(q=>[q[0]+(W-mx)/2,q[1]+(H-my)/2]);
+}
+function calc(){
+  const c=place(),n=c.length,need=Math.max(0,n-st.have);
+  $('big').innerHTML=`${n}<small> 個</small>`;
+  const rows=[...new Set(c.map(q=>q[1].toFixed(2)))].length;
+  $('sub').innerHTML=n?`${rows}段 ・ よこ${st.w}cm × たて${st.h}cm、直径${st.d}mm`:'バッジが窓より大きいです';
+  $('fig').innerHTML=n&&n<=600?`<svg viewBox="-4 -4 ${st.w*10+8} ${st.h*10+8}" role="img" aria-label="缶バッジ${n}個の並べ方の図" style="width:100%;max-height:340px;margin-top:10px"><rect width="${st.w*10}" height="${st.h*10}" rx="8" fill="var(--in)" stroke="var(--line)" stroke-width="3"/>${c.map((q,i)=>`<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)})"><circle r="${st.d/2-0.6}" fill="${i<st.have?'var(--accent)':'var(--card)'}" stroke="var(--accent)" stroke-width="1.6"/><text text-anchor="middle" dominant-baseline="central" font-size="${st.d*0.36}" fill="${i<st.have?'var(--ontext)':'var(--accent)'}">♥</text></g>`).join('')}</svg><div class="note" style="text-align:center">色つき＝持っている分、白＝これから集める分</div>`:'';
+  $('buy').innerHTML=n?`<div class="result"><div class="sub" style="font-size:15px">${need?`あと <b>${need}個</b> ・ 約<b>${yen(need*st.price)}円</b>`:'<span class="good">もう足りてる！</span>'}</div></div>`:'';
+  save();
+}
+bind(['w','h','have','price'],calc);
+pills('bP',Object.entries(B).map(([k,v])=>[k,v[0]]),'b',k=>{st.w=B[k][1];st.h=B[k][2];$('w').value=st.w;$('h').value=st.h;calc();});
+pills('dP',[44,54,57,65,75].map(v=>[v,`${v}mm`]),'d',calc);
+pills('lP',[['grid','まっすぐ'],['hex','ずらす']],'l',calc);
+pills('oP',[[0,'重ねない'],[0.1,'少し'],[0.2,'ふつう'],[0.3,'多め']],'o',calc);
+calc();
+</script>
+</body>
+</html>

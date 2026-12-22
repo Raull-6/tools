@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>人狼 役職 配分ツール｜人数を入れるだけでおすすめ内訳、スマホ1台で役職配り</title>
+<meta name="description" content="人狼ゲームの人数を入れると、人狼・占い師・霊媒師・騎士・狂人・村人のおすすめ配分を表示。スマホ1台を回して役職をこっそり配れて、司会用の一覧と話し合いタイマーつき。4〜16人、カードなしで遊べる。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/jinro/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.cnt{display:flex;justify-content:center;align-items:center;gap:18px;margin:4px 0 10px}.cnt b{font-size:34px;min-width:50px;text-align:center}.cnt button{width:52px;height:48px;font-size:22px;padding:0}.rl{display:grid;grid-template-columns:1fr 40px 30px 40px;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}.rl button{height:36px;padding:0;font-size:18px}.rl b{text-align:center;font-size:18px}</style>
+</head>
+<body class="t-night">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🐺 人狼 役職の配分<small>人数を入れるだけ。スマホ1台で配れる</small></h1>
+
+  <div class="card" id="setup">
+    <label class="f">遊ぶ人数（司会はのぞく）</label>
+    <div class="cnt"><button id="nm" aria-label="人数を減らす">−</button><b id="n">8</b><button id="np" aria-label="人数を増やす">＋</button></div>
+    <div id="roles"></div>
+    <div class="btns"><button id="rec">おすすめに戻す</button></div>
+    <div id="bal"></div>
+    <div class="btns"><button class="primary" id="deal">この内訳で配る</button></div>
+  </div>
+
+  <div class="card" id="pass" style="display:none">
+    <div class="result"><div class="lbl" id="pl"></div><div class="big" id="pr" style="font-size:30px">？</div><div class="sub" id="pd"></div></div>
+    <div class="btns"><button class="primary" id="pb"></button></div>
+    <div class="btns"><button id="quit">やめて戻る</button></div>
+  </div>
+
+  <h2>話し合いタイマー</h2>
+  <div class="card"><div class="pills" id="tP"></div><div class="result"><div class="big" id="tm">3:00</div></div><div class="btns"><button class="primary" id="ts">スタート</button><button id="tr">リセット</button></div></div>
+
+  <section class="doc">
+    <h2>役職の説明</h2>
+    <table class="t">
+      <tr><th>役職</th><th>チーム</th><th>できること</th></tr>
+      <tr><td>人狼</td><td>人狼</td><td style="text-align:left">毎晩、相談して1人を襲う</td></tr>
+      <tr><td>狂人</td><td>人狼</td><td style="text-align:left">人狼の味方をする人間。能力はなし</td></tr>
+      <tr><td>占い師</td><td>村人</td><td style="text-align:left">毎晩、1人が人狼かどうか調べる</td></tr>
+      <tr><td>霊媒師</td><td>村人</td><td style="text-align:left">追放された人が人狼だったか分かる</td></tr>
+      <tr><td>騎士</td><td>村人</td><td style="text-align:left">毎晩、1人を人狼から守る</td></tr>
+      <tr><td>村人</td><td>村人</td><td style="text-align:left">能力なし。話し合いで人狼を探す</td></tr>
+    </table>
+    <h2>勝ち負けと流れ</h2>
+    <p>昼は話し合って投票で1人を追放、夜は人狼が1人を襲う、のくり返しです。<b>人狼が全員いなくなれば村人チームの勝ち、人狼の数が残りの人間の数以上になれば人狼チームの勝ち</b>です。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>司会は必要？</dt><dd>必要です。夜に役職の人を順番に起こす人がいります。配り終わると、司会だけが見る一覧を開けます。</dd>
+      <dt>初めての人が多いときは？</dt><dd>7〜9人がいちばん遊びやすいです。狂人と霊媒師をなくすと、ルールがかんたんになります。</dd>
+      <dt>最初の夜に襲う？</dt><dd>1日目から抜ける人が出ないように、最初の夜は襲わないルールがおすすめです。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../countdown-2027/">年越しカウントダウン 2027<span>待ち時間に1ゲーム</span></a>
+    <a href="../takopa/">タコパ 材料計算<span>人数分の粉・タコ・卵</span></a>
+    <a href="../karaoke/">カラオケ 1人何曲？<span>人数と時間から</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='jinro.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+const RL=[['wolf','🐺 人狼','人狼チーム。夜に1人を襲う'],['mad','🃏 狂人','人狼チーム。人狼の味方をする'],['seer','🔮 占い師','村人チーム。夜に1人を調べる'],['medium','👻 霊媒師','村人チーム。追放された人の正体が分かる'],['guard','🛡️ 騎士','村人チーム。夜に1人を守る'],['vil','🏠 村人','村人チーム。話し合いで人狼を探そう']];
+const REC={4:[1,0,1,0,0],5:[1,0,1,0,0],6:[1,1,1,0,1],7:[2,0,1,1,1],8:[2,0,1,1,1],9:[2,1,1,1,1],10:[2,1,1,1,1],11:[2,1,1,1,1],12:[3,1,1,1,1],13:[3,1,1,1,1],14:[3,1,1,1,1],15:[3,1,1,1,1],16:[3,2,1,1,1]};
+let st=load({n:8,r:REC[8].slice(),t:180});
+const vil=()=>st.n-st.r.reduce((a,b)=>a+b,0);
+function draw(){
+  $('n').textContent=st.n;
+  $('roles').innerHTML=RL.map((r,i)=>`<div class="rl"><span>${r[1]}</span>${i<5?`<button data-i="${i}" data-d="-1" aria-label="${r[1]}を減らす">−</button><b>${st.r[i]}</b><button data-i="${i}" data-d="1" aria-label="${r[1]}を増やす">＋</button>`:`<i></i><b>${vil()}</b><i></i>`}</div>`).join('');
+  $('roles').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,d=+b.dataset.d,v=st.r[i]+d;if(v<(i?0:1)||(d>0&&vil()<1))return;st.r[i]=v;draw();});
+  const w=st.r[0],rope=Math.floor((st.n-1)/2),m=rope-w,over=w*2>=st.n;
+  $('bal').innerHTML=over?'<div class="note bad">人狼が多すぎて、始まった時点で人狼の勝ちになります。</div>':`<div class="note">追放できるのは最大${rope}回。人狼${w}人を全員当てるのに、<b>${m<0?'回数が足りません':m===0?'1回もまちがえられません':`${m}回までまちがえてOK`}</b>。${m<=0?'人狼が有利です。':m<=2?'遊びやすいバランスです。':'村人が勝ちやすくなります。'}</div>`;
+  $('deal').disabled=over;save();
+}
+const setN=v=>{if(v<4||v>16)return;st.n=v;st.r=REC[v].slice();draw();};
+$('nm').onclick=()=>setN(st.n-1);$('np').onclick=()=>setN(st.n+1);$('rec').onclick=()=>setN(st.n);
+let deck=[],cur=0,open=false;
+function show(){
+  const end=cur>=deck.length;
+  $('pr').textContent=open&&!end?RL[deck[cur]][1]:end?'配り終わり':'？';
+  $('pl').textContent=end?'スマホを司会に渡してください':`${cur+1}人目（全${deck.length}人）`;
+  $('pd').innerHTML=end?'':open?RL[deck[cur]][2]:'まわりに見えないように押してください';
+  $('pb').textContent=end?'司会だけが一覧を見る':open?'かくして次の人へ':'自分の役職を見る';
+}
+$('deal').onclick=()=>{deck=[];st.r.concat(vil()).forEach((c,i)=>{for(let k=0;k<c;k++)deck.push(i);});for(let i=deck.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[deck[i],deck[j]]=[deck[j],deck[i]];}cur=0;open=false;$('setup').style.display='none';$('pass').style.display='';show();$('pass').scrollIntoView({block:'center'});};
+$('pb').onclick=()=>{if(cur>=deck.length){$('pr').textContent='司会用の一覧';$('pd').innerHTML=deck.map((r,i)=>`${i+1}人目：${RL[r][1]}`).join('<br>');return;}if(open)cur++;open=!open;show();};
+$('quit').onclick=()=>{$('pass').style.display='none';$('setup').style.display='';};
+let left=st.t,iv=null,endAt=0;
+const td=()=>{$('tm').textContent=left?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'終了！投票へ';};
+const stop=()=>{clearInterval(iv);iv=null;$('ts').textContent='スタート';};
+$('ts').onclick=()=>{if(iv){stop();return;}if(!left)left=st.t;endAt=Date.now()+left*1000;$('ts').textContent='止める';iv=setInterval(()=>{left=Math.max(0,Math.ceil((endAt-Date.now())/1000));td();if(!left){stop();navigator.vibrate&&navigator.vibrate([300,100,300]);}},250);};
+$('tr').onclick=()=>{stop();left=st.t;td();};
+pills('tP',[[60,'1分'],[180,'3分'],[300,'5分'],[420,'7分']],'t',()=>{stop();left=st.t;td();save();});
+draw();td();
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>カラオケ 1人何曲歌える？計算機｜人数と時間から曲数・待ち時間・1人いくら</title>
+<meta name="description" content="カラオケの人数と時間を入れると、全部で何曲・1人何曲歌えるか、自分の番まで何分待つかを計算。料金とフリータイムのどっちが得か、1曲あたりの値段も。みんなで何曲ずつ歌うか決めるときに。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/karaoke/">
+<link rel="stylesheet" href="../assets/common.css">
+</head>
+<body class="t-cinema">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🎤 カラオケ 1人何曲？<small>人数と時間から、曲数・待ち時間・料金</small></h1>
+
+  <div class="card">
+    <div class="row"><div><label class="f" for="n">人数</label><input type="number" id="n" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="h">時間（時間）</label><input type="number" id="h" min="0" step="0.5" inputmode="decimal"></div></div>
+    <label class="f">歌い方</label><div class="pills" id="mP"></div>
+    <div class="result"><div class="lbl">1人が歌えるのは</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+  </div>
+
+  <h2>料金とフリータイム</h2>
+  <div class="card">
+    <div class="row"><div><label class="f" for="p30">30分の料金（1人・円）</label><input type="number" id="p30" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="free">フリータイム（1人・円）</label><input type="number" id="free" min="0" step="1" inputmode="numeric"></div></div><div><label class="f" for="drink">ドリンク代など（1人・円）</label><input type="number" id="drink" min="0" step="1" inputmode="numeric"></div><div class="result"><div class="lbl">時間で払うと 1人</div><div class="big" id="big2">-</div><div class="sub" id="sub2"></div></div>
+    <div class="note">最初の金額は例です。お店・曜日・時間で大きく変わるので、行くお店の値段を入れてください。</div>
+  </div>
+
+  <h2>時間ごとの早見表</h2>
+  <div class="card"><div id="tbl"></div></div>
+
+  <section class="doc">
+    <h2>1曲は何分で考える？</h2>
+    <p>曲の長さは4分前後が多いですが、曲を選ぶ・拍手する・採点を見る時間が入るので、<b>1曲5分</b>で考えると実際に近くなります。採点をじっくり見るなら6分、1番だけでどんどん回すなら3分が目安です。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>たくさん歌いたいときは？</dt><dd>4人をこえると待ち時間が長くなります。2部屋に分ける、2人で一緒に歌う、1番だけにする、のどれかで回転が上がります。</dd>
+      <dt>1人2曲は歌いたい。何時間いる？</dt><dd>「人数×2曲×5分」です。6人なら60分、注文や準備の時間を入れて1時間半あると安心です。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../warikan-keisha/">傾斜割り勘 計算機<span>先輩は多め、後輩は少なめ</span></a>
+    <a href="../jinro/">人狼 役職の配分<span>人数を入れるだけ</span></a>
+    <a href="../nomihodai/">飲み放題 元取れる？<span>何杯で元が取れる？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='karaoke.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+let st=load({n:4,h:2,m:5,p30:300,free:1500,drink:500});
+function calc(){
+  const n=Math.max(1,Math.floor(st.n)),min=st.h*60,s=Math.floor(min/st.m),lo=Math.floor(s/n),ex=s%n;
+  $('big').innerHTML=`${lo}${ex?`〜${lo+1}`:''}<small> 曲</small>`;
+  $('sub').innerHTML=`全部で 約${s}曲 ・ 自分の番まで 約${(n-1)*st.m}分待ち`+(ex&&lo?`<br>${ex}人は1曲多く歌える`:'');
+  const tm=st.p30*Math.ceil(st.h*2)+st.drink,fr=st.free+st.drink,b=Math.min(tm,fr),per=s/n;
+  $('big2').innerHTML=`${yen(tm)}<small> 円</small>`;
+  $('sub2').innerHTML=(st.free?(tm<fr?`時間で払うほうが <b>${yen(fr-tm)}円安い</b>`:tm>fr?`フリータイムのほうが <b>${yen(tm-fr)}円安い</b>`:'フリータイムと同じ'):'')+(st.free&&st.p30?`<br>${Math.floor(st.free/st.p30)/2}時間をこえるならフリータイムが得`:'')+(per?`<br>1曲あたり 約${yen(b/per)}円 ・ 全員で ${yen(b*n)}円`:'');
+  $('tbl').innerHTML='<table class="t"><tr><th>人数</th>'+[1,2,3,5].map(h=>`<th>${h}時間</th>`).join('')+'</tr>'+[1,2,3,4,5,6,8,10].map(k=>`<tr class="${k===n?'hl':''}"><td>${k}人</td>`+[1,2,3,5].map(h=>`<td>${+(Math.floor(h*60/st.m)/k).toFixed(1)}曲</td>`).join('')+'</tr>').join('')+'</table><div class="note">1人あたりの平均の曲数です。</div>';
+  save();
+}
+bind(['n','h','p30','free','drink'],calc);
+pills('mP',[[3,'1番だけ（3分）'],[5,'ふつう（5分）'],[6,'採点も見る（6分）']],'m',calc);
+calc();
+</script>
+</body>
+</html>
