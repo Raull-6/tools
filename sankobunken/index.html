@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>参考文献 自動作成ツール｜日本語レポートの本・論文・Webサイトの書き方をそのまま出力</title>
+<meta name="description" content="レポートの参考文献を日本語の書式で自動作成。本はISBN、論文はDOIを入れると情報を自動で入力。本・論文・Webサイト・新聞に対応し、SIST02（理系でよく使う形）と、『』「」を使う形（文系でよく使う形）を切り替えられる。番号や並び順もまとめてコピー。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/sankobunken/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--text);font:inherit;font-size:14px;line-height:1.7}.hd2{display:flex;gap:8px;align-items:center}.hd2 input{flex:1;min-width:0}.hd2 .primary{flex:0 0 118px;padding:12px 4px;font-size:14px}.hd2 .x{flex:0 0 40px;padding:6px 0;background:none;color:var(--sub)}#adds{flex-wrap:wrap}#adds button{flex:1 0 45%}</style>
+</head>
+<body class="t-book">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>📚 参考文献メーカー<small>本・論文・サイトを、レポートの形に</small></h1>
+
+  <div class="card">
+    <label class="f">書き方</label><div class="pills" id="sP"></div>
+    <label class="f">並べ方</label><div class="pills" id="oP"></div>
+    <label class="f">番号</label><div class="pills" id="nP"></div>
+  </div>
+  <div class="card">
+    <label class="f" for="code">本の裏の「978…」の番号（ISBN）か、論文のDOI</label>
+    <div class="hd2"><input type="text" id="code" placeholder="978… か 10.…" autocomplete="off"><button class="primary" id="fetch">自動で入れる</button></div>
+    <div class="note" id="msg">見つからないときは、下から手で入れてください。</div>
+    <div class="btns" id="adds"></div>
+  </div>
+  <div id="list"></div>
+  <h2>できあがり</h2>
+  <div class="card"><textarea id="out" rows="9" readonly aria-label="できあがった参考文献"></textarea><div class="btns"><button class="primary" id="cp">全部コピー</button></div>
+  <div class="note">先生や学部から指定があるときは、そちらに合わせてください。</div></div>
+
+  <section class="doc">
+    <h2>2つの書き方のちがい</h2>
+    <table class="t">
+      <tr><th></th><th>例</th></tr>
+      <tr><td>SIST02</td><td>山田太郎. はじめての統計. 例出版, 2020.</td></tr>
+      <tr><td>『』「」の形</td><td>山田太郎（2020）『はじめての統計』例出版.</td></tr>
+    </table>
+    <p>SIST02は日本で作られた書き方の基準で、理系のレポートでよく使われます。大事なのは、<b>1つのレポートの中で同じ書き方にそろえること</b>です。</p>
+    <h2>どこを見れば情報がある？</h2>
+    <ul>
+      <li><b>本：</b>いちばん後ろのページ（奥付）。著者・出版社・発行年がまとまっています。</li>
+      <li><b>論文：</b>1ページ目の上か下。雑誌名・巻・号・ページが書いてあります。</li>
+      <li><b>Webサイト：</b>書いた人や組織、ページの題名、更新日、URL。それに自分が見た日も必要です。</li>
+    </ul>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>Webサイトに著者名がない</dt><dd>サイトを運営している会社や役所の名前を書きます。</dd>
+      <dt>Wikipediaを参考文献にしていい？</dt><dd>だめと言われる授業が多いです。ページの下にある出典をたどって、元の資料を読んで書くのがおすすめです。</dd>
+      <dt>引用と参考文献はどうちがう？</dt><dd>引用は、文章をそのまま「」で写すことです。その場所に番号や（著者名, 年）をつけて、最後の参考文献とつなげます。</dd>
+      <dt>入れた内容はどこかに送られる？</dt><dd>「自動で入れる」を押したときだけ、番号を本の情報（openBD）か論文の情報（Crossref）のサービスに送ります。ほかは、使っている端末の中だけに保存されます。</dd>
+    </dl>
+    <p class="note">確認した資料：<a href="https://www.lib.niigata-u.ac.jp/wp-content/uploads/2023/10/reference2021compact.pdf">新潟大学附属図書館の参考文献の書き方</a>（2つの書き方の例）</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../report-plan/">レポート 1日何文字？<span>締切から逆算</span></a>
+    <a href="../gosa/">実験の誤差計算<span>誤差の伝播と有効数字</span></a>
+    <a href="../sotsugyo-tani/">卒業単位 あと何単位？<span>1学期に何単位取ればいい？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sankobunken.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function copyBtn(id,get,label){$(id).onclick=()=>{const b=$(id);navigator.clipboard&&navigator.clipboard.writeText(get()).then(()=>{b.textContent='コピーした！';setTimeout(()=>b.textContent=label,1200);});};}
+const DAY=864e5,W='日月火水木金土';
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const I2=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const diff=(a,b)=>Math.round((b-a)/DAY);
+const J=d=>`${d.getMonth()+1}月${d.getDate()}日（${W[d.getDay()]}）`;
+const now=new Date(),T0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+
+const F={
+ book:['📕 本',{a:'著者（2人以上は「、」で区切る）',t:'本の題名',p:'出版社',y:'出版年',ed:'版（第2版 など）',tr:'訳者（翻訳の本だけ）',pg:'使ったページ（12-15 など）'},['a','t','p','y']],
+ paper:['📄 論文',{a:'著者（2人以上は「、」で区切る）',t:'論文の題名',j:'雑誌名',y:'出版年',v:'巻',n:'号',pg:'ページ（55-67 など）',doi:'DOI'},['a','t','j','y','pg']],
+ web:['🌐 Webサイト',{a:'書いた人・組織',t:'ページの題名',j:'サイト名',y:'更新日（わかれば 2026 や 2026-04-01）',u:'URL',d:'自分が見た日'},['a','t','u','d']],
+ news:['📰 新聞',{a:'書いた人（わかれば）',t:'記事の見出し',j:'新聞名',d:'日付',e:'朝刊・夕刊',pg:'面（ページ）'},['t','j','d']]};
+let st=load({s:'sist',o:'in',n:true,r:[{k:'book',a:'山田太郎、鈴木花子',t:'はじめての統計',p:'例出版',y:'2020',ed:'',tr:'',pg:''},{k:'web',a:'総務省統計局',t:'家計調査の結果',j:'統計局ホームページ',y:'2026',u:'https://www.stat.go.jp/',d:I2(T0)}]});
+const names=(s,j)=>(s||'').split(/[、,，;；\n]/).map(x=>x.trim()).filter(Boolean).join(j);
+const pp=s=>{s=(s||'').trim().replace(/[〜～ー–−]/g,'-').replace(/^pp?\.?\s*/i,'');return s?(/-/.test(s)?'p. ':'p. ')+s:'';};
+const J2=(a,j)=>a.filter(Boolean).join(j);
+function fmt(r){
+  const x={};for(const k in r)x[k]=String(r[k]||'').trim();
+  const end=s=>s.replace(/[.．]?$/,'.');
+  if(st.s==='sist'){
+    const a=names(x.a,', ');
+    if(x.k==='book')return end(J2([a,x.t,J2([x.tr&&names(x.tr,', ')+'訳',x.ed,x.p,x.y,pp(x.pg)],', ')],'. '));
+    if(x.k==='paper')return end(J2([a,x.t,x.j,J2([x.y,x.v&&'vol. '+x.v,x.n&&'no. '+x.n,pp(x.pg)],', ')],'. '))+(x.doi?` https://doi.org/${x.doi}.`:'');
+    if(x.k==='web')return end(J2([a,x.t&&`“${x.t}”`,x.j,x.y,J2([x.u,x.d&&`(参照 ${x.d})`],', ')],'. '));
+    return end(J2([a,x.t,J2([x.j,x.d,x.e,pp(x.pg)],', ')],'. '));
+  }
+  const y=x.y?`（${x.y}）`:'',a=names(x.a,'・');
+  if(x.k==='book')return end(`${a}${y}『${x.t}』${J2([x.tr&&names(x.tr,'・')+'訳',x.ed,x.p,pp(x.pg)],', ')}`);
+  if(x.k==='paper')return end(`${a}${y}「${x.t}」『${x.j}』${J2([(x.v?x.v+'巻':'')+(x.n?x.n+'号':''),pp(x.pg)],', ')}`)+(x.doi?` https://doi.org/${x.doi}.`:'');
+  if(x.k==='web')return end(`${a}${y}「${x.t}」${J2([x.j,x.u,x.d&&`(${x.d.replace(/-/g,'/')} 閲覧)`],', ')}`);
+  return end(`${a}「${x.t}」『${x.j}』${J2([x.d,x.e,pp(x.pg)],', ')}`);
+}
+function calc(){
+  let L=st.r.map(r=>[r,fmt(r)]);
+  if(st.o==='name')L.sort((a,b)=>(a[0].a||a[0].t||'').localeCompare(b[0].a||b[0].t||'','ja'));
+  $('out').value=L.map((x,i)=>(st.n?`[${i+1}] `:'')+x[1]).join('\n');
+  st.r.forEach((r,i)=>{const m=F[r.k][2].filter(k=>!String(r[k]||'').trim()),e=$('m'+i);if(e)e.textContent=m.length?`まだ入っていない：${m.map(k=>F[r.k][1][k].replace(/（.*/,'')).join('・')}`:'';});
+  save();
+}
+function render(){
+  $('list').innerHTML=st.r.map((r,i)=>`<div class="card"><div class="hd2"><b style="flex:1">${F[r.k][0]}</b><button data-x="${i}" class="x" aria-label="${F[r.k][0]}を消す">✕</button></div>${Object.entries(F[r.k][1]).map(([k,l])=>`<label class="f">${l}<input type="${k==='d'?'date':'text'}" value="${esc(r[k]||'')}" data-i="${i}" data-k="${k}"></label>`).join('')}<div class="note bad" id="m${i}"></div></div>`).join('');
+  $('list').querySelectorAll('input').forEach(e=>e.oninput=()=>{st.r[e.dataset.i][e.dataset.k]=e.value;calc();});
+  $('list').querySelectorAll('.x').forEach(b=>b.onclick=()=>{st.r.splice(+b.dataset.x,1);render();});
+  calc();
+}
+$('adds').innerHTML=Object.keys(F).map(k=>`<button data-k="${k}">＋ ${F[k][0]}</button>`).join('');
+$('adds').querySelectorAll('button').forEach(b=>b.onclick=()=>{const r={k:b.dataset.k};if(r.k==='web')r.d=I2(T0);st.r.push(r);render();$('list').lastElementChild.scrollIntoView({behavior:'smooth',block:'center'});});
+$('fetch').onclick=async()=>{
+  const c=$('code').value.normalize('NFKC').trim(),m=$('msg'),isbn=c.replace(/[-\s]/g,''),doi=(c.match(/10\.\d{4,}\/\S+/)||[])[0];
+  if(!doi&&!/^(\d{13}|\d{9}[\dXx])$/.test(isbn)){m.textContent='ISBN（978から始まる13けた）か、DOI（10.から始まる）を入れてください。';return;}
+  m.textContent='探しています…';
+  try{
+    if(doi){
+      const q=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi));if(!q.ok)throw 0;
+      const x=(await q.json()).message,jp=s=>/[ぁ-んァ-ヶ一-龠]/.test(s);
+      st.r.push({k:'paper',a:(x.author||[]).map(p=>p.name||(jp((p.family||'')+(p.given||''))?`${p.family||''}${p.given||''}`:`${p.given||''} ${p.family||''}`.trim())).join('、'),t:(x.title||[''])[0].replace(/<[^>]+>/g,''),j:(x['container-title']||[''])[0],y:String((((x.issued||{})['date-parts']||[[]])[0]||[])[0]||''),v:x.volume||'',n:x.issue||'',pg:x.page||'',doi});
+    }else{
+      const x=(await (await fetch('https://api.openbd.jp/v1/get?isbn='+isbn)).json())[0];if(!x)throw 0;
+      const s=x.summary,A=(((x.onix||{}).DescriptiveDetail||{}).Contributor||[]).map(p=>[(((p.PersonName||{}).content)||'').replace(/[,，\s　]+/g,'').replace(/\d{4}-?(\d{4})?-?$/,''),(p.ContributorRole||[]).join()]),au=A.filter(p=>!/B06/.test(p[1])).map(p=>p[0]).filter(Boolean),tr=A.filter(p=>/B06/.test(p[1])).map(p=>p[0]).filter(Boolean);
+      st.r.push({k:'book',a:au.length?au.join('、'):(s.author||'').replace(/[／/](著|編|訳|監修).*$/,''),t:s.title||'',p:s.publisher||'',y:((s.pubdate||'').match(/\d{4}/)||[''])[0],ed:'',tr:tr.join('、'),pg:''});
+    }
+    m.textContent='入れました。まちがいがないか、下で確認してください。';$('code').value='';render();
+  }catch(e){m.textContent='見つかりませんでした。下のボタンから手で入れてください。';}
+};
+pills('sP',[['sist','SIST02（理系）'],['jp','『』「」の形（文系）']],'s',calc);
+pills('oP',[['in','入れた順'],['name','著者の名前順']],'o',calc);
+pills('nP',[[true,'[1] をつける'],[false,'つけない']],'n',calc);
+copyBtn('cp',()=>$('out').value,'全部コピー');
+render();
+</script>
+</body>
+</html>

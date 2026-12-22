@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>スマホ 2年返却と買い切り どっちが得？計算機｜「実質〇円」の本当の総額</title>
+<meta name="description" content="スマホの「2年後に返却で実質〇円」と、買い切りはどっちが安いかを計算。月々の支払いに、返却のときの利用料（最大22,000円）や故障の費用、買い切りを売ったときの値段まで入れて、1か月あたりの本当の値段を比べる。iPhone・AndroidどちらもOK。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/sumaho-henkyaku/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.t-note h1 small{display:block;margin:4px 0 0}</style>
+</head>
+<body class="t-note">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>📱 2年返却 vs 買い切り<small>「実質〇円」の本当の値段は？</small></h1>
+
+  <div class="card">
+    <h2 style="margin-top:0">A：2年で返す</h2>
+    <div class="row"><div><label class="f" for="am">毎月の機種代（円）</label><input type="number" id="am" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="an">払う回数</label><input type="number" id="an" min="0" step="1" inputmode="numeric"></div></div><div class="row"><div><label class="f" for="ah">最初に払うお金（円）</label><input type="number" id="ah" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="af">返すときの利用料（円）</label><input type="number" id="af" min="0" step="1" inputmode="numeric"></div></div>
+    <label class="f">返したあと</label><div class="pills" id="nP"></div>
+    <label class="f">画面割れなどの故障</label><div class="pills" id="bP"></div>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">B：買い切り</h2>
+    <div><label class="f" for="bp">機種の値段（円・メーカーや家電量販店の価格）</label><input type="number" id="bp" min="0" step="1" inputmode="numeric"></div><div class="row"><div><label class="f" for="s2">2年後に売れる値段（円）</label><input type="number" id="s2" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="s4">長く使ったあとの値段（円）</label><input type="number" id="s4" min="0" step="1" inputmode="numeric"></div></div>
+    <label class="f">長く使うなら何年？</label><div class="pills" id="lP"></div>
+    <div class="note">売れる値段は、2年前・4年前の同じシリーズが、中古のお店でいくらで買い取られているかを見ると近くなります。</div>
+  </div>
+  <div class="card">
+    <div class="result"><div class="lbl">いちばん安いのは</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="more"></div><div id="be"></div>
+    <div class="note">機種代だけの比較です。通信料金、乗り換えの割引、修理の保険は入っていません。</div>
+  </div>
+
+  <section class="doc">
+    <h2>「実質〇円」で見落としやすいもの</h2>
+    <ul>
+      <li><b>返すときの利用料。</b>2026年に入って、大手の会社では、返すときに最大22,000円の利用料がかかる形になりました。同じ会社で次の機種に買い替えると、なしになることが多いです。</li>
+      <li><b>故障したときのお金。</b>画面割れなどがあると、別に最大22,000円かかることがあります。</li>
+      <li><b>返し忘れ。</b>返す時期を過ぎると、残りの支払いが続きます。カレンダーに入れておきましょう。</li>
+      <li><b>手元に残らない。</b>買い切りなら、売ったり、家族にあげたり、予備に使ったりできます。</li>
+    </ul>
+    <h2>どんな人に向いてる？</h2>
+    <p><b>2年ごとに、同じ会社で新しい機種にする人</b>は返却が向いています。<b>3年以上使う人、会社をよく変える人</b>は、買い切りのほうが安くなりやすいです。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>「1円」の機種ならどっち？</dt><dd>毎月の機種代に「総額÷回数」を入れて比べてください。安くても、返すときの利用料がかかると、合計は2万円をこえることがあります。</dd>
+      <dt>利用料はどの会社も同じ？</dt><dd>会社・機種・申し込んだ時期で変わります。店頭で「返すときに全部でいくらかかりますか」と聞くのが確実です。</dd>
+    </dl>
+    <p class="note">確認した資料：各社の返却プログラムを比べた記事（2026年12月に確認）。金額は、申し込む前に会社の公式ページで確認してください。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../giga/">ギガ残り 1日何GB？<span>リセット日まで</span></a>
+    <a href="../subsc/">サブスク 合計 年間いくら？<span>毎月の固定費を見直す</span></a>
+    <a href="../mobile-battery/">モバイルバッテリー 計算<span>飛行機に持ち込める？</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sumaho-henkyaku.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+let st=load({am:3000,an:23,ah:0,af:22000,nx:'other',br:0,bp:140000,s2:65000,s4:25000,ly:4});
+function calc(){
+  const fee=st.nx==='same'?0:st.af,A=st.ah+st.am*st.an+fee+st.br,B=st.bp-st.s2,C=st.bp-st.s4;
+  const o=[['A 2年で返す',A,24],['B 2年使って売る',B,24],[`B ${st.ly}年使う`,C,st.ly*12]].map(x=>[...x,x[1]/x[2]]),m=o.reduce((a,b)=>b[3]<a[3]?b:a),mx=Math.max(...o.map(x=>x[3]),1);
+  $('big').innerHTML=`<span style="font-size:.75em">${m[0]}</span>`;
+  $('sub').innerHTML=`1か月 約<b>${yen(m[3])}円</b>`+(m!==o[0]?` ・ 返却より月${yen(o[0][3]-m[3])}円、2年で${yen((o[0][3]-m[3])*24)}円 安い`:` ・ 2年で売るより${yen(B-A)}円 安い`);
+  $('more').innerHTML=o.map(x=>`<div class="bar"><span>${x[0]}</span><i style="width:${Math.max(0,x[3])/mx*38}%"></i><b>月${yen(x[3])}円</b></div>`).join('')+`<table class="t"><tr><th></th><th>払う合計</th><th>売れる値段</th><th>差し引き</th></tr><tr><td>A 2年で返す</td><td>${yen(A)}円</td><td>なし</td><td><b>${yen(A)}円</b></td></tr><tr><td>B 2年で売る</td><td>${yen(st.bp)}円</td><td>${yen(st.s2)}円</td><td><b>${yen(B)}円</b></td></tr><tr><td>B ${st.ly}年使う</td><td>${yen(st.bp)}円</td><td>${yen(st.s4)}円</td><td><b>${yen(C)}円</b></td></tr></table>`;
+  const p=st.bp-A;
+  $('be').innerHTML=`<div class="note">${p<=0?'この条件だと、売れる値段が0円でも買い切りのほうが安いです。':`2年後に <b>${yen(p)}円より高く売れる</b>なら買い切り、それより安いなら返却が得です。`}</div>`;
+  save();
+}
+bind(['am','an','ah','af','bp','s2','s4'],calc);
+pills('nP',[['other','会社を変える・買わない'],['same','同じ会社で買い替え']],'nx',calc);
+pills('bP',[[0,'なし'],[22000,'あり（＋22,000円）']],'br',calc);
+pills('lP',[[3,'3年'],[4,'4年'],[5,'5年']],'ly',calc);
+calc();
+</script>
+</body>
+</html>

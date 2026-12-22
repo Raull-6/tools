@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>バイトの税金 いくら戻る？計算機｜掛け持ち・途中で辞めた学生の還付金（令和8年分）</title>
+<meta name="description" content="バイトの給料から引かれた所得税が、確定申告でいくら戻るかを計算。源泉徴収票の「支払金額」と「源泉徴収税額」を入れるだけ。掛け持ち、年の途中で辞めた、年末調整をしていない学生に。令和8年分（2026年）と令和7年分（2025年）に対応。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/zei-modoru/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.it{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}.it .hd{display:flex;gap:6px}.it .hd button{flex:0 0 40px;padding:0;background:none;color:var(--sub)}ol{padding-left:1.4em}</style>
+</head>
+<body class="t-rice">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>💰 バイトの税金 いくら戻る？<small>源泉徴収票の数字を入れるだけ</small></h1>
+
+  <div class="card">
+    <label class="f">いつの給料？</label><div class="pills" id="yP"></div>
+    <label class="f">学生？（高校・大学・一部の専門学校など）</label><div class="pills" id="gP"></div>
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ バイト先を追加</button></div>
+    <div><label class="f" for="sha">自分で払った社会保険料（円・国民年金など）</label><input type="number" id="sha" min="0" step="1" inputmode="numeric"></div>
+    <div class="note">源泉徴収票にのっている社会保険料と、自分で払った国民年金・国民健康保険の合計です。なければ0で。</div>
+  </div>
+
+  <div class="card">
+    <div class="result"><div class="lbl">戻ってくる所得税</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="more"></div>
+    <div class="note">給料だけの人の目安です。ほかの収入や控除があると変わります。最後の金額は、国税庁の「確定申告書等作成コーナー」で確認してください。</div>
+  </div>
+
+  <section class="doc">
+    <h2>どうして戻ってくるの？</h2>
+    <p>バイト先は、「この給料が1年続いたら」と考えて毎月の税金を先に引いています。学生のように年の合計が少ない人は、<b>引かれすぎていることが多い</b>です。年末調整をしたバイト先の分は調整ずみですが、2つ目のバイト先や、途中で辞めたバイト先の分はそのままなので、自分で申告すると戻ります。</p>
+    <h2>所得税がかからない年収の目安（給料だけの人）</h2>
+    <table class="t">
+      <tr><th></th><th>2026年の給料</th><th>2025年の給料</th></tr>
+      <tr><td>ふつうの人</td><td>178万円まで</td><td>160万円まで</td></tr>
+    </table>
+    <p>これは<b>本人の所得税だけ</b>の話です。親の扶養、住民税、社会保険には別のラインがあります。</p>
+    <h2>申告のしかた</h2>
+    <ol>
+      <li>全部のバイト先から「源泉徴収票」をもらう（辞めたところにも頼めます）</li>
+      <li>国税庁の「確定申告書等作成コーナー」をスマホで開く</li>
+      <li>源泉徴収票の数字と、振り込んでほしい自分の口座を入れる</li>
+      <li>マイナンバーカードで送信（印刷して税務署に出してもOK）</li>
+    </ol>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>いつまでにやればいい？</dt><dd>戻してもらうだけの申告は、次の年の1月1日から5年間できます。2026年の分なら2027年1月1日からで、3月15日を過ぎても大丈夫です。</dd>
+      <dt>源泉徴収税額が0円なら？</dt><dd>所得税は引かれていないので、戻るお金もありません。</dd>
+      <dt>申告すると親に影響する？</dt><dd>申告したから収入が増えるわけではないので、申告そのもので扶養から外れることはありません。ただし、掛け持ちの合計が扶養のラインをこえていれば、影響があります。</dd>
+      <dt>税金を多く払う結果になったら？</dt><dd>申告が必要なケースかもしれません。税務署か、国税庁の電話相談で確認してください。</dd>
+    </dl>
+    <p class="note">確認した資料：国税庁 <a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm">基礎控除</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm">給与所得控除</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1175.htm">勤労学生控除</a>・<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm">還付申告</a>（2026年12月に確認）</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../fuyou/">扶養内 あと何時間働ける？<span>年収の壁まで</span></a>
+    <a href="../baito-yukyu/">バイトの有給 何日もらえる？<span>週の出勤日数から</span></a>
+    <a href="../payday/">給料日まで 1日いくら使える？<span>残高から毎日の予算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='zei-modoru.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function copyBtn(id,get,label){$(id).onclick=()=>{const b=$(id);navigator.clipboard&&navigator.clipboard.writeText(get()).then(()=>{b.textContent='コピーした！';setTimeout(()=>b.textContent=label,1200);});};}
+
+let st=load({yr:'2026',g:true,sha:0,rows:[{n:'バイト先1',a:800000,t:0,c:true},{n:'バイト先2',a:400000,t:15000,c:false}]});
+// 給与所得控除を引いたあとの金額
+function kyuyo(s,y){
+  const min=y==='2026'?740000:650000,lim=y==='2026'?2200000:1900000;
+  if(s<=lim)return Math.max(0,s-min);
+  if(s<6600000){const f=Math.floor(s/4000)*4000;return Math.max(lim-min,Math.floor(f<=3600000?f*0.7-80000:f*0.8-440000));}
+  return s<=8500000?Math.floor(s*0.9-1100000):s-1950000;
+}
+const pick=(v,t)=>t.find(x=>v<=x[0])[1];
+const kiso=(g,y)=>pick(g,(y==='2026'?[[4890000,1040000],[6550000,670000],[23500000,620000]]:[[1320000,950000],[3360000,880000],[4890000,680000],[6550000,630000],[23500000,580000]]).concat([[24000000,480000],[24500000,320000],[25000000,160000],[Infinity,0]]));
+function zei(k){const r=[[1950000,.05,0],[3300000,.1,97500],[6950000,.2,427500],[9000000,.23,636000],[18000000,.33,1536000],[40000000,.4,2796000],[Infinity,.45,4796000]].find(x=>k<x[0]+(x[0]===Infinity?0:0));return Math.floor(k*r[1]-r[2]);}
+function tax(sum,y,g,sha){
+  const s=kyuyo(sum,y),kin=g&&s>0&&s<=(y==='2026'?890000:850000)?270000:0,ki=kiso(s,y);
+  const k=Math.floor(Math.max(0,s-ki-kin-sha)/1000)*1000,b=zei(k);
+  return {s,ki,kin,k,t:Math.floor(b*1.021)};
+}
+function calc(){
+  const sum=st.rows.reduce((a,r)=>a+r.a,0),wh=st.rows.reduce((a,r)=>a+r.t,0),x=tax(sum,st.yr,st.g,st.sha),d=wh-x.t;
+  $('big').innerHTML=wh===0&&d>=0?'0<small> 円</small>':d>=0?`<span class="good">${yen(d)}</span><small> 円</small>`:`−${yen(-d)}<small> 円</small>`;
+  $('sub').innerHTML=wh===0&&d>=0?'所得税は引かれていないので、戻るお金もありません':d>0?`${+st.yr+1}年1月1日から5年間、申告できます`:d===0?'ちょうどなので、戻るお金はありません':'<span class="bad">足りない計算です。申告が必要か確認してください</span>';
+  $('more').innerHTML=`<table class="t"><tr><td>給料の合計</td><td><b>${yen(sum)}円</b></td></tr><tr><td>給与所得控除のあと</td><td>${yen(x.s)}円</td></tr><tr><td>基礎控除</td><td>−${yen(x.ki)}円</td></tr>${x.kin?`<tr><td>勤労学生控除</td><td>−${yen(x.kin)}円</td></tr>`:''}${st.sha?`<tr><td>社会保険料</td><td>−${yen(st.sha)}円</td></tr>`:''}<tr><td>税金がかかる金額</td><td>${yen(x.k)}円</td></tr><tr class="hl"><td>本当の所得税（1年分）</td><td><b>${yen(x.t)}円</b></td></tr><tr><td>引かれていた所得税</td><td><b>${yen(wh)}円</b></td></tr></table>`;
+  save();
+}
+function render(){
+  $('list').innerHTML=st.rows.map((r,i)=>`<div class="it"><div class="hd"><input type="text" value="${esc(r.n)}" data-i="${i}" data-k="n" aria-label="バイト先の名前"><button data-x="${i}" aria-label="${esc(r.n)}を消す">✕</button></div><div class="row"><div><label class="f">支払金額（円）<input type="number" min="0" inputmode="numeric" value="${r.a}" data-i="${i}" data-k="a"></label></div><div><label class="f">源泉徴収税額（円）<input type="number" min="0" inputmode="numeric" value="${r.t}" data-i="${i}" data-k="t"></label></div></div></div>`).join('');
+  $('list').querySelectorAll('input').forEach(el=>el.oninput=()=>{const k=el.dataset.k;st.rows[el.dataset.i][k]=k==='n'?el.value:Math.max(0,+el.value||0);calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.rows.splice(+b.dataset.x,1);render();});
+  calc();
+}
+pills('yP',[['2026','2026年（令和8年）'],['2025','2025年（令和7年）']],'yr',calc);
+pills('gP',[[true,'学生'],[false,'学生じゃない']],'g',calc);
+bind(['sha'],calc);
+$('add').onclick=()=>{st.rows.push({n:`バイト先${st.rows.length+1}`,a:0,t:0});render();};
+render();
+</script>
+</body>
+</html>

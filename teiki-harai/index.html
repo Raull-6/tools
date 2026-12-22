@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>定期券 払い戻し 計算｜いくら戻る？いつまでに返すと得？</title>
+<meta name="description" content="定期券を途中でやめたらいくら戻るかを計算。1か月・3か月・6か月定期の値段と使い始めた日を入れると、戻る金額と「あと何日以内に返すと得か」がわかる。使い始めて7日以内の計算にも対応。引越し・退職・休学・春休みに。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/teiki-harai/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.tip{border-left:4px solid #e8a21c;background:rgba(232,162,28,.12);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px;line-height:1.7}</style>
+</head>
+<body class="t-ny">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🚃 定期券の払い戻し<small>いくら戻る？いつまでに返す？</small></h1>
+
+  <div class="card">
+    <label class="f">持っている定期</label><div class="pills" id="kP"></div>
+    <div class="row"><div><label class="f" for="p1">1か月定期の値段（円）</label><input type="number" id="p1" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="p3">3か月定期の値段（円）</label><input type="number" id="p3" min="0" step="1" inputmode="numeric"></div></div>
+    <div id="p6w"><div><label class="f" for="p6">6か月定期の値段（円）</label><input type="number" id="p6" min="0" step="1" inputmode="numeric"></div></div>
+    <div class="row"><div><label class="f" for="s">使い始めの日</label><input type="date" id="s"></div><div><label class="f" for="r">返す日</label><input type="date" id="r"></div></div><div class="row"><div><label class="f" for="f">片道の運賃（円）</label><input type="number" id="f" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="fee">手数料（円）</label><input type="number" id="fee" min="0" step="1" inputmode="numeric"></div></div>
+    <div class="note">値段は、鉄道会社のサイトや乗換アプリの「定期代」で、同じ区間を調べると出ます。</div>
+  </div>
+  <div class="card">
+    <div class="result"><div class="lbl">戻ってくるお金</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="tip"></div><div id="more"></div>
+    <div class="note">JR・近鉄などで使われている計算のしかたです。会社によって違うことがあるので、最後は窓口で確認してください。新幹線の定期は対象外です。</div>
+  </div>
+
+  <section class="doc">
+    <h2>日割りでは戻らない</h2>
+    <p>定期の払い戻しは<b>1か月単位</b>です。1日でも次の月に入ると、1か月使ったことになります。だから、<b>区切りの日までに返す</b>のがいちばん大事です。返す日も「使った日」に数えます。</p>
+    <h2>計算のしかた</h2>
+    <p>買った値段 −（使った月数の定期代）− 手数料220円。使った月数の定期代は、1か月定期と3か月定期を組み合わせて計算します（5か月なら、3か月＋1か月×2）。割引の少ない短い定期で計算し直すので、思ったより戻らないことがあります。</p>
+    <h2>使い始めて7日以内なら</h2>
+    <p>1日1往復したものとして、ふつうの運賃で計算します。まちがえて買ったときは、7日以内に返せば損が少なくてすみます。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>残り1か月を切ったら？</dt><dd>戻るお金はありません。1か月定期も、8日目からは戻りません。</dd>
+      <dt>どこで返せる？</dt><dd>その定期を売っている会社の窓口です。本人が確認できるもの（学生証や免許証など）を持っていきましょう。スマホの定期は、アプリでできることが多いです。</dd>
+      <dt>区間を変えたいだけのときは？</dt><dd>同じ会社で買い直すなら、10日単位の別の計算になって、戻るお金が増えることがあります。払い戻す前に、窓口で「区間変更で」と伝えてください。</dd>
+      <dt>通学定期も同じ？</dt><dd>計算のしかたは同じです。上の値段に、通学定期の値段を入れてください。</dd>
+    </dl>
+    <p class="note">確認した資料：<a href="https://www.jr-odekake.net/icoca/mobileicoca/use/commute/repayment">JR西日本</a>・<a href="https://www.kintetsu.co.jp/gyoumu/teiki/teiki_etc.html">近鉄</a>の払い戻しの案内（2026年12月に確認）</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../taishoku-yukyu/">退職日と有給消化<span>最後に出勤する日は？</span></a>
+    <a href="../hikkoshi-todo/">引越し やることリスト<span>引越し日から逆算</span></a>
+    <a href="../subsc/">サブスク 合計 年間いくら？<span>毎月の固定費を見直す</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='teiki-harai.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+const DAY=864e5,W='日月火水木金土';
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const I2=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const diff=(a,b)=>Math.round((b-a)/DAY);
+const J=d=>`${d.getMonth()+1}月${d.getDate()}日（${W[d.getDay()]}）`;
+const now=new Date(),T0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+
+const addM=(d,n)=>{const t=new Date(d.getFullYear(),d.getMonth()+n,1),L=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();return new Date(t.getFullYear(),t.getMonth(),Math.min(d.getDate(),L));};
+let st=load({k:6,p1:10000,p3:28500,p6:54000,s:I2(plus(T0,-80)),r:I2(T0),f:240,fee:220});
+const price=()=>st['p'+st.k],used=m=>Math.floor(m/3)*st.p3+(m%3)*st.p1;
+// 31日始まりなどで同じ日がない月は、その月の最後の日まで
+const endOf=(s,m)=>{const e=addM(s,m);return e.getDate()<s.getDate()?e:plus(e,-1);};
+// 戻る金額 [円, 説明]
+function back(s,r){
+  const P=price(),n=diff(s,r)+1;
+  if(n<=0)return [Math.max(0,P-st.fee),'使い始める前',0];
+  if(r>endOf(s,st.k))return [0,'期限が切れています',st.k];
+  if(n<=7&&st.f)return [Math.max(0,P-st.f*2*n-st.fee),`7日以内（${n}日分の往復）`,0];
+  let m=1;while(r>endOf(s,m))m++;
+  return [m>=st.k?0:Math.max(0,P-used(m)-st.fee),`${m}か月使った計算`,m];
+}
+function calc(){
+  if($('s').value)st.s=$('s').value;if($('r').value)st.r=$('r').value;
+  $('p6w').style.display=st.k===6?'':'none';
+  const s=D(st.s),r=D(st.r),[v,t,m]=back(s,r),E=endOf(s,st.k),n=diff(s,r)+1;
+  $('big').innerHTML=`${yen(v)}<small> 円</small>`;
+  $('sub').innerHTML=`${t}　期限は${E.getFullYear()}年${J(E)}`;
+  let tip='';
+  if(n>0&&r<=E){
+    const cut=n<=7?plus(s,6):endOf(s,m),nx=back(s,plus(cut,1))[0];
+    if(v>nx)tip=`<b>${J(cut)}まで</b>なら同じ計算です。1日過ぎると、戻るお金が <b class="bad">${yen(v-nx)}円 減ります</b>。`;
+    else if(!v)tip='もう戻るお金はありません。期限まで使いましょう。';
+    if(n<=7)tip=`7日目（${J(cut)}）までは1日ごとに${yen(st.f*2)}円ずつ減ります。8日目からは${yen(nx)}円です。`;
+    const pv=n>7&&m>1?back(s,endOf(s,m-1)):null;
+    if(pv&&diff(endOf(s,m-1),r)<=5&&pv[0]>v)tip+=`<br>（${J(endOf(s,m-1))}までなら ${yen(pv[0])}円でした）`;
+  }
+  $('tip').innerHTML=tip?`<div class="tip">${tip}</div>`:'';
+  const rows=[];if(st.f)rows.push([s,plus(s,6),null]);
+  for(let i=1;i<=st.k;i++)rows.push([i===1?(st.f?plus(s,7):s):plus(endOf(s,i-1),1),endOf(s,i),back(s,endOf(s,i))[0]]);
+  $('more').innerHTML=`<table class="t"><tr><th>返す日</th><th>戻るお金</th></tr>${rows.map(([a,b,x])=>`<tr class="${r>=a&&r<=b?'hl':''}"><td>${J(a)}〜${J(b)}</td><td><b>${x===null?`${yen(back(s,b)[0])}〜${yen(back(s,a)[0])}`:yen(x)}円</b></td></tr>`).join('')}</table>`;
+  save();
+}
+bind(['p1','p3','p6','f','fee'],calc);
+['s','r'].forEach(i=>{$(i).value=st[i];$(i).onchange=calc;});
+pills('kP',[[1,'1か月'],[3,'3か月'],[6,'6か月']],'k',calc);
+calc();
+</script>
+</body>
+</html>

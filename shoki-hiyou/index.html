@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>賃貸 初期費用 見積もりチェック｜高い項目・外せるか聞ける項目がわかる</title>
+<meta name="description" content="賃貸の初期費用の見積もりを入れると、敷金・礼金・仲介手数料・保証会社・火災保険・鍵交換・消毒・24時間サポートを1つずつチェック。上限をこえていないか、外せるか聞ける項目はどれか、いくら下がる可能性があるかを計算。不動産屋さんへの質問文も作れる。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/shoki-hiyou/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.ln{display:grid;grid-template-columns:1fr 130px;gap:2px 8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.ln input{padding:8px;font-size:15px;text-align:right}.ln .note{grid-column:1/3;margin:0}.ln .note:empty{display:none}textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--text);font:inherit;font-size:14px;line-height:1.6}</style>
+</head>
+<body class="t-warm">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🔑 初期費用チェック<small>その見積もり、高い項目はどれ？</small></h1>
+
+  <div class="card">
+    <div class="row"><div><label class="f" for="rent">家賃（円）</label><input type="number" id="rent" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="kan">管理費・共益費（円）</label><input type="number" id="kan" min="0" step="1" inputmode="numeric"></div></div>
+    <label class="f" for="day">入居する日</label><input type="date" id="day">
+  </div>
+
+  <h2>見積書の金額</h2>
+  <div class="card"><div class="note" style="margin-top:0">見積書を見ながら入れてください。ない項目は0で。</div><div id="list"></div></div>
+
+  <div class="card">
+    <div class="result"><div class="lbl">初期費用の合計</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="ask"></div>
+    <div class="note">相場は目安です。物件や地域で変わり、貸す側の条件で外せない項目もあります。</div>
+  </div>
+
+  <h2>不動産屋さんへの質問文</h2>
+  <div class="card"><textarea id="mail" rows="11" aria-label="質問文"></textarea><div class="btns"><button class="primary" id="cp">文面をコピー</button></div></div>
+
+  <section class="doc">
+    <h2>交渉は「申し込む前」に</h2>
+    <p>審査や契約が進んでからだと、変えてもらうのは難しくなります。<b>申し込む前に、内訳がわかる見積書をもらって</b>、わからない項目を聞くのがいちばんです。「高いから安くして」より、「これは必ず入るものですか？」と聞くほうが答えてもらいやすいです。</p>
+    <h2>仲介手数料の上限</h2>
+    <p>住むための部屋の場合、不動産屋さんが借りる人から受け取れるのは、<b>原則「家賃の0.55か月分」まで</b>です（税込）。依頼を受けるときに借りる人が承諾していれば、1.1か月分まで受け取れます。管理費は計算に入りません。1か月分と書いてあったら、「承諾した場合の金額ですか？」と聞いてみる価値があります。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>初期費用は家賃の何か月分？</dt><dd>4〜6か月分くらいが目安です。敷金・礼金がない部屋なら、もっと少なくなります。</dd>
+      <dt>火災保険は自分で選べる？</dt><dd>条件（借家人賠償責任がついているなど）を満たせば、自分で入ってよい場合があります。契約の前に確認してください。</dd>
+      <dt>鍵の交換は断れる？</dt><dd>前の人の合鍵が残っている心配があるので、交換自体はしておくほうが安全です。だれが払うかは契約の内容によります。</dd>
+      <dt>敷金0円の部屋は得？</dt><dd>入るときは安いですが、退去のときに費用をまとめて請求されることがあります。契約書の退去費用のところを見ておきましょう。</dd>
+    </dl>
+    <p class="note">確認した資料：東京都・大阪府の仲介手数料の案内（国の報酬の告示にもとづくもの）。相場は不動産会社の解説記事を参考にしています。</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../taikyo/">退去費用チェック<span>今の部屋の請求、高くない？</span></a>
+    <a href="../shinseikatsu/">新生活 家電・家具 予算<span>そろえるといくら？</span></a>
+    <a href="../hikkoshi-todo/">引越し やることリスト<span>引越し日から逆算</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='shoki-hiyou.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function copyBtn(id,get,label){$(id).onclick=()=>{const b=$(id);navigator.clipboard&&navigator.clipboard.writeText(get()).then(()=>{b.textContent='コピーした！';setTimeout(()=>b.textContent=label,1200);});};}
+
+const I=[['shiki','敷金'],['rei','礼金'],['chu','仲介手数料（税込）'],['mae','前家賃（翌月分）'],['hi','日割り家賃'],['ho','保証会社'],['ka','火災保険（2年分）'],['kagi','鍵の交換'],['sho','消毒・消臭・抗菌'],['sup','24時間サポート'],['jimu','書類作成・事務手数料'],['oth','その他']];
+const n0=new Date();n0.setDate(n0.getDate()+30);
+let st=load({rent:60000,kan:4000,day:`${n0.getFullYear()}-${String(n0.getMonth()+1).padStart(2,'0')}-${String(n0.getDate()).padStart(2,'0')}`,v:{shiki:60000,rei:60000,chu:66000,mae:64000,hi:0,ho:32000,ka:20000,kagi:22000,sho:16500,sup:16500,jimu:0,oth:0}});
+// [段階 0=OK 1=聞いてみる 2=高い, 下がるかもしれない額, 説明, 質問]
+function judge(k,v){
+  const R=st.rent,T=R+st.kan,x=v/(R||1),f=x.toFixed(1);
+  if(!v)return null;
+  const over=(lim,t,q)=>[2,v-lim,t,q];
+  switch(k){
+    case'shiki':return x>2?over(R*2,`家賃の${f}か月分。0〜2か月分が目安なので高め`,'敷金を下げることはできますか'):[0,0,`家賃の${f}か月分。退去のとき、費用を引いて戻るお金`];
+    case'rei':return x>1.05?over(R,`家賃の${f}か月分。1か月分が目安なので高め`,'礼金を下げることはできますか'):[1,v,`家賃の${f}か月分。戻らないお金。空室が長い部屋なら下がることも`,'礼金の相談はできますか'];
+    case'chu':return x>1.101?over(R*1.1,`家賃の${x.toFixed(2)}か月分。<b>上限（1.1か月分）をこえています</b>`,'上限の家賃1.1か月分をこえているようですが、計算の内訳を教えてください'):x>0.551?[1,v-R*0.55,`家賃の${x.toFixed(2)}か月分。原則は0.55か月分で、承諾した場合だけ1.1か月分まで`,'原則は家賃の0.55か月分と聞きましたが、0.55か月分にしていただけますか']:[0,0,`家賃の${x.toFixed(2)}か月分。原則の上限（0.55か月分）以内`];
+    case'mae':return v>T*1.02?over(T,'家賃＋管理費より多い。何か月分か確認を','前家賃は何か月分ですか'):[0,0,'家賃＋管理費の1か月分'];
+    case'hi':{const p=pro();return v>p*1.1+100?over(p,`入居日から計算すると 約${yen(p)}円`,`日割り家賃を計算すると約${yen(p)}円になりますが、内訳を教えてください`):[0,0,`入居日から計算すると 約${yen(p)}円`];}
+    case'ho':return v>T*1.02?over(T,'家賃＋管理費の1か月分より多い。0.5〜1か月分が目安','保証会社はほかに選べますか。更新料もかかりますか'):[0,0,`家賃＋管理費の${(v/(T||1)).toFixed(1)}か月分。必須の部屋が多い。毎年の更新料も確認を`];
+    case'ka':return v>25000?over(20000,'2年で1.5〜2.5万円が目安なので高め','同じ条件の保険に自分で入ることはできますか'):[1,Math.max(0,v-10000),'相場の範囲。自分で選べるなら、もっと安くなることも','火災保険は自分で選んで入ることはできますか'];
+    case'kagi':return v>33000?over(22000,'1〜3万円が目安なので高め','鍵の種類と、交換費用の内訳を教えてください'):[0,0,'1〜3万円が目安。防犯のために必要な費用'];
+    case'sho':return [1,v,'つけなくてもいいことがある項目','消毒・消臭は必ず必要ですか。外すことはできますか'];
+    case'sup':return [1,v,'つけなくてもいいことがある項目。保険や保証会社と内容が重なることも','24時間サポートは必ず必要ですか。外すことはできますか'];
+    case'jimu':return [1,v,'仲介手数料とは別の費用。何の費用か確認を','書類作成・事務手数料は何の費用ですか。仲介手数料とは別に必要ですか'];
+    default:return [1,0,'何の費用か確認を','その他の費用の内訳を教えてください'];
+  }
+}
+function pro(){const [y,m,d]=st.day.split('-').map(Number),L=new Date(y,m,0).getDate();return d===1?0:Math.round((st.rent+st.kan)*(L-d+1)/L);}
+function calc(){
+  st.day=$('day').value||st.day;
+  let tot=0,cut=0;const q=[];
+  I.forEach(([k,n])=>{const v=st.v[k];tot+=v;const j=judge(k,v),e=$('j_'+k);
+    if(!j){e.innerHTML=k==='hi'&&pro()?`<span>入居日から計算すると 約${yen(pro())}円。見積もりに入っているか確認を</span>`:'';return;}
+    cut+=j[1];if(j[3])q.push(`・${n.replace(/（.*/,'')}（${yen(v)}円）：${j[3]}。`);
+    e.innerHTML=`<b class="${['good','gold','bad'][j[0]]}">${['OK','聞いてみる','高いかも'][j[0]]}</b> ${j[2]}`;});
+  $('big').innerHTML=`${yen(tot)}<small> 円</small>`;
+  $('sub').innerHTML=st.rent?`家賃の <b>${(tot/st.rent).toFixed(1)}か月分</b>（目安は4〜6か月分）`:'';
+  $('ask').innerHTML=cut>0?`<div class="result"><div class="lbl">聞いてみて、全部うまくいった場合</div><div class="big good" style="font-size:28px">最大 −${yen(cut)}<small> 円</small></div><div class="sub">1つでも通れば得、くらいの気持ちで</div></div>`:'';
+  $('mail').value=`お世話になっております。○○です。\n○○（物件名）のお見積もりをいただき、ありがとうございます。\n前向きに考えているのですが、申し込みの前に、初期費用について教えてください。\n\n${q.join('\n')||'・初期費用の内訳を教えてください。'}\n\nお手数をおかけしますが、どうぞよろしくお願いいたします。`;
+  save();
+}
+$('list').innerHTML=I.map(([k,n])=>`<div class="ln"><label for="v_${k}">${n}</label><input type="number" min="0" inputmode="numeric" id="v_${k}" value="${st.v[k]}"><div class="note" id="j_${k}"></div></div>`).join('');
+I.forEach(([k])=>$('v_'+k).oninput=()=>{st.v[k]=Math.max(0,+$('v_'+k).value||0);calc();});
+bind(['rent','kan'],calc);$('day').value=st.day;$('day').onchange=calc;
+copyBtn('cp',()=>$('mail').value,'文面をコピー');
+calc();
+</script>
+</body>
+</html>

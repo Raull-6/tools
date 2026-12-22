@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>退去費用 計算・チェック｜その請求、高くない？住んだ年数から負担の目安（国のガイドライン）</title>
+<meta name="description" content="賃貸の退去費用の請求が高すぎないかをチェック。壁紙・床・エアコン・クリーニングなどの請求額と住んだ年数を入れると、国土交通省の原状回復ガイドラインをもとに借りた人の負担の目安を計算。敷金がいくら戻るか、大家さんへの確認メールの文面も作れる。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/taikyo/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>.it{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}.it .hd{display:flex;gap:6px}.it .hd select{flex:1}.it .hd button{flex:0 0 40px;padding:0;background:none;color:var(--sub)}textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--text);font:inherit;font-size:14px;line-height:1.6}details summary{cursor:pointer;font-size:14px;color:var(--sub)}</style>
+</head>
+<body class="t-kraft">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🚪 退去費用チェック<small>その請求、国の目安とくらべて高くない？</small></h1>
+
+  <div class="card">
+    <div class="row"><div><label class="f" for="y">住んだ年数（年）</label><input type="number" id="y" min="0" step="1" inputmode="numeric"></div><div><label class="f" for="m">＋何か月</label><input type="number" id="m" min="0" step="1" inputmode="numeric"></div></div>
+    <label class="f">入居したときの部屋</label><div class="pills" id="sP"></div>
+    <label class="f">契約書に「クリーニング代は借りた人が払う」と書いてある？</label><div class="pills" id="cP"></div>
+    <div><label class="f" for="dep">預けている敷金（円）</label><input type="number" id="dep" min="0" step="1" inputmode="numeric"></div>
+    <details style="margin-top:10px"><summary>建物のこと（床全体・お風呂の請求があるときだけ）</summary><div class="row"><div><label class="f" for="bl">つくり</label><select id="bl"><option value="22">木造</option><option value="27">軽量鉄骨</option><option value="34">重量鉄骨</option><option value="47">鉄筋コンクリート（マンション）</option></select></div><div><label class="f" for="age">建ってからの年数</label><input type="number" id="age" min="0" step="1" inputmode="numeric"></div></div></details>
+  </div>
+
+  <h2>請求された項目</h2>
+  <div class="card">
+    <div id="list"></div>
+    <div class="btns"><button id="add">＋ 項目を追加</button></div>
+  </div>
+
+  <div class="card">
+    <div class="result"><div class="lbl">ガイドラインの目安だと</div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="dp"></div>
+    <div class="note">国のガイドラインをもとにした目安です。強制力はなく、契約の特約や部屋の状態で変わります。古くなった物でも、壊した場合は工事の手間賃を負担することがあります。</div>
+  </div>
+
+  <h2>確認メールの文面</h2>
+  <div class="card"><textarea id="mail" rows="12" aria-label="確認メールの文面"></textarea><div class="btns"><button class="primary" id="cp">文面をコピー</button></div></div>
+
+  <section class="doc">
+    <h2>退去費用の3つの基本</h2>
+    <ul>
+      <li><b>ふつうに住んでできた傷みは、大家さんの負担。</b>日焼け、家具のへこみ、画びょうの穴、冷蔵庫の裏の黒ずみなど。</li>
+      <li><b>自分のせいで傷つけた物も、年数がたつほど負担が減る。</b>壁紙は6年で価値がほぼゼロ（1円）になる計算です。</li>
+      <li><b>払うのは、傷つけた部分だけ。</b>壁紙なら、いちばん広くてもその1面分が目安。部屋全体の請求は確認する価値があります（たばこのヤニが部屋全体についた場合は別）。</li>
+    </ul>
+    <h2>年数で負担が減る物・減らない物</h2>
+    <table class="t">
+      <tr><th>物</th><th>価値がほぼなくなる年数</th></tr>
+      <tr><td>流し台</td><td>5年</td></tr>
+      <tr><td>壁紙・カーペット・クッションフロア・エアコン・ガスコンロ</td><td>6年</td></tr>
+      <tr><td>トイレ・洗面台</td><td>15年</td></tr>
+      <tr><td>お風呂・床全体の張り替え</td><td>建物の年数による</td></tr>
+      <tr><td>たたみの表・ふすま紙・障子紙・床の一部の補修・なくした鍵</td><td>年数では減らない</td></tr>
+    </table>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>もうサインしてしまった</dt><dd>立ち会いのサインが「傷の確認」だけなのか「金額への同意」なのかで変わります。書類を見直して、わからなければ相談窓口へ。</dd>
+      <dt>話し合っても納得できないときは？</dt><dd>消費者ホットライン「188」に電話すると、近くの消費生活センターにつながります。</dd>
+      <dt>敷金はいつ戻る？</dt><dd>部屋を返したあと、かかった費用を引いて返されます。時期は契約書に書いてあることが多いです。</dd>
+    </dl>
+    <p class="note">確認した資料：国土交通省「<a href="https://www.mlit.go.jp/common/000991390.pdf">原状回復をめぐるトラブルとガイドライン（再改訂版）</a>」</p>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../hikkoshi-todo/">引越し やることリスト<span>引越し日から逆算</span></a>
+    <a href="../shoki-hiyou/">賃貸の初期費用チェック<span>次の部屋の見積もりも</span></a>
+    <a href="../danboru/">引越し 段ボール 何箱？<span>間取りから</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='taikyo.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function copyBtn(id,get,label){$(id).onclick=()=>{const b=$(id);navigator.clipboard&&navigator.clipboard.writeText(get()).then(()=>{b.textContent='コピーした！';setTimeout(()=>b.textContent=label,1200);});};}
+
+// 名前, 年数(0=減らない, 'b'=建物, 'own'=大家さん, 'cl'=クリーニング), 説明
+const K={
+ cloth:['壁紙（クロス）',6,'6年で価値がほぼゼロになる計算。負担は傷つけた面の分まで'],
+ yani:['壁紙（たばこのヤニ・臭い）',6,'部屋全体の張り替えでも、年数の分は減る'],
+ cf:['カーペット・クッションフロア',6,'6年で価値がほぼゼロになる計算'],
+ floor:['フローリング（一部の補修）',0,'一部の補修は、年数では減らない'],
+ floorA:['フローリング（全部張り替え）','b','建物の年数に合わせて減る'],
+ tatami:['たたみの表',0,'消耗品なので年数では減らない。傷つけた枚数分だけ'],
+ fusuma:['ふすま紙・障子紙',0,'消耗品なので年数では減らない。傷つけた枚数分だけ'],
+ ac:['エアコン・ガスコンロ・インターホン',6,'6年で価値がほぼゼロになる計算'],
+ sink:['流し台',5,'5年で価値がほぼゼロになる計算'],
+ toilet:['トイレ・洗面台',15,'15年で価値がほぼゼロになる計算'],
+ bath:['お風呂・浴槽','b','建物の年数に合わせて減る'],
+ key:['鍵（なくした）',0,'なくした場合は全額が負担の目安'],
+ keyN:['鍵の交換（なくしていない）','own','なくしていなければ、大家さんの負担が目安'],
+ clean:['ハウスクリーニング','cl',''],
+ oth:['その他',0,'内容の説明を求めましょう']};
+let st=load({y:4,m:0,s:1,c:'yes',dep:60000,bl:'47',age:15,rows:[{k:'cloth',w:'me',p:50000},{k:'clean',w:'me',p:35000},{k:'keyN',w:'me',p:18000}]});
+function judge(r){
+  const [n,l,t]=K[r.k],yr=st.y+st.m/12;
+  if(l==='own')return [0,t];
+  if(l==='cl')return st.c==='yes'?[r.p,'契約書に書いてあるので負担するのが基本。ただし金額が高すぎないかは確認を']:r.w==='me'?[r.p,'掃除をしていなかった場所の分は負担の目安']:[0,'ふつうに掃除していれば、大家さんの負担が目安'];
+  if(r.w==='use')return [0,'ふつうに住んでできた傷みは、大家さんの負担が目安'];
+  if(l===0)return [r.p,t];
+  const v=l==='b'?Math.max(0,1-st.age/+st.bl):Math.max(0,st.s-yr/l);
+  return [v>0?Math.round(r.p*v):Math.min(1,r.p),`${t}（いまの負担の割合は約${Math.round(v*100)}%）`];
+}
+function calc(){
+  st.bl=$('bl').value;
+  let a=0,b=0;const ln=[];
+  st.rows.forEach((r,i)=>{const [v,t]=judge(r);a+=r.p;b+=v;const e=$('o'+i);if(e)e.innerHTML=`目安 <b>${yen(v)}円</b>${r.p-v>=100?` <span class="bad">（請求より${yen(r.p-v)}円 少ない）</span>`:''}<br><small>${t}</small>`;if(r.p-v>=100)ln.push(`・${K[r.k][0]}：ご請求 ${yen(r.p)}円\n　ガイドラインの目安：約${yen(v)}円\n　（${t.replace(/（いまの.*?）/,'')}）`);});
+  const d=a-b;
+  $('big').innerHTML=`${yen(b)}<small> 円</small>`;
+  $('sub').innerHTML=`請求の合計 ${yen(a)}円`+(d>=100?` → <b class="bad">${yen(d)}円 多いかも</b>`:' → 目安どおりです');
+  $('dp').innerHTML=st.dep?`<table class="t"><tr><th></th><th>請求どおり</th><th>目安どおり</th></tr><tr><td>敷金${yen(st.dep)}円から</td>${[a,b].map(x=>`<td><b>${st.dep>=x?`${yen(st.dep-x)}円 戻る`:`あと${yen(x-st.dep)}円 払う`}</b></td>`).join('')}</tr></table>`:'';
+  $('mail').value=`お世話になっております。○○（部屋番号○○）に住んでおりました○○です。\n退去費用のご請求書をいただき、ありがとうございます。\n\n`+(ln.length?`国土交通省の「原状回復をめぐるトラブルとガイドライン」と照らし合わせたところ、次の点について確認させてください。（住んだ期間：${st.y}年${st.m}か月）\n\n${ln.join('\n')}\n\nお手数ですが、それぞれの内訳（場所・広さ・単価）と、私の負担とされた理由を教えていただけますでしょうか。\nガイドラインに沿った金額への見直しも、あわせてご検討いただけますと幸いです。`:'念のため、内訳（場所・広さ・単価）を教えていただけますでしょうか。')+'\n\nどうぞよろしくお願いいたします。';
+  save();
+}
+function render(){
+  $('list').innerHTML=st.rows.map((r,i)=>`<div class="it"><div class="hd"><select data-i="${i}" data-k="k" aria-label="項目">${Object.entries(K).map(([k,v])=>`<option value="${k}"${k===r.k?' selected':''}>${v[0]}</option>`).join('')}</select><button data-x="${i}" aria-label="この項目を消す">✕</button></div><div class="row"><div><label class="f">請求された金額（円）<input type="number" min="0" inputmode="numeric" data-i="${i}" data-k="p" value="${r.p}"></label></div><div><label class="f">${r.k==='clean'?'掃除':'傷んだ原因'}<select data-i="${i}" data-k="w"><option value="me"${r.w==='me'?' selected':''}>${r.k==='clean'?'あまりしていない':'自分のせい'}</option><option value="use"${r.w==='use'?' selected':''}>${r.k==='clean'?'ふつうにしていた':'ふつうに住んでいて'}</option></select></label></div></div><div class="note" id="o${i}"></div></div>`).join('')||'<div class="note">「項目を追加」から入れてください</div>';
+  $('list').querySelectorAll('input,select').forEach(el=>el.oninput=()=>{const k=el.dataset.k;st.rows[el.dataset.i][k]=k==='p'?Math.max(0,+el.value||0):el.value;k==='k'?render():calc();});
+  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{st.rows.splice(+b.dataset.x,1);render();});
+  calc();
+}
+bind(['y','m','dep','age'],calc);$('bl').value=st.bl;$('bl').onchange=calc;
+pills('sP',[[1,'新品・わからない'],[0.7,'少し使った感じ'],[0.5,'けっこう古かった']],'s',calc);
+pills('cP',[['yes','書いてある'],['no','書いてない']],'c',calc);
+$('add').onclick=()=>{st.rows.push({k:'cloth',w:'me',p:10000});render();};
+copyBtn('cp',()=>$('mail').value,'文面をコピー');
+render();
+</script>
+</body>
+</html>

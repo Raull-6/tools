@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>退職日と有給消化 計算｜最終出勤日はいつ？土日祝を抜いて逆算</title>
+<meta name="description" content="有給を全部使って辞めるときの最終出勤日を計算。退職日と有給の残りを入れると、土日・祝日・年末年始を抜いて逆算し、カレンダーで表示。最終出勤日から退職日を出すこともできる。シフト制のバイトの休みの曜日にも対応。登録不要・無料。">
+<link rel="canonical" href="https://raull-6.github.io/tools/taishoku-yukyu/">
+<link rel="stylesheet" href="../assets/common.css">
+<style>textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--text);font:inherit;font-size:14px;line-height:1.7}.mo{margin-top:14px}.g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px;text-align:center;font-size:13px}.g span{padding:7px 0;border-radius:6px}.g .hd{color:var(--sub);font-size:11px;padding:2px}.g .w,.lg .w{border:1px solid var(--line)}.g .y,.lg .y{background:#2e9e6b;color:#fff;font-weight:700}.g .o,.lg .o{background:rgba(128,128,128,.18);color:var(--sub)}.g .z{opacity:.3}.g .e{outline:3px solid #e0483e}.g .l{outline:3px solid #e8a21c}.lg{display:flex;gap:14px;font-size:12px;color:var(--sub);margin-top:10px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}</style>
+</head>
+<body class="t-suit">
+<main>
+  <div class="crumb"><a href="../">← 便利ツール箱</a></div>
+  <h1>🗓️ 退職日と有給消化<small>最後に出勤するのは、いつ？</small></h1>
+
+  <div class="card">
+    <label class="f">決まっているのは？</label><div class="pills" id="mP"></div>
+    <label class="f" for="d" id="dl"></label><input type="date" id="d">
+    <div><label class="f" for="n">有給の残り（日）</label><input type="number" id="n" min="0" step="1" inputmode="numeric"></div>
+    <label class="f">休みの曜日（押して選ぶ）</label><div class="pills" id="wk"></div>
+    <label class="f">祝日</label><div class="pills" id="hP"></div>
+    <label class="f">年末年始（12/29〜1/3）</label><div class="pills" id="eP"></div>
+  </div>
+  <div class="card">
+    <div class="result"><div class="lbl" id="lb"></div><div class="big" id="big">-</div><div class="sub" id="sub"></div></div>
+    <div id="more"></div><div id="cal"></div>
+    <div class="lg"><span><i class="w"></i>出勤</span><span><i class="y"></i>有給</span><span><i class="o"></i>休み</span></div>
+  </div>
+  <h2>会社に伝える文面</h2>
+  <div class="card"><textarea id="mail" rows="9" aria-label="会社に伝える文面"></textarea><div class="btns"><button class="primary" id="cp">文面をコピー</button></div></div>
+
+  <section class="doc">
+    <h2>もともと休みの日に、有給は使えない</h2>
+    <p>有給は「働く日」に使うものです。土日が休みの人が有給を10日使うと、休みは2週間以上になります。このツールは、休みの曜日と祝日を抜いて数えています。</p>
+    <h2>いつまでに言えばいい？</h2>
+    <p>期間の決まっていない契約なら、法律では<b>辞める2週間前までに伝えれば辞められる</b>ことになっています。ただ、会社のルールに「1か月前まで」などとあることが多く、引き継ぎもあるので、早めに伝えるほうがスムーズです。期間が決まっている契約（契約社員など）は、別のルールになります。</p>
+    <h2>よくある質問</h2>
+    <dl>
+      <dt>「有給は使わせない」と言われた</dt><dd>会社は忙しい時期に有給の日をずらすよう頼めますが、退職日より後ろにはずらせません。話が進まないときは、労働基準監督署などの「総合労働相談コーナー」で無料で相談できます。</dd>
+      <dt>使いきれない有給は買い取ってもらえる？</dt><dd>会社に買い取る義務はありません。退職で余った分を買い取ってくれる会社もあるので、聞いてみる価値はあります。</dd>
+      <dt>月末に辞めるのと、途中で辞めるのはどっちがいい？</dt><dd>月末に辞めると、その月の分まで会社の社会保険に入れます。月の途中だと、その月から自分で国民健康保険や国民年金に入ります（すぐ次の会社に入る場合は、そちらの保険）。</dd>
+      <dt>有給の残りはどこで見る？</dt><dd>給料の明細や、会社の勤怠システムにのっていることが多いです。なければ人事の人に聞きましょう。</dd>
+    </dl>
+  </section>
+
+  <h2>関連ツール</h2>
+  <div class="related">
+    <a href="../baito-yukyu/">バイトの有給 何日もらえる？<span>週の出勤日数から</span></a>
+    <a href="../teiki-harai/">定期券の払い戻し<span>いくら戻る？</span></a>
+    <a href="../zei-modoru/">バイトの税金 いくら戻る？<span>辞めた年は戻ることが多い</span></a>
+  </div>
+  <footer><a href="../">便利ツール箱</a> ・ <a href="../privacy/">プライバシーポリシー</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='taishoku-yukyu.v1';
+const load=d=>Object.assign(d,JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(st));
+const yen=v=>Math.round(v).toLocaleString('ja-JP');
+// 数字の入力欄を st とつなぐ
+function bind(ids,fn){ids.forEach(k=>{$(k).value=st[k];$(k).oninput=()=>{st[k]=$(k).type==='number'?Math.max(0,+$(k).value||0):$(k).value;fn();};});}
+// 選ぶボタン
+function pills(id,opts,key,fn){const draw=()=>{$(id).innerHTML='';opts.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.className=st[key]===v?'on':'';b.onclick=()=>{st[key]=v;draw();fn(v);};$(id).appendChild(b);});};draw();}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function copyBtn(id,get,label){$(id).onclick=()=>{const b=$(id);navigator.clipboard&&navigator.clipboard.writeText(get()).then(()=>{b.textContent='コピーした！';setTimeout(()=>b.textContent=label,1200);});};}
+const DAY=864e5,W='日月火水木金土';
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
+const I2=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const diff=(a,b)=>Math.round((b-a)/DAY);
+const J=d=>`${d.getMonth()+1}月${d.getDate()}日（${W[d.getDay()]}）`;
+const now=new Date(),T0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+
+const eom=(y,m)=>new Date(y,m+1,0);
+let st=load({m:'end',d:I2(eom(T0.getFullYear(),T0.getMonth()+2)),n:15,w:[0,6],h:true,e:true});
+// 祝日（2026〜2030年ごろの決まりで計算）
+const HC={};
+function hol(y){
+  if(HC[y])return HC[y];
+  const s=new Set(),a=(m,d)=>s.add(`${y}-${m}-${d}`),mon=(m,n)=>{const f=new Date(y,m-1,1).getDay();a(m,1+(8-f)%7+(n-1)*7);};
+  [[1,1],[2,11],[2,23],[4,29],[5,3],[5,4],[5,5],[8,11],[11,3],[11,23]].forEach(x=>a(...x));
+  mon(1,2);mon(7,3);mon(9,3);mon(10,2);
+  a(3,Math.floor(20.8431+0.242194*(y-1980))-Math.floor((y-1980)/4));
+  a(9,Math.floor(23.2488+0.242194*(y-1980))-Math.floor((y-1980)/4));
+  const has=d=>s.has(`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`),base=[...s].map(x=>D(x));
+  base.forEach(d=>{const p=plus(d,2);if(has(p)&&!has(plus(d,1))&&plus(d,1).getDay()!==0)s.add(`${y}-${p.getMonth()+1}-${p.getDate()-1}`);});
+  base.filter(d=>d.getDay()===0).forEach(d=>{let q=plus(d,1);while(has(q))q=plus(q,1);s.add(`${y}-${q.getMonth()+1}-${q.getDate()}`);});
+  return HC[y]=s;
+}
+const isH=d=>hol(d.getFullYear()).has(`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`);
+const off=d=>st.w.includes(d.getDay())||st.h&&isH(d)||st.e&&(d.getMonth()===11&&d.getDate()>=29||d.getMonth()===0&&d.getDate()<=3);
+function calc(){
+  $('dl').textContent=st.m==='end'?'退職日（会社に在籍する最後の日）':'最後に出勤する日';
+  if($('d').value)st.d=$('d').value;
+  if(st.w.length>6){$('big').textContent='-';$('sub').textContent='働く曜日がありません';$('more').innerHTML=$('cal').innerHTML='';return;}
+  let N=Math.min(200,Math.floor(st.n)),x=D(st.d),last,end,use=[],bad='';
+  if(st.m==='end'){
+    end=x;let d=x;
+    while(use.length<N&&d>T0){if(!off(d))use.push(I2(d));d=plus(d,-1);}
+    while(off(d)&&d>T0)d=plus(d,-1);
+    last=d;
+    if(use.length<N)bad=`退職日までに使えるのは${use.length}日。<b>${N-use.length}日あまります</b>`;
+  }else{
+    last=x;let d=x;while(use.length<N){d=plus(d,1);if(!off(d))use.push(I2(d));}
+    end=d;
+  }
+  const S=new Set(use);let left=0;for(let d=plus(T0,1);d<=last;d=plus(d,1))if(!off(d))left++;
+  $('lb').textContent=st.m==='end'?'最後に出勤する日':'いちばん早い退職日';
+  const past=end<=T0||last<T0;
+  if(past){$('big').textContent='-';$('sub').innerHTML='<span class="bad">明日より後の日付を入れてください</span>';$('more').innerHTML=$('cal').innerHTML='';$('mail').value='';return;}
+  $('big').innerHTML=bad?'足りない':J(st.m==='end'?last:end);
+  $('sub').innerHTML=bad?`<span class="bad">${bad}</span>`:`有給${N}日で、${diff(last,end)}日間の休みになります`;
+  const me=eom(end.getFullYear(),end.getMonth()),isE=+me===+end;
+  $('more').innerHTML=`<table class="t"><tr><td>最後に出勤する日</td><td><b>${bad?'今日から有給を使っても足りません':J(last)}</b></td></tr><tr><td>有給を使う期間</td><td>${use.length?`${J(D([...use].sort()[0]))}〜${J(D([...use].sort().pop()))}`:'なし'}</td></tr><tr class="hl"><td>退職日</td><td><b>${J(end)}</b></td></tr><tr><td>明日からの出勤</td><td><b>あと${bad?0:left}日</b></td></tr></table>`
+   +(diff(T0,end)<14?'<div class="note bad">退職日まで2週間ありません。会社と話し合って決めてください。</div>':'')
+   +(isE?'':`<div class="note">月末の${J(me)}に辞めると、その月の分まで会社の社会保険に入れます。</div>`);
+  let h='';
+  for(let m=new Date(last.getFullYear(),last.getMonth(),1);m<=end;m=new Date(m.getFullYear(),m.getMonth()+1,1)){
+    h+=`<div class="mo"><b>${m.getFullYear()}年${m.getMonth()+1}月</b><div class="g">${[...W].map(x=>`<span class="hd">${x}</span>`).join('')}${'<span></span>'.repeat(m.getDay())}`;
+    for(let d=m;d.getMonth()===m.getMonth();d=plus(d,1)){const k=I2(d);h+=`<span class="${d>end||d<T0?'z':S.has(k)?'y':off(d)?'o':'w'}${+d===+end?' e':''}${+d===+last&&!bad?' l':''}">${d.getDate()}</span>`;}
+    h+='</div></div>';
+  }
+  $('cal').innerHTML=h;
+  $('mail').value=`お疲れさまです。○○です。\n退職についてご相談した件で、日程をまとめました。\n\n・最終出勤日：${bad?'（ご相談）':J(last)}\n・有給休暇：${use.length?`${J(D([...use].sort()[0]))}〜${J(D([...use].sort().pop()))}（${use.length}日）`:'なし'}\n・退職日：${end.getFullYear()}年${J(end)}\n\n最終出勤日までに引き継ぎを終わらせます。ご確認をよろしくお願いいたします。`;
+  save();
+}
+function wk(){$('wk').innerHTML=[...W].map((x,i)=>`<button data-i="${i}" aria-pressed="${st.w.includes(i)}" class="${st.w.includes(i)?'on':''}">${x}</button>`).join('');$('wk').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;st.w=st.w.includes(i)?st.w.filter(z=>z!==i):[...st.w,i];wk();calc();});}
+$('d').value=st.d;$('d').onchange=calc;
+bind(['n'],calc);
+pills('mP',[['end','退職日'],['last','最後に出勤する日']],'m',calc);
+pills('hP',[[true,'休み'],[false,'出勤']],'h',calc);
+pills('eP',[[true,'休み'],[false,'出勤']],'e',calc);
+copyBtn('cp',()=>$('mail').value,'文面をコピー');
+wk();calc();
+</script>
+</body>
+</html>
