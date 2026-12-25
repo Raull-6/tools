@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PLZDZ4T7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>ふくらむフリーキック｜決めるほどゴールがせまくなる</title>
+<meta name="description" content="決めたボールがゴールの中でふくらんで、どんどんゴールが埋まっていくフリーキックゲーム。残ったすき間をピンポイントで狙え。">
+<link rel="canonical" href="https://raull-6.github.io/tools/free-kick/">
+<meta property="og:title" content="ふくらむフリーキック">
+<meta property="og:description" content="決めるほどゴールがせまくなる、なぞって蹴るフリーキックゲーム。">
+<meta property="og:url" content="https://raull-6.github.io/tools/free-kick/">
+<style>
+:root{--ink:#1b1640; --sun:#ffd23f; --paper:#fff8ec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0; overflow:hidden; background:#ff9d7a; color:var(--ink); font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+canvas{position:fixed; inset:0; width:100%; height:100%; touch-action:none; cursor:crosshair; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none}
+.hud{position:fixed; inset:0 0 auto; padding:10px 16px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none; font-variant-numeric:tabular-nums; max-width:620px; margin:auto}
+.hud p{margin:0; font-size:.85rem; font-weight:700; min-width:74px}
+.hud b{display:block; font-size:1.3rem; line-height:1.3}
+.hud .score{text-align:center}
+.hud .score b{font-size:3rem; line-height:1}
+.hud .right{text-align:right}
+#msg{
+  position:fixed; left:0; right:0; bottom:max(12px,2.2dvh); margin:0; padding:0 18px; text-align:center; pointer-events:none;
+  color:#fff; font-weight:800; font-size:1.35rem; line-height:1.4; text-shadow:0 2px 0 #0d3b30;
+}
+#msg small{display:block; font-size:.9rem; font-weight:600}
+.card{
+  position:fixed; left:50%; bottom:max(20px,5dvh); transform:translateX(-50%); width:min(92vw,400px);
+  background:var(--paper); border-radius:20px; padding:18px; text-align:center; box-shadow:0 10px 0 #0d3b3055;
+}
+.card h1,.card h2{margin:0; font-size:1.45rem; line-height:1.35}
+.card p{margin:8px 0 14px; line-height:1.7; font-size:.97rem; word-break:auto-phrase; text-wrap:balance}
+.acts{display:flex; gap:10px}
+button{
+  flex:1; font:inherit; font-weight:800; min-height:56px; border-radius:14px; border:2.5px solid var(--ink);
+  background:none; color:var(--ink); cursor:pointer; touch-action:manipulation;
+}
+button.go{background:var(--sun); box-shadow:0 4px 0 var(--ink)}
+button:active{transform:translateY(3px); box-shadow:none}
+button:focus-visible{outline:3px solid #d8316b; outline-offset:3px}
+.links{margin:14px 0 0; font-size:.85rem}
+.links a{color:inherit; display:inline-block; padding:6px}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="フリーキックの画面。ボールからゴールへ指ですばやくなぞって蹴る"></canvas>
+<div class="hud"><p><span id="stage"></span><b id="goalsLeft"></b></p><p class="score"><b id="score">0</b>点（ベスト<span id="best">0</span>）</p><p class="right">残り<b id="lives"></b></p></div>
+<p id="msg" aria-live="polite"></p>
+<section class="card" id="title">
+  <h1>ふくらむフリーキック</h1>
+  <p>ボールからゴールへ、すばやくなぞって蹴る。<br>曲げてなぞれば、カーブする。<br>決めたボールはふくらんで、ゴールをふさぐ。<br>ステージ1は練習だから、気軽にどうぞ。</p>
+  <div class="acts"><button class="go" type="button" id="play">はじめる</button></div>
+  <div class="links"><a href="../">便利ツール箱</a><a href="../privacy/">プライバシーポリシー</a></div>
+</section>
+<section class="card" id="over" hidden>
+  <h2 id="result"></h2><p id="detail"></p>
+  <div class="acts"><button class="go" type="button" id="again">もう一回</button><button type="button" id="share">結果をシェア</button></div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('c'), main = cv.getContext('2d'), layer = document.createElement('canvas'), side2d = layer.getContext('2d');
+let g = main; // 今描いている先
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+// 長さはすべてメートル。x=左右, y=高さ, z=奥行き（ボールが0、ゴールが20）
+const HALF = 3.66, TOP = 2.44, DEPTH = 20, WALL_Z = 9.15, BALL = .2, WALL_H = 1.9, MAN = .52;
+const COLORS = ['#ffd23f','#ff5d8f','#4cc9f0','#b388ff','#ff8c42','#8ce99a'];
+const LIVES = 3;
+// ステージ。need=クリアに必要な本数, keeper=キーパーの強さ(0は不在), men=壁の人数, help=枠を外しても中に寄せてくれる幅(m), free=失敗しても減らない
+const STAGES = [
+  {name:'まずは蹴ってみよう', need:3, keeper:0, men:0, help:.8, free:true},
+  {name:'キーパー登場', need:3, keeper:.55, men:0, help:.45},
+  {name:'壁が2人', need:4, keeper:.65, men:2, help:.25},
+  {name:'壁が3人', need:5, keeper:.8, men:3, help:.12},
+  {name:'どこまでも', need:Infinity, keeper:1, men:3, help:0}
+];
+const stageOf = s => STAGES[s.stage];
+
+function rand(n){
+  const limit = Math.floor(2**32 / n) * n, buf = new Uint32Array(1);
+  do crypto.getRandomValues(buf); while (buf[0] >= limit);
+  return buf[0] % n;
+}
+const rnd = (a, b) => a + (b - a) * rand(1e6) / 1e6;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ---- ルール（画面と切り離してある） ----
+const newGame = () => ({stage:0, inStage:0, score:0, goals:0, lives:LIVES, balls:[], pin:null, sincePin:0, popped:0, wall:{x:0, n:0}, keeper:0});
+function setUp(s){ // 壁とキーパーの位置を決める。キーパーは壁の反対側に寄る
+  const side = rand(2) ? 1 : -1;
+  s.wall = {x:side * rnd(.25, 1.15), n:stageOf(s).men + (s.stage === STAGES.length - 1 && s.inStage >= 8 ? 1 : 0)};
+  s.keeper = -side * rnd(.2, 1.7);
+  if (!s.pin && s.balls.length >= 3 && s.sincePin >= 3) s.pin = placePin(s);
+}
+function placePin(s){ // なるべく空いている場所に置く
+  let best = null, room = -9;
+  for (let i = 0; i < 60; i++){
+    const p = {x:rnd(-3.2, 3.2), y:rnd(.4, 2)}, r = Math.min(...s.balls.map(b => Math.hypot(b.x - p.x, b.y - p.y) - b.r), .7 + rnd(0, .1));
+    if (r > room){ room = r; best = p; }
+  }
+  return best;
+}
+// なぞり方 → 球筋。ms=なぞった時間, bend=横のふくらみ(m)
+function makeShot(tx, ty, ms, bend){
+  const slow = clamp((ms - 130) / 570, 0, 1);
+  return {tx, ty:Math.max(ty, BALL), time:.5 + .6 * slow, arc:.9 + 1.3 * slow, bend:clamp(bend, -3, 3)};
+}
+const at = (k, s) => ({x:k.tx * s + k.bend * 4 * s * (1 - s), y:BALL * (1 - s) + k.ty * s + k.arc * 4 * s * (1 - s), z:DEPTH * s});
+const reach = (s, k) => stageOf(s).keeper * (.5 + Math.max(0, k.time - .32 - Math.abs(k.bend) * .035) * 3);
+// やさしいステージでは、枠を少し外した球を内側に寄せる
+function assist(s, k){
+  const h = stageOf(s).help, X = HALF - .25, Y = TOP - .25;
+  if (Math.abs(k.tx) > X && Math.abs(k.tx) < HALF + h) k.tx = Math.sign(k.tx) * X;
+  if (k.ty > Y && k.ty < TOP + h) k.ty = Y;
+  return k;
+}
+const gap = (s, k) => Math.hypot(k.tx - s.keeper, k.ty - clamp(k.ty, .3, 1.5));
+const wallHalf = s => s.wall.n * MAN / 2;
+function judge(s, k){
+  const w = at(k, WALL_Z / DEPTH);
+  if (s.wall.n && Math.abs(w.x - s.wall.x) < wallHalf(s) + BALL * .6 && w.y < WALL_H + BALL * .5) return 'wall';
+  const ax = Math.abs(k.tx);
+  if (ax > HALF + .16 || k.ty > TOP + .16) return 'out';
+  if (ax > HALF - .1 || k.ty > TOP - .1) return 'post';
+  if (gap(s, k) < reach(s, k)) return 'keeper';
+  if (s.pin && Math.hypot(k.tx - s.pin.x, k.ty - s.pin.y) < .4) return 'pin';
+  if (s.balls.some(b => Math.hypot(k.tx - b.x, k.ty - b.y) < b.r + BALL * .4)) return 'stuck';
+  return 'goal';
+}
+function settle(s, k, res){ // 結果を反映。割れたボールを返す
+  if (res === 'pin'){
+    const near = [...s.balls].sort((a, b) => Math.hypot(a.x - s.pin.x, a.y - s.pin.y) - Math.hypot(b.x - s.pin.x, b.y - s.pin.y)).slice(0, 3);
+    s.balls = s.balls.filter(b => !near.includes(b));
+    s.goals++; s.inStage++; s.popped += near.length; s.score += 1 + near.length; s.pin = null; s.sincePin = 0;
+    return near;
+  }
+  if (res === 'goal'){
+    s.balls.push({x:k.tx, y:k.ty, r:Math.min(.85, .44 + s.inStage * .025), c:COLORS[s.goals % COLORS.length], born:performance.now()});
+    s.goals++; s.inStage++; s.score++; s.sincePin++;
+  } else if (!stageOf(s).free) s.lives--;
+  return [];
+}
+
+function stageUp(s){ // クリアしたら次へ。たまったボールは全部割れて、残り回数が1つ戻る
+  if (s.inStage < stageOf(s).need) return null;
+  const all = s.balls;
+  s.stage++; s.inStage = 0; s.balls = []; s.pin = null; s.sincePin = 0; s.lives = Math.min(LIVES, s.lives + 1);
+  return all;
+}
+
+// ---- 画面の座標 ----
+let W, H, unit, horizon;
+const CAM = 9, EYE = 2.6, FAR = CAM + DEPTH;
+function resize(){
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = layer.width = W * d; cv.height = layer.height = H * d;
+  main.setTransform(d, 0, 0, d, 0, 0); side2d.setTransform(d, 0, 0, d, 0, 0);
+  unit = Math.min(W * .88 / (HALF * 2), H * .47 / 8.4);
+  horizon = Math.max(H * .27, 118 + unit * .2);
+}
+const scale = z => unit * FAR / (CAM + z);
+const px = p => ({x:W / 2 + p.x * scale(p.z), y:horizon + (EYE - p.y) * scale(p.z), k:scale(p.z)});
+const toGoal = (x, y) => ({x:(x - W / 2) / unit, y:EYE - (y - horizon) / unit});
+
+// ---- 絵 ----
+let S = newGame(), mode = 'title', trace = [], shot = null, best, bits = [], t0 = performance.now();
+try { best = Number(localStorage.getItem('freekick-best')) || 0; } catch { best = 0; }
+
+function disc(x, y, r, c){ g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 7); g.fill(); }
+function football(x, y, r, color = '#fff', turn = 0){
+  if (r <= 0) return;
+  g.save(); g.translate(x, y); g.rotate(turn);
+  disc(0, 0, r, color);
+  g.beginPath(); g.arc(0, 0, r, 0, 7); g.clip();
+  g.fillStyle = g.strokeStyle = '#1b1640'; g.lineWidth = Math.max(1, r * .07);
+  const five = (cx, cy, q, a) => { g.beginPath(); for (let i = 0; i < 5; i++) g.lineTo(cx + q * Math.cos(a + i * 1.2566), cy + q * Math.sin(a + i * 1.2566)); g.closePath(); g.fill(); };
+  five(0, 0, r * .34, -1.5708);
+  for (let i = 0; i < 5; i++){
+    const a = -1.5708 + i * 1.2566;
+    g.beginPath(); g.moveTo(r * .34 * Math.cos(a), r * .34 * Math.sin(a)); g.lineTo(r * .75 * Math.cos(a), r * .75 * Math.sin(a)); g.stroke();
+    five(r * .98 * Math.cos(a), r * .98 * Math.sin(a), r * .33, a + 3.1416);
+  }
+  g.restore();
+  g.strokeStyle = '#1b1640'; g.lineWidth = Math.max(1.2, r * .06);
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+}
+function man(x, z, shirt, i){ // 壁の選手
+  const p = px({x, y:0, z}), k = p.k, Y = h => p.y - h * k;
+  g.fillStyle = '#0003'; g.beginPath(); g.ellipse(p.x, p.y, .3 * k, .07 * k, 0, 0, 7); g.fill();
+  g.fillStyle = '#1b1640'; g.fillRect(p.x - .17 * k, Y(.75), .14 * k, .75 * k); g.fillRect(p.x + .03 * k, Y(.75), .14 * k, .75 * k);
+  g.fillStyle = shirt; g.beginPath(); g.roundRect(p.x - .25 * k, Y(1.5), .5 * k, .82 * k, .1 * k); g.fill();
+  g.strokeStyle = '#fff'; g.lineWidth = .05 * k; g.beginPath(); g.moveTo(p.x - .25 * k, Y(1.12)); g.lineTo(p.x + .25 * k, Y(1.12)); g.stroke();
+  const skin = ['#f3c19b','#8a5a3c','#d99a6c','#f7d3b2'][i % 4];
+  disc(p.x, Y(.82), .1 * k, skin);
+  disc(p.x, Y(1.7), .17 * k, skin);
+  g.fillStyle = '#1b1640'; g.beginPath(); g.arc(p.x, Y(1.74), .175 * k, Math.PI, 0); g.fill();
+}
+function keeper(now){
+  if (!stageOf(S).keeper) return;
+  let dx = 0, dy = 0, lean = 0;
+  if (shot){
+    const k = shot.k, wait = .25, u = clamp((shot.s * k.time - wait) / (k.time - wait), 0, 1);
+    const gx = k.tx - S.keeper, gy = k.ty - 1.1, d = Math.hypot(gx, gy) || 1, go = shot.res === 'wall' ? .35 : Math.min(1, reach(S, k) / d);
+    const e = u * (2 - u);
+    dx = gx * go * e * .72; dy = gy * go * e * .5; lean = clamp(gx / 1.6, -1.25, 1.25) * e * (shot.res === 'wall' ? .4 : 1);
+  } else if (!calm.matches && mode === 'aim') dx = Math.sin(now / 420) * .06;
+  const f = px({x:S.keeper + dx, y:0, z:DEPTH - .4}), k = f.k;
+  g.fillStyle = '#0003'; g.beginPath(); g.ellipse(f.x, f.y, .4 * k, .07 * k, 0, 0, 7); g.fill();
+  g.save(); g.translate(f.x, f.y - (.95 + dy) * k); g.rotate(lean); g.lineCap = 'round';
+  g.strokeStyle = '#1b1640'; g.lineWidth = .17 * k;
+  g.beginPath(); g.moveTo(-.1 * k, .2 * k); g.lineTo(-.18 * k, .88 * k); g.moveTo(.1 * k, .2 * k); g.lineTo(.2 * k, .88 * k); g.stroke();
+  const up = Math.abs(lean) / 1.25;
+  g.strokeStyle = '#e8ff5a'; g.lineWidth = .15 * k; g.beginPath();
+  for (const q of [-1, 1]){ g.moveTo(q * .2 * k, -.42 * k); g.lineTo(q * (.55 - up * .35) * k, (-.25 - up * .85) * k); }
+  g.stroke();
+  for (const q of [-1, 1]) disc(q * (.55 - up * .35) * k, (-.25 - up * .85) * k, .12 * k, '#ff5d8f');
+  g.fillStyle = '#e8ff5a'; g.beginPath(); g.roundRect(-.26 * k, -.55 * k, .52 * k, .85 * k, .1 * k); g.fill();
+  disc(0, -.75 * k, .18 * k, '#f3c19b');
+  g.fillStyle = '#1b1640'; g.beginPath(); g.arc(0, -.79 * k, .185 * k, Math.PI, 0); g.fill();
+  g.restore();
+}
+function pinShape(now){
+  if (!S.pin) return;
+  const p = px({x:S.pin.x, y:S.pin.y, z:DEPTH}), k = p.k, pulse = calm.matches ? .5 : (now / 900) % 1;
+  g.strokeStyle = '#d8003f'; g.lineWidth = 2.5; g.globalAlpha = 1 - pulse;
+  g.beginPath(); g.arc(p.x, p.y, (.2 + pulse * .3) * k, 0, 7); g.stroke(); g.globalAlpha = 1;
+  g.strokeStyle = '#1b1640'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + .16 * k, p.y + .3 * k); g.stroke();
+  disc(p.x, p.y, .17 * k, '#d8003f'); disc(p.x - .05 * k, p.y - .06 * k, .045 * k, '#fff');
+}
+function stage(){
+  g.fillStyle = '#ff9d7a'; g.fillRect(0, 0, W, H);
+  disc(W * .8, horizon - unit * .9, unit * 1.5, '#ffd9a0');
+  const base = horizon + EYE * unit * FAR / (CAM + 34);
+  g.fillStyle = '#5b2a6e'; g.fillRect(0, base - unit * 2.3, W, unit * 2.4);
+  for (let r = 0; r < 4; r++) for (let i = 0; i * unit * .62 < W + unit; i++)
+    disc(i * unit * .62 + (r % 2) * unit * .31, base - unit * (1.95 - r * .5), unit * .17, ['#ff9d7a','#ffd23f','#f7e6d0','#d8316b','#7c4a92'][(i * 7 + r * 3) % 5]);
+  g.fillStyle = '#1d8a68'; g.fillRect(0, base, W, H);
+  g.fillStyle = '#23997a';
+  for (let z = -8; z < 34; z += 6){
+    const a = horizon + EYE * scale(z + 3), b = Math.min(H, horizon + EYE * scale(z));
+    g.fillRect(0, a, W, b - a);
+  }
+  const line = horizon + EYE * unit;
+  g.fillStyle = '#fff'; g.fillRect(0, line - 1.5, W, 3);
+}
+function goal(now){
+  const L = W / 2 - HALF * unit, R = W / 2 + HALF * unit, B = horizon + EYE * unit, T = B - TOP * unit;
+  g.fillStyle = '#1b164066'; g.fillRect(L, T, R - L, B - T);
+  g.strokeStyle = '#ffffff55'; g.lineWidth = 1; g.beginPath();
+  for (let x = L; x <= R; x += unit * .3){ g.moveTo(x, T); g.lineTo(x, B); }
+  for (let y = T; y <= B; y += unit * .3){ g.moveTo(L, y); g.lineTo(R, y); }
+  g.stroke();
+  g.save(); g.beginPath(); g.rect(L, T, R - L, B - T); g.clip();
+  for (const b of S.balls){
+    const age = clamp((now - b.born) / 450, 0, 1), sw = calm.matches ? 1 : age < 1 ? 1 + Math.sin(age * 3.14) * .18 : 1;
+    football(W / 2 + b.x * unit, B - b.y * unit, (BALL + (b.r - BALL) * age) * unit * sw, b.c, b.x * 3);
+  }
+  g.restore();
+  g.strokeStyle = '#fff'; g.lineWidth = Math.max(5, unit * .13); g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(L, B); g.lineTo(L, T); g.lineTo(R, T); g.lineTo(R, B); g.stroke();
+}
+function ballNow(){
+  if (!shot) return {x:0, y:BALL, z:0};
+  const {k, s, res} = shot, stop = res === 'wall' ? WALL_Z / DEPTH : 1;
+  if (s <= stop) return at(k, s);
+  if (res === 'out') return at(k, Math.min(s, 1.35));
+  if (res === 'goal' || res === 'pin') return null;
+  const p = at(k, stop), q = s - stop;
+  if (res === 'keeper') return p;
+  return {x:p.x + (p.x >= 0 ? 1 : -1) * q * 1.5, y:Math.max(BALL, p.y + q * 2 - q * q * 12), z:p.z - q * 7}; // はね返り
+}
+function draw(now){
+  stage(); goal(now); keeper(now); pinShape(now);
+  const b = ballNow(), men = () => { // 狙っている間は、向こうのすき間が見えるように半透明にする
+    g = side2d; g.clearRect(0, 0, W, H);
+    for (let i = 0; i < S.wall.n; i++) man(S.wall.x + (i - (S.wall.n - 1) / 2) * MAN, WALL_Z, '#d8316b', i);
+    g = main; g.globalAlpha = mode === 'aim' ? .5 : 1;
+    g.drawImage(layer, 0, 0, W, H); g.globalAlpha = 1;
+  };
+  const ball = () => {
+    if (!b) return;
+    if (b.y >= 0){ const f = px({x:b.x, y:0, z:b.z}); g.fillStyle = '#0003'; g.beginPath(); g.ellipse(f.x, f.y, BALL * f.k, BALL * f.k * .3, 0, 0, 7); g.fill(); }
+    if (shot) for (let i = 8; i > 0; i--){
+      const s = Math.min(shot.s, shot.res === 'wall' ? WALL_Z / DEPTH : 1) - i * .025;
+      if (s > 0 && shot.s < 1){ const q = px(at(shot.k, s)); g.globalAlpha = .28 - i * .03; disc(q.x, q.y, BALL * q.k * .8, '#fff'); g.globalAlpha = 1; }
+    }
+    const p = px(b); football(p.x, p.y, BALL * p.k, '#fff', shot ? shot.s * 9 : 0);
+  };
+  if (b && b.z >= WALL_Z){ ball(); men(); } else { men(); ball(); }
+  if (trace.length > 1){
+    g.strokeStyle = '#ffd23f'; g.lineWidth = 7; g.lineCap = g.lineJoin = 'round'; g.globalAlpha = .85;
+    g.beginPath(); trace.forEach(p => g.lineTo(p.x, p.y)); g.stroke(); g.globalAlpha = 1;
+  }
+  if (mode === 'aim' && S.stage === 0 && !S.goals && !trace.length){ // 最初だけお手本の動き
+    const a = px({x:0, y:BALL, z:0}), side = 1, e = {x:W / 2 + side * 3 * unit, y:horizon + (EYE - 1.7) * unit}, u = calm.matches ? 1 : Math.min(1, (now % 1700) / 800);
+    const c = {x:(a.x + e.x) / 2 + side * unit, y:(a.y + e.y) / 2};
+    g.strokeStyle = '#fff'; g.lineWidth = 5; g.setLineDash([2, 12]); g.lineCap = 'round'; g.beginPath();
+    let q; for (let i = 0; i <= 24; i++){ const v = u * i / 24; q = {x:(1-v)**2*a.x + 2*v*(1-v)*c.x + v*v*e.x, y:(1-v)**2*a.y + 2*v*(1-v)*c.y + v*v*e.y}; g.lineTo(q.x, q.y); }
+    g.stroke(); g.setLineDash([]); g.globalAlpha = .85; disc(q.x, q.y, 13, '#fff'); g.globalAlpha = 1;
+  }
+  bits = bits.filter(p => now - p.t < 700);
+  for (const p of bits){ const u = (now - p.t) / 1000; g.globalAlpha = 1 - u / .7; g.fillStyle = p.c; g.fillRect(p.x + p.vx * u, p.y + p.vy * u + 500 * u * u, p.w, p.w * .6); }
+  g.globalAlpha = 1;
+}
+function burst(x, y, c, n){
+  if (calm.matches) return;
+  for (let i = 0; i < n; i++){ const a = rnd(0, 6.28), v = rnd(60, 260); bits.push({x, y, vx:Math.cos(a) * v, vy:Math.sin(a) * v - 60, w:rnd(5, 11), c, t:performance.now()}); }
+}
+
+// ---- 進行 ----
+function hud(){
+  const n = stageOf(S).need;
+  $('stage').textContent = `ステージ${S.stage + 1}`;
+  $('goalsLeft').textContent = n === Infinity ? '終わりなし' : `あと${Math.max(0, n - S.inStage)}本`;
+  $('score').textContent = S.score; $('best').textContent = best;
+  $('lives').textContent = '●'.repeat(S.lives) + '○'.repeat(LIVES - S.lives);
+  $('lives').setAttribute('aria-label', `あと${S.lives}回`);
+}
+const say = (a, b = '') => { $('msg').textContent = a; if (b){ const s = document.createElement('small'); s.textContent = b; $('msg').append(s); } };
+const RES = {
+  wall:['壁に当たった', '上を通すか、曲げて横から回りこもう'], out:['枠の外', 'なぞり終わった場所に飛ぶよ'], post:['枠に当たった！', 'あと少し内側'],
+  keeper:['キーパーに止められた', '速くなぞるほど、届きにくい'], stuck:['ふくらんだボールにはね返された', 'すき間を狙おう']
+};
+const TIPS = ['', 'キーパーから遠い所へ、すばやく', '曲げてなぞると、壁を回りこめる', 'ピンが出たら当ててみよう', 'ここからは終わりなし。最高記録を狙おう'];
+function next(){
+  shot = null; trace = [];
+  if (S.lives <= 0) return finish();
+  const old = stageUp(S);
+  setUp(S); mode = 'aim'; hud();
+  if (old){
+    for (const b of old) burst(W / 2 + b.x * unit, horizon + (EYE - b.y) * unit, b.c, 12);
+    return say(`ステージ${S.stage + 1}：${stageOf(S).name}`, TIPS[S.stage]);
+  }
+  say(S.pin ? 'ピンを狙うチャンス！' : S.goals ? '' : 'ボールからゴールへ、すばやくなぞる', S.goals || S.stage ? '' : 'ここは練習。失敗しても減らないよ');
+}
+function kick(k){
+  mode = 'fly'; trace = [];
+  assist(S, k);
+  shot = {k, res:judge(S, k), s:0, start:performance.now(), done:false};
+  say('');
+}
+function land(){
+  shot.done = true;
+  const {k, res} = shot, popped = settle(S, k, res), kmh = Math.round(DEPTH / k.time * 3.6);
+  const p = px({x:k.tx, y:k.ty, z:DEPTH});
+  if (res === 'pin'){ for (const b of popped) burst(W / 2 + b.x * unit, horizon + (EYE - b.y) * unit, b.c, 16); say(`ピンポイント！ ＋${1 + popped.length}点`, `${popped.length}個まとめて割れた`); }
+  else if (res === 'goal'){ burst(p.x, p.y, '#fff', 12); say('ゴール！', `時速${kmh} km${Math.abs(k.bend) > .8 ? 'のカーブ' : ''}`); }
+  else say(...RES[res]);
+  if (S.score > best){ best = S.score; try { localStorage.setItem('freekick-best', best); } catch {} }
+  hud();
+  const mine = S;
+  setTimeout(() => { if (mine === S) next(); }, res === 'goal' ? 850 : 1250);
+}
+function loop(now){
+  if (shot){
+    shot.s = Math.max(0, now - shot.start) / 1000 / shot.k.time;
+    if (!shot.done && shot.s >= (shot.res === 'wall' ? WALL_Z / DEPTH : 1)) land();
+  }
+  if (mode === 'aim' && trace.length && now - trace.t > 900) release(); // なぞるのが遅すぎるときは、そこで蹴る
+  draw(now);
+  requestAnimationFrame(loop);
+}
+function start(){ S = newGame(); bits = []; $('title').hidden = $('over').hidden = true; hud(); next(); }
+function finish(){
+  mode = 'over'; say('');
+  $('over').hidden = false;
+  $('result').textContent = `${S.score}点${S.score && S.score === best ? '（自己ベスト！）' : ''}`;
+  $('detail').textContent = `ステージ${S.stage + 1}まで進んで、${S.goals}本決めた。${S.score < best ? `ベストまであと${best - S.score}点。` : ''}`;
+  $('again').focus({preventScroll:true});
+}
+
+// ---- 操作 ----
+let finger = null;
+cv.addEventListener('pointerdown', e => {
+  if (mode !== 'aim' || finger !== null) return;
+  const b = px({x:0, y:BALL, z:0});
+  if (Math.hypot(e.clientX - b.x, e.clientY - b.y) > Math.max(70, BALL * b.k * 2.6)) return say('ボールからなぞり始めてね');
+  finger = e.pointerId; try { cv.setPointerCapture(finger); } catch {}
+  trace = [{x:e.clientX, y:e.clientY}]; trace.t = Infinity;
+});
+cv.addEventListener('pointermove', e => {
+  if (e.pointerId !== finger || !trace.length) return;
+  for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) trace.push({x:q.clientX, y:q.clientY});
+  if (trace.t === Infinity && Math.hypot(e.clientX - trace[0].x, e.clientY - trace[0].y) > 14) trace.t = performance.now();
+});
+addEventListener('pointerup', e => { if (e.pointerId === finger){ if (trace.length) trace.push({x:e.clientX, y:e.clientY}); release(); } });
+addEventListener('pointercancel', e => { if (e.pointerId === finger){ finger = null; trace = []; } });
+function release(){
+  const p = trace, t = trace.t; finger = null; trace = [];
+  if (mode !== 'aim' || p.length < 2) return;
+  const a = p[0], b = p[p.length - 1], end = toGoal(b.x, b.y);
+  if (end.y < -.9 || t === Infinity) return say('ゴールまでなぞってね'); // 短すぎるときは数えない
+  const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+  let dev = 0; // 始点と終点を結ぶ直線から、いちばん離れた距離（右がプラス）
+  for (const q of p){ const d = ((q.x - a.x) * (a.y - b.y) + (q.y - a.y) * (b.x - a.x)) / len; if (Math.abs(d) > Math.abs(dev)) dev = d; }
+  kick(makeShot(end.x, end.y, performance.now() - t, dev / (unit * 1.6)));
+}
+async function share(){
+  const text = `ふくらむフリーキックで${S.score}点！（ステージ${S.stage + 1}）`;
+  const site = self === top && location.protocol === 'https:', full = site ? `${text} ${location.href}` : text;
+  if (site && navigator.share){
+    try { return await navigator.share({text, url:location.href}); } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  try {
+    await navigator.clipboard.writeText(full);
+    $('share').textContent = 'コピーしたよ';
+    setTimeout(() => $('share').textContent = '結果をシェア', 1600);
+  } catch { $('detail').textContent = full; } // コピーできない環境では、文を画面に出す
+}
+$('play').onclick = $('again').onclick = start;
+$('share').onclick = share;
+addEventListener('resize', resize);
+resize(); hud(); setUp(S);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
